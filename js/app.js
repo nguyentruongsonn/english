@@ -400,8 +400,25 @@ class AppController {
         ? 'bg-brand-100 text-brand-700'
         : 'bg-slate-100 text-slate-600';
 
-      const isTopicLocked = !this.isVipUser() && topic.id !== 'daily_life' && topic.parent_id !== 'common';
-      const lockBadge = isTopicLocked ? '<span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">🔒 VIP</span>' : '';
+      // LUẬT FREEMIUM BẢO MẬT:
+      // Miễn phí: Chỉ mở 1 chủ đề đầu tiên của mỗi chương, mỗi chương tối đa 100 từ
+      let isTopicLocked = false;
+      let limitNotice = '';
+
+      if (!this.isVipUser()) {
+        if (!topic.is_group) {
+          // Tìm xem đây có phải là chủ đề con đầu tiên trong nhóm cha không
+          const siblings = this.topics.filter(t => t.parent_id === topic.parent_id && !t.is_group);
+          const isFirstSibling = siblings.length > 0 && siblings[0].id === topic.id;
+          if (!isFirstSibling) {
+            isTopicLocked = true;
+          }
+        }
+      }
+
+      const lockBadge = isTopicLocked 
+        ? '<span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">🔒 VIP</span>' 
+        : '';
 
       card.innerHTML = `
         <div class="space-y-1.5">
@@ -435,7 +452,9 @@ class AppController {
           this.activeParentTopicId = topic.id;
           this.renderHome();
         } else {
-          this.startStudy(topicVocabs, topic.title_vi, topic.icon, 'all', topic.id);
+          // Luật giới hạn: Gói Free chỉ học tối đa 100 từ đầu tiên
+          const accessibleVocabs = this.isVipUser() ? topicVocabs : topicVocabs.slice(0, 100);
+          this.startStudy(accessibleVocabs, topic.title_vi, topic.icon, 'all', topic.id);
         }
       });
 
@@ -638,52 +657,58 @@ class AppController {
       const ctx = canvas.getContext('2d');
       if (!ctx) return null;
 
+      // Dark atmospheric background with aqua accents
       const grad = ctx.createLinearGradient(0, 0, size, size);
-      grad.addColorStop(0, '#0f172a');
-      grad.addColorStop(0.55, '#1e1b4b');
-      grad.addColorStop(1, '#312e81');
+      grad.addColorStop(0, '#090d16');
+      grad.addColorStop(0.55, '#0f172a');
+      grad.addColorStop(1, '#020617');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, size, size);
 
+      // Aqua border
+      ctx.strokeStyle = '#00F2FE';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(3, 3, size - 6, size - 6);
+
       // Top header badge
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
+      ctx.fillStyle = 'rgba(0, 242, 254, 0.12)';
       ctx.beginPath();
-      ctx.roundRect(28, 28, size - 56, 46, 23);
+      ctx.roundRect(24, 24, size - 48, 44, 22);
       ctx.fill();
 
-      ctx.fillStyle = '#c7d2fe';
+      ctx.fillStyle = '#00F2FE';
       ctx.font = 'bold 20px -apple-system, BlinkMacSystemFont, sans-serif';
-      const pillText = `${topicLabel || 'Từ vựng hôm nay'} • ${idx + 1}/${total}`;
-      ctx.fillText(pillText.slice(0, 34), 46, 58);
+      const pillText = `SMART ENGLISH • ${idx + 1}/${total}`;
+      ctx.fillText(pillText, 40, 53);
 
-      // Word in large bold center
-      ctx.fillStyle = '#ffffff';
-      let fontSize = 54;
+      // Word in large bold Aqua
+      ctx.fillStyle = '#FFFFFF';
+      let fontSize = 56;
       ctx.font = `bold ${fontSize}px -apple-system, BlinkMacSystemFont, sans-serif`;
       const wordText = String(w.word || '');
       while (fontSize > 28 && ctx.measureText(wordText).width > size - 64) {
         fontSize -= 4;
         ctx.font = `bold ${fontSize}px -apple-system, BlinkMacSystemFont, sans-serif`;
       }
-      ctx.fillText(wordText, 32, 165);
+      ctx.fillText(wordText, 32, 160);
 
-      // IPA & POS
-      ctx.fillStyle = '#a5b4fc';
+      // IPA in Aqua
+      ctx.fillStyle = '#38bdf8';
       ctx.font = '600 24px -apple-system, BlinkMacSystemFont, sans-serif';
       const metaLine = [w.ipa, w.part_of_speech ? `(${w.part_of_speech})` : ''].filter(Boolean).join('  ');
-      ctx.fillText(metaLine.slice(0, 36), 32, 210);
+      ctx.fillText(metaLine.slice(0, 36), 32, 205);
 
       // Divider
-      ctx.strokeStyle = 'rgba(165, 180, 252, 0.25)';
+      ctx.strokeStyle = 'rgba(0, 242, 254, 0.3)';
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(32, 236);
-      ctx.lineTo(size - 32, 236);
+      ctx.moveTo(32, 230);
+      ctx.lineTo(size - 32, 230);
       ctx.stroke();
 
       // Vietnamese Meaning wrapped nicely
       ctx.fillStyle = '#f8fafc';
-      ctx.font = 'bold 28px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.font = 'bold 30px -apple-system, BlinkMacSystemFont, sans-serif';
       const wrapLines = (text, maxW, maxLines) => {
         const words = String(text || '').split(/\s+/);
         const lines = [];
@@ -704,27 +729,34 @@ class AppController {
 
       const meaningLines = wrapLines(w.meaning_vi || '', size - 64, 3);
       meaningLines.forEach((ln, lineIdx) => {
-        ctx.fillText(ln, 32, 282 + lineIdx * 38);
+        ctx.fillText(ln, 32, 280 + lineIdx * 40);
       });
 
       // Example sentence at bottom
       const firstEx = Array.isArray(w.examples) && w.examples[0] ? w.examples[0].en : '';
       if (firstEx) {
-        ctx.fillStyle = '#cbd5e1';
+        ctx.fillStyle = '#94a3b8';
         ctx.font = 'italic 20px -apple-system, BlinkMacSystemFont, sans-serif';
         const exLines = wrapLines(`“${firstEx}”`, size - 64, 2);
         exLines.forEach((ln, lineIdx) => {
-          ctx.fillText(ln, 32, 424 + lineIdx * 28);
+          ctx.fillText(ln, 32, 420 + lineIdx * 28);
         });
       }
 
-      return canvas.toDataURL('image/png');
+      // Return Blob Object URL instead of raw base64 (iOS Safari requires real object URL for artwork)
+      return new Promise((resolve) => {
+        canvas.toBlob((blob) => {
+          if (!blob) return resolve(null);
+          const objUrl = URL.createObjectURL(blob);
+          resolve(objUrl);
+        }, 'image/png');
+      });
     } catch (err) {
       return null;
     }
   }
 
-  updateDailyLockScreenCard(speakWord = true) {
+  async updateDailyLockScreenCard(speakWord = true) {
     if (!this.dailyLockScreenWords || this.dailyLockScreenWords.length === 0) return;
     const total = this.dailyLockScreenWords.length;
     const idx = ((this.dailyLockScreenIndex % total) + total) % total;
@@ -738,12 +770,17 @@ class AppController {
 
     if (typeof navigator !== 'undefined' && 'mediaSession' in navigator && typeof MediaMetadata !== 'undefined') {
       try {
-        const artworkUrl = this.buildLockScreenArtwork(w, idx, total, this.dailyLockScreenTopicLabel);
+        const artworkUrl = await this.buildLockScreenArtwork(w, idx, total, this.dailyLockScreenTopicLabel);
+        
+        // Cung cấp đầy đủ title, artist, album và artwork cho iOS Now Playing
         navigator.mediaSession.metadata = new MediaMetadata({
-          title: `${w.word} ${w.ipa || ''}`.trim(),
-          artist: w.meaning_vi || '',
-          album: `${this.dailyLockScreenTopicLabel} (${idx + 1}/${total})`,
-          artwork: artworkUrl ? [{ src: artworkUrl, sizes: '512x512', type: 'image/png' }] : []
+          title: `[${idx + 1}/${total}] ${w.word}  ${w.ipa || ''}`.trim(),
+          artist: `${w.meaning_vi || ''}`,
+          album: `Smart English • ${this.dailyLockScreenTopicLabel}`,
+          artwork: [
+            ...(artworkUrl ? [{ src: artworkUrl, sizes: '512x512', type: 'image/png' }] : []),
+            { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }
+          ]
         });
         navigator.mediaSession.playbackState = 'playing';
         if (typeof navigator.mediaSession.setPositionState === 'function') {
@@ -822,6 +859,12 @@ class AppController {
   }
 
   toggleDailyLockScreenAudio(dailyWords = [], topicLabel = 'Tất cả chủ đề') {
+    if (!this.isVipUser()) {
+      this.openVipModal();
+      alert('Tính năng phát khung thẻ từ vựng lên Màn hình khóa (Now Playing) dành riêng cho tài khoản VIP. Vui lòng nâng cấp để sử dụng!');
+      return;
+    }
+
     if (this.dailyLockScreenPlaying) {
       this.stopDailyLockScreenPlayer();
       return;
@@ -2526,6 +2569,14 @@ class AppController {
       await AuthService.signOut();
       this.closeAuthModal();
     });
+
+    document.getElementById('btn-google-login')?.addEventListener('click', async () => {
+      try {
+        await AuthService.signInWithGoogle();
+      } catch (err) {
+        alert(err.message || 'Lỗi đăng nhập Google');
+      }
+    });
   }
 
   bindVipPaymentEvents() {
@@ -2543,6 +2594,68 @@ class AppController {
     const qrAmount = document.getElementById('payos-qr-amount');
     const qrCodeEl = document.getElementById('payos-qr-code');
     const checkoutLink = document.getElementById('payos-checkout-link');
+    const promoInput = document.getElementById('input-promo-code');
+    const applyPromoBtn = document.getElementById('btn-apply-promo');
+    const promoMsg = document.getElementById('promo-status-msg');
+
+    let activePromoCode = '';
+
+    applyPromoBtn?.addEventListener('click', async () => {
+      const code = promoInput?.value.trim().toUpperCase();
+      if (!code) {
+        alert('Vui lòng nhập mã khuyến mãi');
+        return;
+      }
+      if (!this.currentUser) {
+        this.openAuthModal();
+        return;
+      }
+
+      const session = await AuthService.getCurrentSession();
+      const token = session?.access_token;
+
+      applyPromoBtn.disabled = true;
+      applyPromoBtn.textContent = '...';
+      promoMsg?.classList.add('hidden');
+
+      try {
+        const res = await fetch('/api/apply-promo', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify({ promo_code: code })
+        });
+        const json = await res.json();
+        if (!json.success) throw new Error(json.message);
+
+        activePromoCode = code;
+        if (promoMsg) {
+          promoMsg.textContent = json.message;
+          promoMsg.className = 'text-xs font-bold text-emerald-600 block';
+        }
+
+        // Nếu mã kích hoạt trực tiếp VIP (100%)
+        if (json.activated) {
+          setTimeout(async () => {
+            this.closeVipModal();
+            this.currentProfile = await AuthService.getCurrentProfile();
+            this.updateAuthUI();
+            this.renderHome();
+            alert('🎉 Kích hoạt VIP thành công! Bạn đã mở khóa toàn bộ bài học.');
+          }, 800);
+        }
+      } catch (err) {
+        if (promoMsg) {
+          promoMsg.textContent = err.message || 'Mã không hợp lệ';
+          promoMsg.className = 'text-xs font-bold text-rose-600 block';
+        }
+      } finally {
+        applyPromoBtn.disabled = false;
+        applyPromoBtn.textContent = 'Áp dụng';
+      }
+    });
 
     createQrBtn?.addEventListener('click', async () => {
       if (!this.currentUser) {
@@ -2570,7 +2683,7 @@ class AppController {
             'Content-Type': 'application/json',
             'Authorization': `Bearer ${token}`
           },
-          body: JSON.stringify({ plan_type: planChoice })
+          body: JSON.stringify({ plan_type: planChoice, promo_code: activePromoCode })
         });
 
         const json = await res.json();

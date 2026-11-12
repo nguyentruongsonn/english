@@ -47,6 +47,29 @@ export const AuthService = {
       password
     });
 
+    if (error) {
+      if (error.message?.includes('Email not confirmed')) {
+        throw new Error('Email chưa được kích hoạt. Hãy tắt "Confirm email" trong Supabase Authentication > Providers > Email để đăng nhập tức thì!');
+      }
+      if (error.message?.includes('Invalid login credentials')) {
+        throw new Error('Sai email hoặc mật khẩu. Vui lòng kiểm tra lại!');
+      }
+      throw error;
+    }
+    return data;
+  },
+
+  async signInWithGoogle() {
+    const client = this.getClient();
+    if (!client) throw new Error('Supabase client chưa sẵn sàng');
+
+    const { data, error } = await client.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: window.location.origin
+      }
+    });
+
     if (error) throw error;
     return data;
   },

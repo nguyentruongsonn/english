@@ -23,16 +23,33 @@ export default async function handler(req, res) {
       return res.status(400).json({ success: false, message: 'Tài khoản của bạn đã nâng cấp gói VIP rồi!' });
     }
 
-    const { plan_type = 'lifetime_vip' } = req.body || {};
+    const { plan_type = 'lifetime_vip', promo_code = '' } = req.body || {};
     
     // Cấu hình giá gói (VND)
-    // Sandbox PayOS yêu cầu số tiền >= 2000 VND
     let amount = 99000; // Giá VIP Trọn đời: 99.000đ
     let description = 'Nang cap VIP tron doi';
 
     if (plan_type === 'monthly_vip') {
       amount = 29000; // Gói tháng: 29.000đ
       description = 'Nang cap VIP 1 thang';
+    }
+
+    // Kiểm tra mã giảm giá nếu có
+    let appliedPromo = null;
+    if (promo_code) {
+      const cleanCode = String(promo_code).trim().toUpperCase();
+      const { data: promo } = await supabaseAdmin
+        .from('promo_codes')
+        .select('*')
+        .eq('code', cleanCode)
+        .eq('is_active', true)
+        .single();
+
+      if (promo && promo.discount_percent > 0 && promo.used_count < promo.max_uses) {
+        appliedPromo = cleanCode;
+        amount = Math.max(2000, Math.round(amount * (100 - promo.discount_percent) / 100));
+        description = `${description} ${promo.discount_percent}%`;
+      }
     }
 
     // Tạo mã đơn hàng số nguyên ngẫu nhiên (PayOS orderCode yêu cầu số nguyên tối đa 9007199254740991)
@@ -64,7 +81,8 @@ export default async function handler(req, res) {
       status: 'PENDING',
       payment_link_id: paymentLinkRes.paymentLinkId || '',
       payment_url: paymentLinkRes.checkoutUrl || '',
-      qr_code: paymentLinkRes.qrCode || ''
+      qr_code: paymentLinkRes.qrCode || '',
+      promo_code: appliedPromo
     });
 
     return res.status(200).json({
