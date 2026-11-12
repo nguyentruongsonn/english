@@ -1,54 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <!-- Background dark modern gradient -->
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#090d16" />
-      <stop offset="50%" stop-color="#0f172a" />
-      <stop offset="100%" stop-color="#020617" />
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#061529" />
+      <stop offset="50%" stop-color="#0B2540" />
+      <stop offset="100%" stop-color="#041020" />
     </linearGradient>
-
-    <!-- Aqua cyan glow gradient for the 'S' -->
-    <linearGradient id="aquaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00F2FE" />
-      <stop offset="50%" stop-color="#4FACFE" />
-      <stop offset="100%" stop-color="#00C4FF" />
+    <linearGradient id="aqua" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#78F8FF" />
+      <stop offset="50%" stop-color="#00F0FE" />
+      <stop offset="100%" stop-color="#0EB9F5" />
     </linearGradient>
-
-    <!-- Subtle glow filter -->
-    <filter id="aquaGlow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="16" result="blur" />
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14" result="blur" />
       <feMerge>
         <feMergeNode in="blur" />
         <feMergeNode in="SourceGraphic" />
       </feMerge>
     </filter>
   </defs>
-
-  <!-- Squircle rounded background -->
-  <rect width="512" height="512" rx="128" fill="url(#bgGrad)" />
-
-  <!-- Outer subtle aqua border -->
-  <rect x="8" y="8" width="496" height="496" rx="120" fill="none" stroke="#00F2FE" stroke-opacity="0.18" stroke-width="6" />
-
-  <!-- Background decorative cyan aura -->
-  <circle cx="256" cy="256" r="160" fill="#00F2FE" fill-opacity="0.08" filter="url(#aquaGlow)" />
-
-  <!-- Stylized Elegant Letter 'S' in Aqua Color -->
-  <path d="M 345 180 
-           C 345 130, 310 100, 256 100 
-           C 190 100, 150 140, 150 195 
-           C 150 250, 195 275, 260 295 
-           C 325 315, 362 340, 362 390 
-           C 362 445, 315 480, 256 480 
-           C 188 480, 146 440, 145 375 
-           L 205 375 
-           C 206 410, 226 430, 256 430 
-           C 288 430, 310 412, 310 388 
-           C 310 355, 275 335, 215 315 
-           C 160 295, 100 265, 100 195 
-           C 100 130, 155 50, 256 50 
-           C 335 50, 395 100, 398 180 
-           Z" 
-        fill="url(#aquaGrad)" 
-        filter="url(#aquaGlow)" />
+  <rect width="512" height="512" rx="115" fill="url(#bg)" />
+  <rect x="9" y="9" width="494" height="494" rx="108" fill="none" stroke="#67E8F9" stroke-opacity="0.22" stroke-width="3" />
+  <circle cx="256" cy="256" r="145" fill="#00E5FF" fill-opacity="0.10" filter="url(#glow)" />
+  <path d="M 345 157.5 C 325 97.5, 172.5 100, 177.5 180 C 182.5 250, 330 262, 334.5 332 C 339.5 412, 187 414.5, 167 354.5"
+        fill="none" stroke="url(#aqua)" stroke-width="59" stroke-linecap="round" filter="url(#glow)" />
+  <path d="M 380 95 L 385 111 L 401 116 L 385 121 L 380 137 L 375 121 L 359 116 L 375 111 Z" fill="#A5F3FC" />
 </svg>

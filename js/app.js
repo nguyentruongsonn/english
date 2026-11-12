@@ -152,11 +152,13 @@ class AppController {
       if (!badge) return;
       const online = VocabApiService.isOnline();
       if (online) {
-        badge.textContent = '● Online';
-        badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
+        badge.textContent = '● On';
+        badge.title = 'Trực tuyến (Online)';
+        badge.className = 'px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap shrink-0';
       } else {
-        badge.textContent = '● Offline';
-        badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200';
+        badge.textContent = '● Off';
+        badge.title = 'Ngoại tuyến (Offline)';
+        badge.className = 'px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200 whitespace-nowrap shrink-0';
       }
     };
 
@@ -326,7 +328,11 @@ class AppController {
 
     const totalWordsBadge = document.getElementById('total-words-badge');
     if (totalWordsBadge) {
-      totalWordsBadge.textContent = `${this.vocabularies.length} từ vựng`;
+      totalWordsBadge.textContent = `${this.vocabularies.length.toLocaleString('vi-VN')} từ vựng`;
+    }
+    const vipDescEl = document.getElementById('home-vip-desc');
+    if (vipDescEl) {
+      vipDescEl.textContent = `${this.vocabularies.length.toLocaleString('vi-VN')} từ Oxford, TOEIC, IELTS & Màn hình khóa`;
     }
 
     const notesCountBadge = document.getElementById('home-notes-count');
@@ -640,7 +646,7 @@ class AppController {
     }
 
     if (lockAudioBtn) {
-      lockAudioBtn.textContent = this.dailyLockScreenPlaying ? '⏹️ Tắt khung màn hình khóa' : '📺 Hiện trên Màn hình khóa';
+      lockAudioBtn.textContent = this.dailyLockScreenPlaying ? '⏹️ Tắt màn hình khóa' : '📺 Màn hình khóa';
       lockAudioBtn.onclick = () => this.toggleDailyLockScreenAudio(dailyWords, topicLabel);
     }
   }
@@ -682,7 +688,7 @@ class AppController {
     return this.lockScreenAudioUrl;
   }
 
-  buildLockScreenArtwork(w, idx, total, topicLabel = '') {
+  buildLockScreenArtwork(w, idx, total, topicLabel = '', allWords = []) {
     try {
       const size = 512;
       const canvas = document.createElement('canvas');
@@ -691,97 +697,111 @@ class AppController {
       const ctx = canvas.getContext('2d');
       if (!ctx) return null;
 
-      // Dark atmospheric background with aqua accents
+      // Deep ocean midnight gradient matching new Aqua S brand
       const grad = ctx.createLinearGradient(0, 0, size, size);
-      grad.addColorStop(0, '#090d16');
-      grad.addColorStop(0.55, '#0f172a');
-      grad.addColorStop(1, '#020617');
+      grad.addColorStop(0, '#061529');
+      grad.addColorStop(0.55, '#0B2540');
+      grad.addColorStop(1, '#041020');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, size, size);
 
-      // Aqua border
-      ctx.strokeStyle = '#00F2FE';
-      ctx.lineWidth = 6;
-      ctx.strokeRect(3, 3, size - 6, size - 6);
+      // Subtle Aqua border
+      ctx.strokeStyle = 'rgba(0, 240, 254, 0.45)';
+      ctx.lineWidth = 5;
+      ctx.strokeRect(2.5, 2.5, size - 5, size - 5);
 
-      // Top header badge
-      ctx.fillStyle = 'rgba(0, 242, 254, 0.12)';
-      ctx.beginPath();
-      ctx.roundRect(24, 24, size - 48, 44, 22);
-      ctx.fill();
-
-      ctx.fillStyle = '#00F2FE';
-      ctx.font = 'bold 20px -apple-system, BlinkMacSystemFont, sans-serif';
-      const pillText = `SMART ENGLISH • ${idx + 1}/${total}`;
-      ctx.fillText(pillText, 40, 53);
-
-      // Word in large bold Aqua
-      ctx.fillStyle = '#FFFFFF';
-      let fontSize = 56;
-      ctx.font = `bold ${fontSize}px -apple-system, BlinkMacSystemFont, sans-serif`;
-      const wordText = String(w.word || '');
-      while (fontSize > 28 && ctx.measureText(wordText).width > size - 64) {
-        fontSize -= 4;
-        ctx.font = `bold ${fontSize}px -apple-system, BlinkMacSystemFont, sans-serif`;
-      }
-      ctx.fillText(wordText, 32, 160);
-
-      // IPA in Aqua
-      ctx.fillStyle = '#38bdf8';
-      ctx.font = '600 24px -apple-system, BlinkMacSystemFont, sans-serif';
-      const metaLine = [w.ipa, w.part_of_speech ? `(${w.part_of_speech})` : ''].filter(Boolean).join('  ');
-      ctx.fillText(metaLine.slice(0, 36), 32, 205);
-
-      // Divider
-      ctx.strokeStyle = 'rgba(0, 242, 254, 0.3)';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(32, 230);
-      ctx.lineTo(size - 32, 230);
-      ctx.stroke();
-
-      // Vietnamese Meaning wrapped nicely
-      ctx.fillStyle = '#f8fafc';
-      ctx.font = 'bold 30px -apple-system, BlinkMacSystemFont, sans-serif';
-      const wrapLines = (text, maxW, maxLines) => {
-        const words = String(text || '').split(/\s+/);
-        const lines = [];
-        let line = '';
-        for (const token of words) {
-          const test = line ? `${line} ${token}` : token;
-          if (ctx.measureText(test).width > maxW && line) {
-            lines.push(line);
-            line = token;
-            if (lines.length >= maxLines) break;
-          } else {
-            line = test;
-          }
+      const fontSans = '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      const trimToWidth = (txt, maxW) => {
+        let s = String(txt || '');
+        if (ctx.measureText(s).width <= maxW) return s;
+        while (s.length > 3 && ctx.measureText(`${s}…`).width > maxW) {
+          s = s.slice(0, -1);
         }
-        if (line && lines.length < maxLines) lines.push(line);
-        return lines;
+        return `${s}…`;
       };
 
-      const meaningLines = wrapLines(w.meaning_vi || '', size - 64, 3);
-      meaningLines.forEach((ln, lineIdx) => {
-        ctx.fillText(ln, 32, 280 + lineIdx * 40);
+      // Top Header Pill
+      ctx.fillStyle = 'rgba(0, 240, 254, 0.14)';
+      ctx.beginPath();
+      ctx.roundRect(20, 18, size - 40, 38, 19);
+      ctx.fill();
+
+      ctx.fillStyle = '#67E8F9';
+      ctx.font = `bold 18px ${fontSans}`;
+      ctx.fillText(`SMART ENGLISH • HÔM NAY (${idx + 1}/${total})`, 34, 43);
+
+      // Active Spotlight Card
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+      ctx.beginPath();
+      ctx.roundRect(20, 68, size - 40, 126, 18);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.5)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Word + IPA on active spotlight card
+      ctx.fillStyle = '#FFFFFF';
+      let wordSize = 36;
+      ctx.font = `bold ${wordSize}px ${fontSans}`;
+      const wordStr = String(w.word || '');
+      while (wordSize > 22 && ctx.measureText(wordStr).width > size - 72) {
+        wordSize -= 2;
+        ctx.font = `bold ${wordSize}px ${fontSans}`;
+      }
+      ctx.fillText(wordStr, 36, 112);
+
+      ctx.fillStyle = '#38BDF8';
+      ctx.font = `600 19px ${fontSans}`;
+      const ipaPos = [w.ipa, w.part_of_speech ? `(${w.part_of_speech})` : ''].filter(Boolean).join(' ');
+      ctx.fillText(trimToWidth(ipaPos, size - 72), 36, 140);
+
+      ctx.fillStyle = '#F8FAFC';
+      ctx.font = `bold 22px ${fontSans}`;
+      ctx.fillText(trimToWidth(w.meaning_vi || '', size - 72), 36, 174);
+
+      // Daily Words Full List (shows up to 7 words per slide so 5-word daily pack renders 100% visible)
+      const listWords = Array.isArray(allWords) && allWords.length > 0 ? allWords : [w];
+      const perPage = 7;
+      const pageIdx = Math.floor(idx / perPage);
+      const start = pageIdx * perPage;
+      const visibleWords = listWords.slice(start, start + perPage);
+      const totalPages = Math.max(1, Math.ceil(listWords.length / perPage));
+
+      ctx.fillStyle = '#7DD3FC';
+      ctx.font = `bold 15px ${fontSans}`;
+      const listHeader = totalPages > 1
+        ? `DANH SÁCH HÔM NAY (${listWords.length} TỪ • TRANG ${pageIdx + 1}/${totalPages})`
+        : `TẤT CẢ TỪ VỰNG HÔM NAY (${listWords.length} TỪ)`;
+      ctx.fillText(listHeader, 24, 220);
+
+      visibleWords.forEach((item, offset) => {
+        const realIdx = start + offset;
+        const yTop = 232 + offset * 37;
+        const isActive = realIdx === idx;
+
+        if (isActive) {
+          ctx.fillStyle = 'rgba(0, 240, 254, 0.22)';
+          ctx.beginPath();
+          ctx.roundRect(20, yTop, size - 40, 32, 10);
+          ctx.fill();
+        }
+
+        ctx.fillStyle = isActive ? '#67E8F9' : '#CBD5E1';
+        ctx.font = `${isActive ? 'bold' : '600'} 19px ${fontSans}`;
+        const rowPrefix = isActive ? `▶ ${realIdx + 1}. ` : `${realIdx + 1}. `;
+        const rowText = `${rowPrefix}${item.word} — ${item.meaning_vi || ''}`;
+        ctx.fillText(trimToWidth(rowText, size - 60), 30, yTop + 23);
       });
 
-      // Example sentence at bottom
-      const firstEx = Array.isArray(w.examples) && w.examples[0] ? w.examples[0].en : '';
-      if (firstEx) {
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = 'italic 20px -apple-system, BlinkMacSystemFont, sans-serif';
-        const exLines = wrapLines(`“${firstEx}”`, size - 64, 2);
-        exLines.forEach((ln, lineIdx) => {
-          ctx.fillText(ln, 32, 420 + lineIdx * 28);
-        });
-      }
-
-      // Return Blob Object URL instead of raw base64 (iOS Safari requires real object URL for artwork)
+      // Return Blob Object URL cleanly (revoke old one to prevent memory leaks)
       return new Promise((resolve) => {
         canvas.toBlob((blob) => {
           if (!blob) return resolve(null);
+          if (this.lastLockScreenArtworkUrl) {
+            try { URL.revokeObjectURL(this.lastLockScreenArtworkUrl); } catch (e) {}
+          }
           const objUrl = URL.createObjectURL(blob);
+          this.lastLockScreenArtworkUrl = objUrl;
           resolve(objUrl);
         }, 'image/png');
       });
@@ -802,15 +822,42 @@ class AppController {
     if (wordEl) wordEl.textContent = `${idx + 1}/${total} • ${w.word} ${w.ipa || ''}`.trim();
     if (meaningEl) meaningEl.textContent = w.meaning_vi || '';
 
+    const allListWrap = document.getElementById('daily-lockscreen-all-list');
+    if (allListWrap) {
+      allListWrap.innerHTML = '';
+      this.dailyLockScreenWords.forEach((item, i) => {
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        const isCurrent = i === idx;
+        pill.className = isCurrent
+          ? 'px-2 py-0.5 rounded-lg bg-cyan-500/25 border border-cyan-300/60 text-cyan-200 text-[10px] font-bold transition'
+          : 'px-2 py-0.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 text-[10px] font-medium transition';
+        pill.textContent = `${i + 1}. ${item.word} (${item.meaning_vi})`;
+        pill.addEventListener('click', () => {
+          this.dailyLockScreenIndex = i;
+          this.updateDailyLockScreenCard(true);
+        });
+        allListWrap.appendChild(pill);
+      });
+    }
+
     if (typeof navigator !== 'undefined' && 'mediaSession' in navigator && typeof MediaMetadata !== 'undefined') {
       try {
-        const artworkUrl = await this.buildLockScreenArtwork(w, idx, total, this.dailyLockScreenTopicLabel);
-        
-        // Cung cấp đầy đủ title, artist, album và artwork cho iOS Now Playing
+        const artworkUrl = await this.buildLockScreenArtwork(
+          w,
+          idx,
+          total,
+          this.dailyLockScreenTopicLabel,
+          this.dailyLockScreenWords
+        );
+        const allCompact = this.dailyLockScreenWords
+          .map((item, i) => `${i + 1}.${item.word}: ${item.meaning_vi}`)
+          .join(' • ');
+
         navigator.mediaSession.metadata = new MediaMetadata({
-          title: `[${idx + 1}/${total}] ${w.word}  ${w.ipa || ''}`.trim(),
-          artist: `${w.meaning_vi || ''}`,
-          album: `Smart English • ${this.dailyLockScreenTopicLabel}`,
+          title: `▶ ${w.word} — ${w.meaning_vi || ''}`.trim(),
+          artist: `[${idx + 1}/${total}] ${w.ipa ? w.ipa + ' • ' : ''}${this.dailyLockScreenWords.map(item => item.word).join(', ')}`,
+          album: allCompact,
           artwork: [
             ...(artworkUrl ? [{ src: artworkUrl, sizes: '512x512', type: 'image/png' }] : []),
             { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }
@@ -865,7 +912,7 @@ class AppController {
       } catch (err) {}
     }
     const lockAudioBtn = document.getElementById('btn-daily-lockscreen-audio');
-    if (lockAudioBtn) lockAudioBtn.textContent = '📺 Hiện trên Màn hình khóa';
+    if (lockAudioBtn) lockAudioBtn.textContent = '📺 Màn hình khóa';
     document.getElementById('daily-lockscreen-status')?.classList.add('hidden');
   }
 
@@ -880,12 +927,11 @@ class AppController {
       return;
     }
 
-    const preview = dailyWords.slice(0, 5).map(w => `${w.word}: ${w.meaning_vi}`).join('\n');
-    const extra = dailyWords.length > 5 ? `\n(+${dailyWords.length - 5} từ khác hôm nay)` : '';
+    const preview = dailyWords.map((w, i) => `${i + 1}. ${w.word}: ${w.meaning_vi}`).join('\n');
     const scopeTxt = topicLabel && topicLabel !== 'Tất cả chủ đề' ? ` [${topicLabel}]` : '';
     const ok = NotificationManager.sendLocalNotification(
       `📅 ${dailyWords.length} từ vựng hôm nay${scopeTxt} (${dateStr})`,
-      `${preview}${extra}`
+      preview
     );
     if (!ok) {
       alert('Không thể gửi thông báo lúc này. Kiểm tra lại quyền thông báo của ứng dụng.');
@@ -911,7 +957,7 @@ class AppController {
     this.dailyLockScreenPlaying = true;
 
     const lockAudioBtn = document.getElementById('btn-daily-lockscreen-audio');
-    if (lockAudioBtn) lockAudioBtn.textContent = '⏹️ Tắt khung màn hình khóa';
+    if (lockAudioBtn) lockAudioBtn.textContent = '⏹️ Tắt màn hình khóa';
 
     const statusCard = document.getElementById('daily-lockscreen-status');
     statusCard?.classList.remove('hidden');

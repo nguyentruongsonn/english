@@ -1,12 +1,12 @@
 {
-  "name": "Học Từ Vựng Tiếng Anh - Smart English",
-  "short_name": "Tiếng Anh",
+  "name": "Smart English - Học Từ Vựng",
+  "short_name": "Smart English",
   "description": "Ứng dụng học từ vựng tiếng Anh thông minh với giải thích tiếng Việt, ví dụ ngữ cảnh, phát âm chuẩn và thuật toán SRS.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#F8FAFC",
-  "theme_color": "#4F46E5",
+  "background_color": "#061529",
+  "theme_color": "#0B2540",
   "orientation": "portrait-primary",
   "icons": [
     {

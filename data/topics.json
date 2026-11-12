@@ -266,7 +266,7 @@
     "title_en": "Oxford 3000 & 5000 Core Vocabulary",
     "icon": "📘",
     "color": "teal",
-    "description": "Bộ từ vựng chuẩn quốc tế Oxford 3000 & 5000 (CEFR B1–C1)",
+    "description": "Kho từ vựng chuẩn quốc tế Oxford 3000 & 5000 (CEFR B1–C1)",
     "is_group": true
   },
   {
@@ -304,5 +304,23 @@
     "icon": "🚀",
     "color": "violet",
     "description": "Từ vựng C1 nâng cao cho IELTS/TOEIC và đọc hiểu chuyên sâu"
+  },
+  {
+    "id": "ox_adverbs_connect",
+    "parent_id": "oxford",
+    "title_vi": "Trạng từ & Từ nối (Oxford 3000)",
+    "title_en": "Core Adverbs & Linking Words",
+    "icon": "🔗",
+    "color": "cyan",
+    "description": "Trạng từ tần suất, mức độ và từ nối logic quan trọng trong Oxford 3000"
+  },
+  {
+    "id": "ox_work_society",
+    "parent_id": "oxford",
+    "title_vi": "Kinh tế, Công việc & Xã hội (B2)",
+    "title_en": "Work, Economy & Society (Oxford B2)",
+    "icon": "🌐",
+    "color": "emerald",
+    "description": "Từ vựng trọng tâm Oxford 3000–5000 chủ đề nghề nghiệp, tài chính & cộng đồng"
   }
 ]

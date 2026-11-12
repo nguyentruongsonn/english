@@ -7,12 +7,12 @@
   
   <!-- PWA & Mobile Meta Tags -->
   <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#4F46E5">
+  <meta name="theme-color" content="#0B2540">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="Học Tiếng Anh">
-  <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+  <meta name="apple-mobile-web-app-title" content="Smart English">
+  <link rel="apple-touch-icon" href="icons/icon-192.png?v=19">
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg?v=19">
 
   <!-- Standalone Offline CSS & Local Compiled Tailwind CSS (100% Offline Ready) -->
   <link rel="stylesheet" href="css/tailwind.min.css">
@@ -24,37 +24,46 @@
   <div id="app-shell" class="app-viewport-shell mx-auto w-full max-w-md flex flex-col bg-white shadow-2xl relative overflow-hidden">
     
     <!-- Top Header Bar -->
-    <header class="pt-safe px-4 py-3 bg-white/95 backdrop-blur border-b border-slate-100 flex items-center justify-between z-20 sticky top-0">
-      <div class="flex items-center space-x-2">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center text-white shadow-sm">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+    <header class="pt-safe px-3 py-2.5 bg-white/95 backdrop-blur border-b border-slate-100 flex items-center justify-between gap-2 z-20 sticky top-0">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#061529] to-[#0B2540] border border-cyan-400/30 flex items-center justify-center shadow-sm shrink-0 overflow-hidden">
+          <svg class="w-7 h-7" viewBox="0 0 512 512" aria-hidden="true">
+            <defs>
+              <linearGradient id="hdrAqua" x1="15%" y1="0%" x2="85%" y2="100%">
+                <stop offset="0%" stop-color="#78F8FF" />
+                <stop offset="50%" stop-color="#00F0FE" />
+                <stop offset="100%" stop-color="#0EB9F5" />
+              </linearGradient>
+            </defs>
+            <path d="M 345 157.5 C 325 97.5, 172.5 100, 177.5 180 C 182.5 250, 330 262, 334.5 332 C 339.5 412, 187 414.5, 167 354.5"
+                  fill="none" stroke="url(#hdrAqua)" stroke-width="64" stroke-linecap="round" />
+            <path d="M 380 95 L 385 111 L 401 116 L 385 121 L 380 137 L 375 121 L 359 116 L 375 111 Z" fill="#A5F3FC" />
           </svg>
         </div>
-        <div>
-          <h1 class="text-base font-bold text-slate-900 leading-tight">Smart English</h1>
-          <p class="text-[11px] text-slate-400 font-medium">Học theo chủ đề & SRS</p>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-black text-slate-900 leading-tight whitespace-nowrap">Smart English</h1>
+          <p class="text-[10px] text-slate-400 font-medium whitespace-nowrap">Học từ vựng SRS</p>
         </div>
       </div>
 
       <!-- Streak & Badge Status -->
-      <div class="flex items-center space-x-1.5">
-        <span id="network-status-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-          ● Online
+      <div class="flex items-center gap-1 shrink-0">
+        <span id="network-status-badge" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap shrink-0">
+          ● On
         </span>
-        <button id="btn-auth-header" type="button" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition flex items-center gap-1">
+        <button id="btn-auth-header" type="button" class="px-2 py-1 rounded-full text-[10px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition flex items-center gap-1 whitespace-nowrap shrink-0">
           <span>👤</span>
-          <span id="auth-header-label">Đăng nhập</span>
+          <span id="auth-header-label" class="max-w-[68px] truncate">Đăng nhập</span>
         </button>
-        <span id="vip-status-badge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-100 text-amber-800 border border-amber-300">
+        <span id="vip-status-badge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-black bg-amber-100 text-amber-800 border border-amber-300 whitespace-nowrap shrink-0">
           👑 VIP
         </span>
-        <div id="header-streak" class="flex items-center space-x-1 px-2.5 py-1 rounded-full bg-orange-50 border border-orange-100 text-orange-600 font-bold text-xs shadow-xs">
+        <div id="header-streak" class="flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-orange-50 border border-orange-100 text-orange-600 font-bold text-[11px] shadow-xs whitespace-nowrap shrink-0">
           <span>🔥</span>
           <span id="streak-count">0</span>
         </div>
-        <button id="btn-quick-audio" title="Thử loa" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <button id="btn-quick-audio" title="Thử loa" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition shrink-0">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
           </svg>
         </button>
@@ -62,16 +71,16 @@
     </header>
 
     <!-- Main Content Area -->
-    <main id="app-main" class="flex-1 overflow-y-auto no-scrollbar relative p-4 pb-24">
+    <main id="app-main" class="flex-1 overflow-y-auto no-scrollbar relative p-3.5 sm:p-4 pb-24">
       
       <!-- VIEW 1: HOME DASHBOARD -->
-      <section id="view-home" class="space-y-4">
+      <section id="view-home" class="space-y-3.5 sm:space-y-4">
         <!-- VIP Upgrade Banner (Shown for Free Users) -->
         <div id="home-vip-banner" class="rounded-2xl p-3.5 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-white shadow-md flex items-center justify-between gap-3">
           <div class="min-w-0">
             <span class="inline-block px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-black tracking-wider uppercase mb-0.5">⭐ Mở khóa toàn bộ</span>
             <h4 class="text-xs font-black truncate">Nâng cấp VIP Trọn Đời</h4>
-            <p class="text-[10px] text-amber-100">7.618 từ Oxford, TOEIC, IELTS & Màn hình khóa</p>
+            <p id="home-vip-desc" class="text-[10px] text-amber-100">8.183 từ Oxford, TOEIC, IELTS & Màn hình khóa</p>
           </div>
           <button id="btn-open-vip-modal" type="button" class="px-3 py-2 rounded-xl bg-white text-amber-700 font-extrabold text-xs shadow-sm hover:bg-amber-50 active:scale-95 transition shrink-0">
             Nâng cấp 99k
@@ -124,32 +133,33 @@
             <option value="all">🌐 Tất cả chủ đề</option>
           </select>
 
-          <div id="daily-word-chips" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto no-scrollbar">
+          <div id="daily-word-chips" class="flex flex-wrap gap-1.5">
             <!-- Dynamically populated daily words -->
           </div>
 
           <div class="grid grid-cols-2 gap-2 pt-1 border-t border-slate-50">
-            <button id="btn-daily-lockscreen-audio" type="button" class="px-2.5 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800 font-bold text-[11px] transition active:scale-98">
-              📺 Hiện trên Màn hình khóa
+            <button id="btn-daily-lockscreen-audio" type="button" class="px-2 py-2.5 rounded-xl bg-slate-900 text-white hover:bg-slate-800 font-bold text-[11px] transition active:scale-98 flex items-center justify-center gap-1 whitespace-nowrap">
+              📺 Màn hình khóa
             </button>
-            <button id="btn-daily-notify" type="button" class="px-2.5 py-2 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 font-bold text-[11px] transition">
+            <button id="btn-daily-notify" type="button" class="px-2 py-2.5 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 font-bold text-[11px] transition flex items-center justify-center gap-1 whitespace-nowrap">
               🔔 Thông báo ngay
             </button>
           </div>
 
           <!-- Live Lock Screen Now-Playing Mini Preview -->
-          <div id="daily-lockscreen-status" class="hidden rounded-2xl bg-slate-900 text-white p-3 space-y-2 shadow-sm">
+          <div id="daily-lockscreen-status" class="hidden rounded-2xl bg-[#0B172A] border border-cyan-500/25 text-white p-3 space-y-2 shadow-sm">
             <div class="flex items-center justify-between gap-2">
               <div class="min-w-0">
-                <p id="daily-lockscreen-word" class="text-xs font-black truncate">commute /kəˈmjuːt/</p>
-                <p id="daily-lockscreen-meaning" class="text-[11px] text-slate-300 truncate">đi lại hàng ngày</p>
+                <p id="daily-lockscreen-word" class="text-xs font-black text-cyan-300 truncate">commute /kəˈmjuːt/</p>
+                <p id="daily-lockscreen-meaning" class="text-[11px] text-slate-200 truncate">đi lại hàng ngày</p>
               </div>
               <div class="flex items-center gap-1 shrink-0">
                 <button id="btn-lockscreen-prev" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center justify-center" title="Từ trước">⏮</button>
                 <button id="btn-lockscreen-next" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center justify-center" title="Từ tiếp">⏭</button>
               </div>
             </div>
-            <p class="text-[10px] text-indigo-300 leading-snug">Đang phát khung Now Playing — tắt màn hình iPhone sẽ thấy thẻ từ vựng giống Spotify/YouTube (bấm ⏮ ⏭ để đổi từ).</p>
+            <div id="daily-lockscreen-all-list" class="flex flex-wrap gap-1 pt-1.5 border-t border-white/10"></div>
+            <p class="text-[10px] text-cyan-200/80 leading-snug">Đang phát khung Now Playing — tắt màn hình iPhone sẽ thấy toàn bộ từ hôm nay trên thẻ ảnh (chạm vào ảnh bìa trên màn hình khóa để phóng to cả danh sách).</p>
           </div>
         </div>
 
@@ -161,7 +171,7 @@
             </button>
             <h3 id="topics-section-title" class="text-sm font-bold text-slate-800 uppercase tracking-wider truncate">📚 Chủ đề từ vựng</h3>
           </div>
-          <span id="total-words-badge" class="text-xs text-brand-600 font-bold shrink-0">7,618 từ vựng</span>
+          <span id="total-words-badge" class="text-xs text-brand-600 font-bold shrink-0">8.183 từ vựng</span>
         </div>
 
         <!-- Topics Grid -->
@@ -711,7 +721,7 @@
         </div>
 
         <div class="text-xs text-slate-600 space-y-1.5 p-3 rounded-2xl bg-slate-50 border border-slate-100">
-          <p class="flex items-center gap-1.5">✓ Mở khóa toàn bộ 30 chủ đề (7.849 từ Oxford/TOEIC/IELTS)</p>
+          <p class="flex items-center gap-1.5">✓ Mở khóa toàn bộ 32 chủ đề (8.183 từ Oxford/TOEIC/IELTS)</p>
           <p class="flex items-center gap-1.5">✓ Khung thẻ từ vựng Màn hình khóa chuẩn Spotify/YouTube</p>
           <p class="flex items-center gap-1.5">✓ Tự động kích hoạt ngay sau khi quét mã ngân hàng VietQR</p>
         </div>

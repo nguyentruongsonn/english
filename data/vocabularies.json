@@ -129246,5 +129246,5015 @@
         "vi": "Thanh toán QR đã trở nên phổ biến khắp các cửa hàng địa phương."
       }
     ]
+  },
+  {
+    "id": "ox_cor_m61",
+    "topic_id": "ox_core_verbs",
+    "word": "enable",
+    "ipa": "/ɪˈneɪbl/",
+    "part_of_speech": "v",
+    "meaning_vi": "cho phép, kích hoạt",
+    "explanation_vi": "Tạo điều kiện giúp ai đó hoặc hệ thống thực hiện việc gì.",
+    "examples": [
+      {
+        "en": "Two-step verification enables stronger account security.",
+        "vi": "Xác thực hai bước giúp tăng cường bảo mật tài khoản."
+      }
+    ]
+  },
+  {
+    "id": "ox_cor_m62",
+    "topic_id": "ox_core_verbs",
+    "word": "encourage",
+    "ipa": "/ɪnˈkɜːrɪdʒ/",
+    "part_of_speech": "v",
+    "meaning_vi": "khuyến khích, động viên",
+    "explanation_vi": "Tiếp thêm tự tin hoặc thúc đẩy ai đó tiếp tục làm điều tốt.",
+    "examples": [
+      {
+        "en": "Teachers encourage students to speak without fear.",
+        "vi": "Giáo viên khuyến khích học sinh mạnh dạn nói không sợ sai."
+      }
+    ]
+  },
+  {
+    "id": "ox_cor_m63",
+    "topic_id": "ox_core_verbs",
+    "word": "enforce",
+    "ipa": "/ɪnˈfɔːrs/",
+    "part_of_speech": "v",
+    "meaning_vi": "thực thi, bắt buộc tuân thủ",
+    "explanation_vi": "Áp dụng quy định hoặc luật lệ một cách nghiêm ngặt.",
+    "examples": [
+      {
+        "en": "Servers enforce rate limits to block automated abuse.",
+        "vi": "Máy chủ áp dụng giới hạn tần suất để chặn lạm dụng tự động."
+      }
+    ]
+  },
+  {
+    "id": "ox_cor_m64",
+    "topic_id": "ox_core_verbs",
+    "word": "engage",
+    "ipa": "/ɪnˈɡeɪdʒ/",
+    "part_of_speech": "v",
+    "meaning_vi": "thu hút, tham gia vào",
+    "explanation_vi": "Giữ sự chú ý hoặc trực tiếp tham gia hoạt động.",
+    "examples": [
+      {
+        "en": "Interactive quizzes engage learners far better than static text.",
+        "vi": "Bài tập tương tác thu hút người học tốt hơn nhiều so với chữ thuần túy."
+      }
+    ]
+  },
+  {
+    "id": "ox_cor_m65",
+    "topic_id": "ox_core_verbs",
+    "word": "enhance",
+    "ipa": "/ɪnˈhæns/",
+    "part_of_speech": "v",
+    "meaning_vi": "nâng cao, cải thiện",
+    "explanation_vi": "Làm tăng giá trị, chất lượng hoặc hiệu suất của thứ gì.",
+    "examples": [
+      {
+        "en": "Clear typography enhances mobile readability.",
+        "vi": "Kiểu chữ rõ ràng giúp nâng cao trải nghiệm đọc trên điện thoại."
+      }
+    ]
+  },
+  {
+    "id": "ox_cor_m66",
+    "topic_id": "ox_core_verbs",
+    "word": "ensure",
+    "ipa": "/ɪnˈʃʊr/",
+    "part_of_speech": "v",
+    "meaning_vi": "đảm bảo, chắc chắn",
+    "explanation_vi": "Làm mọi cách cần thiết để điều gì đó chắc chắn xảy ra.",
+    "examples": [
+      {
+        "en": "Run automated checks to ensure every lesson loads offline.",
+        "vi": "Chạy kiểm tra tự động để đảm bảo mọi bài học đều mở được ngoại tuyến."
+      }
+    ]
+  },
+  {
+    "id": "ox_cor_m67",
+    "topic_id": "ox_core_verbs",
+    "word": "establish",
+    "ipa": "/ɪˈstæblɪʃ/",
+    "part_of_speech": "v",
+    "meaning_vi": "thiết lập, thành lập",
+    "explanation_vi": "Xây dựng tổ chức, thói quen hoặc quy tắc lâu dài.",
+    "examples": [
+      {
+        "en": "Establish a fixed ten-minute morning review habit.",
+        "vi": "Hãy thiết lập thói quen ôn tập cố định mười phút mỗi sáng."
+      }
+    ]
+  },
+  {
+    "id": "ox_cor_m68",
+    "topic_id": "ox_core_verbs",
+    "word": "evaluate",
+    "ipa": "/ɪˈvæljueɪt/",
+    "part_of_speech": "v",
+    "meaning_vi": "đánh giá, thẩm định",
+    "explanation_vi": "Xem xét giá trị hoặc hiệu quả một cách có hệ thống.",
+    "examples": [
+      {
+        "en": "We evaluate quiz accuracy at the end of each week.",
+        "vi": "Chúng tôi đánh giá độ chính xác bài kiểm tra vào cuối mỗi tuần."
+      }
+    ]
+  },
+  {
+    "id": "ox_cor_m69",
+    "topic_id": "ox_core_verbs",
+    "word": "evolve",
+    "ipa": "/ɪˈvɑːlv/",
+    "part_of_speech": "v",
+    "meaning_vi": "tiến hóa, phát triển dần",
+    "explanation_vi": "Thay đổi và hoàn thiện từng bước theo thời gian.",
+    "examples": [
+      {
+        "en": "Human languages constantly evolve alongside new technology.",
+        "vi": "Ngôn ngữ loài người luôn phát triển cùng với công nghệ mới."
+      }
+    ]
+  },
+  {
+    "id": "ox_cor_m610",
+    "topic_id": "ox_core_verbs",
+    "word": "exceed",
+    "ipa": "/ɪkˈsiːd/",
+    "part_of_speech": "v",
+    "meaning_vi": "vượt quá, vượt trội",
+    "explanation_vi": "Nhiều hơn hoặc tốt hơn mức giới hạn dự kiến.",
+    "examples": [
+      {
+        "en": "Request counts must not exceed the allowed quota.",
+        "vi": "Số lượt yêu cầu không được vượt quá hạn mức cho phép."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m61",
+    "topic_id": "ox_descriptive_adj",
+    "word": "explicit",
+    "ipa": "/ɪkˈsplɪsɪt/",
+    "part_of_speech": "adj",
+    "meaning_vi": "rõ ràng, dứt khoát",
+    "explanation_vi": "Diễn đạt trực tiếp, minh bạch, không úp mở.",
+    "examples": [
+      {
+        "en": "Set explicit deadlines before starting the sprint.",
+        "vi": "Hãy đặt hạn chót rõ ràng trước khi bắt đầu giai đoạn làm việc."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m62",
+    "topic_id": "ox_descriptive_adj",
+    "word": "extensive",
+    "ipa": "/ɪkˈstensɪv/",
+    "part_of_speech": "adj",
+    "meaning_vi": "rộng lớn, sâu rộng",
+    "explanation_vi": "Bao phủ phạm vi rộng hoặc giàu chi tiết.",
+    "examples": [
+      {
+        "en": "The Oxford list provides extensive coverage of everyday speech.",
+        "vi": "Danh sách Oxford bao quát sâu rộng ngôn ngữ giao tiếp hằng ngày."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m63",
+    "topic_id": "ox_descriptive_adj",
+    "word": "external",
+    "ipa": "/ɪkˈstɜːrnl/",
+    "part_of_speech": "adj",
+    "meaning_vi": "bên ngoài, đối ngoại",
+    "explanation_vi": "Nằm ngoài phạm vi tổ chức hoặc thiết bị chính.",
+    "examples": [
+      {
+        "en": "Back up your vocabulary notes to external storage.",
+        "vi": "Hãy sao lưu ghi chú từ vựng sang bộ nhớ ngoài."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m64",
+    "topic_id": "ox_descriptive_adj",
+    "word": "feasible",
+    "ipa": "/ˈfiːzəbl/",
+    "part_of_speech": "adj",
+    "meaning_vi": "khả thi",
+    "explanation_vi": "Có thể thực hiện được một cách hợp lý.",
+    "examples": [
+      {
+        "en": "Daily spaced repetition is feasible even with a busy schedule.",
+        "vi": "Ôn tập giãn cách hằng ngày hoàn toàn khả thi dù lịch trình bận rộn."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m65",
+    "topic_id": "ox_descriptive_adj",
+    "word": "frequent",
+    "ipa": "/ˈfriːkwənt/",
+    "part_of_speech": "adj",
+    "meaning_vi": "thường xuyên",
+    "explanation_vi": "Xảy ra lặp đi lặp lại nhiều lần trong thời gian ngắn.",
+    "examples": [
+      {
+        "en": "Frequent short reviews beat rare marathon study sessions.",
+        "vi": "Ôn tập ngắn thường xuyên hiệu quả hơn học dồn dập hiếm hoi."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m66",
+    "topic_id": "ox_descriptive_adj",
+    "word": "fundamental",
+    "ipa": "/ˌfʌndəˈmentl/",
+    "part_of_speech": "adj",
+    "meaning_vi": "nền tảng, cơ bản nhất",
+    "explanation_vi": "Đóng vai trò gốc rễ quan trọng hàng đầu.",
+    "examples": [
+      {
+        "en": "Pronunciation and stress are fundamental to listening skills.",
+        "vi": "Phát âm và trọng âm là nền tảng của kỹ năng nghe."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m67",
+    "topic_id": "ox_descriptive_adj",
+    "word": "gradual",
+    "ipa": "/ˈɡrædʒuəl/",
+    "part_of_speech": "adj",
+    "meaning_vi": "từ từ, từng bước",
+    "explanation_vi": "Diễn ra chậm rãi và ổn định theo thời gian.",
+    "examples": [
+      {
+        "en": "Language fluency comes from gradual daily improvement.",
+        "vi": "Sự trôi chảy đến từ việc cải thiện từng bước mỗi ngày."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m68",
+    "topic_id": "ox_descriptive_adj",
+    "word": "identical",
+    "ipa": "/aɪˈdentɪkl/",
+    "part_of_speech": "adj",
+    "meaning_vi": "giống hệt nhau",
+    "explanation_vi": "Hoàn toàn tương đồng từng chi tiết nhỏ.",
+    "examples": [
+      {
+        "en": "Avoid using identical passwords across different websites.",
+        "vi": "Tránh dùng mật khẩu giống hệt nhau cho nhiều trang web."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m69",
+    "topic_id": "ox_descriptive_adj",
+    "word": "immense",
+    "ipa": "/ɪˈmens/",
+    "part_of_speech": "adj",
+    "meaning_vi": "bao la, khổng lồ",
+    "explanation_vi": "Rất lớn về quy mô, giá trị hoặc mức độ.",
+    "examples": [
+      {
+        "en": "Reading English stories brings immense long-term benefits.",
+        "vi": "Đọc truyện tiếng Anh mang lại lợi ích lâu dài to lớn."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m610",
+    "topic_id": "ox_descriptive_adj",
+    "word": "implicit",
+    "ipa": "/ɪmˈplɪsɪt/",
+    "part_of_speech": "adj",
+    "meaning_vi": "ngầm hiểu, hàm ẩn",
+    "explanation_vi": "Hiểu ngầm qua ngữ cảnh dù không nói thẳng ra.",
+    "examples": [
+      {
+        "en": "There was an implicit agreement to respect quiet hours.",
+        "vi": "Có một thỏa thuận ngầm về việc tôn trọng giờ yên tĩnh."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m611",
+    "topic_id": "ox_descriptive_adj",
+    "word": "incredible",
+    "ipa": "/ɪnˈkredəbl/",
+    "part_of_speech": "adj",
+    "meaning_vi": "đáng kinh ngạc, phi thường",
+    "explanation_vi": "Khó tin hoặc xuất sắc vượt mong đợi.",
+    "examples": [
+      {
+        "en": "She made incredible progress in just sixty days.",
+        "vi": "Cô ấy tiến bộ đáng kinh ngạc chỉ trong sáu mươi ngày."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m612",
+    "topic_id": "ox_descriptive_adj",
+    "word": "independent",
+    "ipa": "/ˌɪndɪˈpendənt/",
+    "part_of_speech": "adj",
+    "meaning_vi": "độc lập, tự chủ",
+    "explanation_vi": "Không bị chi phối hay phụ thuộc vào yếu tố khác.",
+    "examples": [
+      {
+        "en": "Independent learners actively check dictionary examples.",
+        "vi": "Người học tự chủ luôn chủ động xem ví dụ từ điển."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m613",
+    "topic_id": "ox_descriptive_adj",
+    "word": "initial",
+    "ipa": "/ɪˈnɪʃl/",
+    "part_of_speech": "adj",
+    "meaning_vi": "ban đầu, đầu tiên",
+    "explanation_vi": "Thuộc về giai đoạn khởi đầu của một quá trình.",
+    "examples": [
+      {
+        "en": "The initial setup takes less than two minutes.",
+        "vi": "Bước thiết lập ban đầu chỉ mất chưa tới hai phút."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m614",
+    "topic_id": "ox_descriptive_adj",
+    "word": "intense",
+    "ipa": "/ɪnˈtens/",
+    "part_of_speech": "adj",
+    "meaning_vi": "mãnh liệt, tập trung cao độ",
+    "explanation_vi": "Có cường độ mạnh hoặc đòi hỏi nỗ lực cao.",
+    "examples": [
+      {
+        "en": "Intense focus for fifteen minutes builds strong recall.",
+        "vi": "Tập trung cao độ mười lăm phút giúp rèn trí nhớ mạnh mẽ."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m615",
+    "topic_id": "ox_descriptive_adj",
+    "word": "internal",
+    "ipa": "/ɪnˈtɜːrnl/",
+    "part_of_speech": "adj",
+    "meaning_vi": "nội bộ, bên trong",
+    "explanation_vi": "Thuộc phần bên trong cơ thể, hệ thống hoặc công ty.",
+    "examples": [
+      {
+        "en": "Keep internal server keys strictly outside public code.",
+        "vi": "Giữ khóa máy chủ nội bộ hoàn toàn tách khỏi mã nguồn công khai."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m616",
+    "topic_id": "ox_descriptive_adj",
+    "word": "legitimate",
+    "ipa": "/lɪˈdʒɪtɪmət/",
+    "part_of_speech": "adj",
+    "meaning_vi": "hợp pháp, chính đáng",
+    "explanation_vi": "Tuân thủ luật pháp hoặc có lý do hoàn toàn thuyết phục.",
+    "examples": [
+      {
+        "en": "Always verify emails from legitimate official domains.",
+        "vi": "Luôn kiểm tra kỹ email từ tên miền chính thức hợp lệ."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m617",
+    "topic_id": "ox_descriptive_adj",
+    "word": "logical",
+    "ipa": "/ˈlɑːdʒɪkl/",
+    "part_of_speech": "adj",
+    "meaning_vi": "hợp lý, có logic",
+    "explanation_vi": "Tuân theo suy luận chặt chẽ, rõ ràng.",
+    "examples": [
+      {
+        "en": "Group words by theme for a logical study flow.",
+        "vi": "Nhóm từ theo chủ đề để có lộ trình học hợp lý."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m618",
+    "topic_id": "ox_descriptive_adj",
+    "word": "massive",
+    "ipa": "/ˈmæsɪv/",
+    "part_of_speech": "adj",
+    "meaning_vi": "to lớn, ồ ạt",
+    "explanation_vi": "Có kích thước hoặc số lượng cực kỳ lớn.",
+    "examples": [
+      {
+        "en": "Oxford 5000 unlocks massive comprehension in news reading.",
+        "vi": "Bộ Oxford 5000 mở khóa khả năng đọc hiểu tin tức vượt trội."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m619",
+    "topic_id": "ox_descriptive_adj",
+    "word": "moderate",
+    "ipa": "/ˈmɑːdərət/",
+    "part_of_speech": "adj",
+    "meaning_vi": "vừa phải, điều độ",
+    "explanation_vi": "Không quá ít cũng không quá nhiều, ở mức cân bằng.",
+    "examples": [
+      {
+        "en": "Start with a moderate daily target of ten words.",
+        "vi": "Hãy bắt đầu với mục tiêu vừa phải mười từ mỗi ngày."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m720",
+    "topic_id": "ox_descriptive_adj",
+    "word": "mutual",
+    "ipa": "/ˈmjuːtʃuəl/",
+    "part_of_speech": "adj",
+    "meaning_vi": "lẫn nhau, chung",
+    "explanation_vi": "Cả hai bên cùng chia sẻ cảm xúc hoặc quyền lợi.",
+    "examples": [
+      {
+        "en": "Healthy partnerships rely on mutual trust and respect.",
+        "vi": "Mối quan hệ bền vững dựa trên sự tin tưởng và tôn trọng lẫn nhau."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m721",
+    "topic_id": "ox_descriptive_adj",
+    "word": "narrow",
+    "ipa": "/ˈnæroʊ/",
+    "part_of_speech": "adj",
+    "meaning_vi": "hẹp, thu hẹp",
+    "explanation_vi": "Có chiều ngang nhỏ hoặc phạm vi giới hạn.",
+    "examples": [
+      {
+        "en": "Narrow down the quiz list to words you missed twice.",
+        "vi": "Thu hẹp danh sách trắc nghiệm về những từ bạn sai hai lần."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m722",
+    "topic_id": "ox_descriptive_adj",
+    "word": "noticeable",
+    "ipa": "/ˈnoʊtɪsəbl/",
+    "part_of_speech": "adj",
+    "meaning_vi": "dễ nhận thấy, đáng kể",
+    "explanation_vi": "Đủ rõ ràng để mọi người chú ý ngay.",
+    "examples": [
+      {
+        "en": "There is a noticeable improvement in your listening speed.",
+        "vi": "Tốc độ nghe của bạn đã cải thiện rõ rệt đáng kể."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m723",
+    "topic_id": "ox_descriptive_adj",
+    "word": "objective",
+    "ipa": "/əbˈdʒektɪv/",
+    "part_of_speech": "adj",
+    "meaning_vi": "khách quan",
+    "explanation_vi": "Dựa trên sự thật, không bị cảm xúc cá nhân chi phối.",
+    "examples": [
+      {
+        "en": "Compare test scores with an objective benchmark.",
+        "vi": "So sánh điểm thi dựa trên thước đo khách quan."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m724",
+    "topic_id": "ox_descriptive_adj",
+    "word": "obvious",
+    "ipa": "/ˈɑːbviəs/",
+    "part_of_speech": "adj",
+    "meaning_vi": "hiển nhiên, rõ rành rành",
+    "explanation_vi": "Dễ nhìn thấy hoặc hiểu ngay không cần giải thích.",
+    "examples": [
+      {
+        "en": "The lock badge makes VIP-only topics immediately obvious.",
+        "vi": "Biểu tượng ổ khóa giúp nhận ra ngay các chủ đề dành cho VIP."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m725",
+    "topic_id": "ox_descriptive_adj",
+    "word": "occasional",
+    "ipa": "/əˈkeɪʒənl/",
+    "part_of_speech": "adj",
+    "meaning_vi": "thỉnh thoảng, đôi khi",
+    "explanation_vi": "Xảy ra không thường xuyên.",
+    "examples": [
+      {
+        "en": "Take occasional breaks to keep your mind fresh.",
+        "vi": "Hãy nghỉ giải lao thỉnh thoảng để đầu óc luôn tỉnh táo."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m726",
+    "topic_id": "ox_descriptive_adj",
+    "word": "optimal",
+    "ipa": "/ˈɑːptɪməl/",
+    "part_of_speech": "adj",
+    "meaning_vi": "tối ưu, tốt nhất",
+    "explanation_vi": "Đạt hiệu quả cao nhất trong điều kiện hiện có.",
+    "examples": [
+      {
+        "en": "Evening review is the optimal time to lock in memories.",
+        "vi": "Ôn tập buổi tối là thời điểm tối ưu để khắc sâu trí nhớ."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m727",
+    "topic_id": "ox_descriptive_adj",
+    "word": "permanent",
+    "ipa": "/ˈpɜːrmənənt/",
+    "part_of_speech": "adj",
+    "meaning_vi": "vĩnh viễn, lâu dài",
+    "explanation_vi": "Tồn tại mãi mãi hoặc trong thời gian rất dài.",
+    "examples": [
+      {
+        "en": "Lifetime VIP gives permanent access to every chapter.",
+        "vi": "Gói VIP trọn đời cấp quyền truy cập vĩnh viễn mọi chương."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m728",
+    "topic_id": "ox_descriptive_adj",
+    "word": "persistent",
+    "ipa": "/pərˈsɪstənt/",
+    "part_of_speech": "adj",
+    "meaning_vi": "kiên trì, dai dẳng",
+    "explanation_vi": "Không bỏ cuộc dù gặp trở ngại.",
+    "examples": [
+      {
+        "en": "Persistent practice turns difficult terms into second nature.",
+        "vi": "Luyện tập kiên trì biến các từ khó thành phản xạ tự nhiên."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m729",
+    "topic_id": "ox_descriptive_adj",
+    "word": "potential",
+    "ipa": "/pəˈtenʃl/",
+    "part_of_speech": "adj",
+    "meaning_vi": "tiềm năng, tiềm ẩn",
+    "explanation_vi": "Có khả năng phát triển hoặc xảy ra trong tương lai.",
+    "examples": [
+      {
+        "en": "Check potential edge cases before pushing updates.",
+        "vi": "Kiểm tra các trường hợp tiềm ẩn trước khi đẩy bản cập nhật."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m730",
+    "topic_id": "ox_descriptive_adj",
+    "word": "practical",
+    "ipa": "/ˈpræktɪkl/",
+    "part_of_speech": "adj",
+    "meaning_vi": "thiết thực, thực tế",
+    "explanation_vi": "Hữu ích trong đời sống hằng ngày hơn là lý thuyết suông.",
+    "examples": [
+      {
+        "en": "Every card includes a practical everyday sentence.",
+        "vi": "Mỗi thẻ từ đều kèm theo một câu ví dụ giao tiếp thiết thực."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m731",
+    "topic_id": "ox_descriptive_adj",
+    "word": "precise",
+    "ipa": "/prɪˈsaɪs/",
+    "part_of_speech": "adj",
+    "meaning_vi": "chính xác từng chi tiết",
+    "explanation_vi": "Rõ ràng, chuẩn xác đến từng con số hay khái niệm.",
+    "examples": [
+      {
+        "en": "Use precise terminology when writing technical reports.",
+        "vi": "Dùng thuật ngữ chuẩn xác khi viết báo cáo kỹ thuật."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m732",
+    "topic_id": "ox_descriptive_adj",
+    "word": "primary",
+    "ipa": "/ˈpraɪmeri/",
+    "part_of_speech": "adj",
+    "meaning_vi": "chủ yếu, chính",
+    "explanation_vi": "Quan trọng nhất hoặc đứng đầu về thứ tự.",
+    "examples": [
+      {
+        "en": "Our primary goal is helping you remember words effortlessly.",
+        "vi": "Mục tiêu hàng đầu của chúng tôi là giúp bạn nhớ từ nhẹ nhàng."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m733",
+    "topic_id": "ox_descriptive_adj",
+    "word": "prior",
+    "ipa": "/ˈpraɪər/",
+    "part_of_speech": "adj",
+    "meaning_vi": "trước đó",
+    "explanation_vi": "Xảy ra trước một thời điểm hay sự kiện khác.",
+    "examples": [
+      {
+        "en": "No prior English certificate is needed to start here.",
+        "vi": "Bạn không cần chứng chỉ tiếng Anh trước đó để bắt đầu tại đây."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m734",
+    "topic_id": "ox_descriptive_adj",
+    "word": "prominent",
+    "ipa": "/ˈprɑːmɪnənt/",
+    "part_of_speech": "adj",
+    "meaning_vi": "nổi bật, xuất chúng",
+    "explanation_vi": "Dễ thu hút ánh nhìn hoặc giữ vị trí quan trọng.",
+    "examples": [
+      {
+        "en": "Place the daily word list in a prominent spot on Home.",
+        "vi": "Đặt danh sách từ hôm nay ở vị trí nổi bật trên Trang chủ."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m735",
+    "topic_id": "ox_descriptive_adj",
+    "word": "rational",
+    "ipa": "/ˈræʃnəl/",
+    "part_of_speech": "adj",
+    "meaning_vi": "có lý trí, hợp lẽ",
+    "explanation_vi": "Suy nghĩ chín chắn dựa trên lý lẽ thay vì cảm tính.",
+    "examples": [
+      {
+        "en": "Make rational decisions when budgeting monthly expenses.",
+        "vi": "Hãy quyết định hợp lý khi cân đối chi tiêu hằng tháng."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m736",
+    "topic_id": "ox_descriptive_adj",
+    "word": "remarkable",
+    "ipa": "/rɪˈmɑːrkəbl/",
+    "part_of_speech": "adj",
+    "meaning_vi": "đáng chú ý, xuất sắc",
+    "explanation_vi": "Khác biệt ấn tượng đáng để nhắc tới.",
+    "examples": [
+      {
+        "en": "Your seventy-day study streak is a remarkable achievement.",
+        "vi": "Chuỗi học bảy mươi ngày của bạn là thành tích rất đáng nể."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m737",
+    "topic_id": "ox_descriptive_adj",
+    "word": "reliable",
+    "ipa": "/rɪˈlaɪəbl/",
+    "part_of_speech": "adj",
+    "meaning_vi": "đáng tin cậy, ổn định",
+    "explanation_vi": "Hoạt động bền bỉ hoặc giữ đúng cam kết.",
+    "examples": [
+      {
+        "en": "Offline caching provides a reliable experience even on flights.",
+        "vi": "Bộ nhớ đệm ngoại tuyến mang lại trải nghiệm ổn định cả khi đi máy bay."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m738",
+    "topic_id": "ox_descriptive_adj",
+    "word": "reluctant",
+    "ipa": "/rɪˈlʌktənt/",
+    "part_of_speech": "adj",
+    "meaning_vi": "miễn cưỡng, ngại ngùng",
+    "explanation_vi": "Do dự chưa muốn làm điều gì đó.",
+    "examples": [
+      {
+        "en": "Beginners are often reluctant to speak out loud.",
+        "vi": "Người mới học thường ngại nói thành tiếng."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m739",
+    "topic_id": "ox_descriptive_adj",
+    "word": "restricted",
+    "ipa": "/rɪˈstrɪktɪd/",
+    "part_of_speech": "adj",
+    "meaning_vi": "bị hạn chế, giới hạn",
+    "explanation_vi": "Chỉ dành cho một nhóm đối tượng hoặc số lượng nhất định.",
+    "examples": [
+      {
+        "en": "Free users have restricted access after the first topic.",
+        "vi": "Người dùng miễn phí bị giới hạn truy cập sau chủ đề đầu tiên."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m740",
+    "topic_id": "ox_descriptive_adj",
+    "word": "rigid",
+    "ipa": "/ˈrɪdʒɪd/",
+    "part_of_speech": "adj",
+    "meaning_vi": "cứng nhắc, cố định",
+    "explanation_vi": "Khó thay đổi, thiếu sự linh hoạt.",
+    "examples": [
+      {
+        "en": "Avoid rigid schedules that leave no room for rest.",
+        "vi": "Tránh lịch trình cứng nhắc không có thời gian nghỉ ngơi."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m741",
+    "topic_id": "ox_descriptive_adj",
+    "word": "scarce",
+    "ipa": "/skers/",
+    "part_of_speech": "adj",
+    "meaning_vi": "khan hiếm, ít ỏi",
+    "explanation_vi": "Không đủ đáp ứng nhu cầu hiện có.",
+    "examples": [
+      {
+        "en": "Free uninterrupted focus time has become scarce today.",
+        "vi": "Thời gian tập trung trọn vẹn ngày nay trở nên hiếm hoi."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m742",
+    "topic_id": "ox_descriptive_adj",
+    "word": "sensitive",
+    "ipa": "/ˈsensətɪv/",
+    "part_of_speech": "adj",
+    "meaning_vi": "nhạy cảm, dễ tổn thương",
+    "explanation_vi": "Cần bảo mật cao hoặc dễ bị tác động bởi thay đổi nhỏ.",
+    "examples": [
+      {
+        "en": "Never print sensitive API secrets in browser logs.",
+        "vi": "Không bao giờ in khóa API nhạy cảm vào nhật ký trình duyệt."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m743",
+    "topic_id": "ox_descriptive_adj",
+    "word": "significant",
+    "ipa": "/sɪɡˈnɪfɪkənt/",
+    "part_of_speech": "adj",
+    "meaning_vi": "đáng kể, có ý nghĩa lớn",
+    "explanation_vi": "Đủ lớn để tạo ra sự khác biệt rõ ràng.",
+    "examples": [
+      {
+        "en": "Adding Oxford words brings significant value for exam prep.",
+        "vi": "Thêm bộ từ Oxford mang lại giá trị đáng kể cho việc ôn thi."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m744",
+    "topic_id": "ox_descriptive_adj",
+    "word": "simultaneous",
+    "ipa": "/ˌsaɪmlˈteɪniəs/",
+    "part_of_speech": "adj",
+    "meaning_vi": "đồng thời, cùng lúc",
+    "explanation_vi": "Xảy ra ngay tại một thời điểm như nhau.",
+    "examples": [
+      {
+        "en": "Supports simultaneous syncing across mobile and desktop.",
+        "vi": "Hỗ trợ đồng bộ đồng thời trên điện thoại và máy tính."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m745",
+    "topic_id": "ox_descriptive_adj",
+    "word": "sophisticated",
+    "ipa": "/səˈfɪstɪkeɪtɪd/",
+    "part_of_speech": "adj",
+    "meaning_vi": "tinh vi, phức tạp hiện đại",
+    "explanation_vi": "Thiết kế sắc sảo, trình độ cao hoặc công nghệ tiên tiến.",
+    "examples": [
+      {
+        "en": "SRS schedules reviews using a sophisticated memory curve.",
+        "vi": "SRS lên lịch ôn tập theo đường cong trí nhớ thông minh."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m746",
+    "topic_id": "ox_descriptive_adj",
+    "word": "specific",
+    "ipa": "/spəˈsɪfɪk/",
+    "part_of_speech": "adj",
+    "meaning_vi": "cụ thể, riêng biệt",
+    "explanation_vi": "Rõ ràng, xác định chính xác từng đối tượng.",
+    "examples": [
+      {
+        "en": "Pick a specific category when practicing for TOEIC.",
+        "vi": "Hãy chọn một hạng mục cụ thể khi luyện tập TOEIC."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m747",
+    "topic_id": "ox_descriptive_adj",
+    "word": "substantial",
+    "ipa": "/səbˈstænʃl/",
+    "part_of_speech": "adj",
+    "meaning_vi": "đáng kể, vững chắc",
+    "explanation_vi": "Có số lượng hoặc tầm quan trọng lớn.",
+    "examples": [
+      {
+        "en": "Spending ten minutes daily yields substantial gains over a year.",
+        "vi": "Dành mười phút mỗi ngày tạo ra bước tiến lớn sau một năm."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m748",
+    "topic_id": "ox_descriptive_adj",
+    "word": "sufficient",
+    "ipa": "/səˈfɪʃnt/",
+    "part_of_speech": "adj",
+    "meaning_vi": "đầy đủ",
+    "explanation_vi": "Đủ lượng cần thiết để thực hiện mục tiêu.",
+    "examples": [
+      {
+        "en": "Five hundred core verbs are sufficient for basic travel.",
+        "vi": "Năm trăm động từ cốt lõi đủ cho việc du lịch cơ bản."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m749",
+    "topic_id": "ox_descriptive_adj",
+    "word": "sustainable",
+    "ipa": "/səˈsteɪnəbl/",
+    "part_of_speech": "adj",
+    "meaning_vi": "bền vững",
+    "explanation_vi": "Có thể duy trì lâu dài mà không cạn kiệt nguồn lực.",
+    "examples": [
+      {
+        "en": "Ten words a day is a sustainable goal for busy workers.",
+        "vi": "Mười từ mỗi ngày là mục tiêu bền vững cho người đi làm bận rộn."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m750",
+    "topic_id": "ox_descriptive_adj",
+    "word": "valid",
+    "ipa": "/ˈvælɪd/",
+    "part_of_speech": "adj",
+    "meaning_vi": "hợp lệ, có giá trị",
+    "explanation_vi": "Đúng quy chuẩn hoặc còn hiệu lực sử dụng.",
+    "examples": [
+      {
+        "en": "Check whether your discount code is still valid.",
+        "vi": "Hãy kiểm tra xem mã giảm giá của bạn còn hiệu lực không."
+      }
+    ]
+  },
+  {
+    "id": "ox_des_m751",
+    "topic_id": "ox_descriptive_adj",
+    "word": "vital",
+    "ipa": "/ˈvaɪtl/",
+    "part_of_speech": "adj",
+    "meaning_vi": "sống còn, tối quan trọng",
+    "explanation_vi": "Không thể thiếu cho sự tồn tại hay thành công.",
+    "examples": [
+      {
+        "en": "Regular review is vital to keep learned vocabulary active.",
+        "vi": "Ôn tập thường xuyên tối quan trọng để duy trì vốn từ."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_m71",
+    "topic_id": "ox_academic_nouns",
+    "word": "access",
+    "ipa": "/ˈækses/",
+    "part_of_speech": "n",
+    "meaning_vi": "quyền truy cập, lối vào",
+    "explanation_vi": "Khả năng tiếp cận thông tin, hệ thống hoặc địa điểm.",
+    "examples": [
+      {
+        "en": "VIP accounts unlock instant access to all chapters.",
+        "vi": "Tài khoản VIP mở quyền truy cập tức thì vào mọi chương."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_m72",
+    "topic_id": "ox_academic_nouns",
+    "word": "accountability",
+    "ipa": "/əˌkaʊntəˈbɪləti/",
+    "part_of_speech": "n",
+    "meaning_vi": "trách nhiệm giải trình",
+    "explanation_vi": "Nghĩa vụ chịu trách nhiệm về quyết định và kết quả.",
+    "examples": [
+      {
+        "en": "Tracking weekly goals builds personal accountability.",
+        "vi": "Theo dõi mục tiêu hằng tuần giúp tăng tinh thần tự chịu trách nhiệm."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_m73",
+    "topic_id": "ox_academic_nouns",
+    "word": "accuracy",
+    "ipa": "/ˈækjərəsi/",
+    "part_of_speech": "n",
+    "meaning_vi": "độ chính xác",
+    "explanation_vi": "Mức độ đúng đắn không sai lệch.",
+    "examples": [
+      {
+        "en": "Prioritize pronunciation accuracy over speaking speed.",
+        "vi": "Ưu tiên độ chuẩn xác khi phát âm hơn là tốc độ nói nhanh."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_m74",
+    "topic_id": "ox_academic_nouns",
+    "word": "acquisition",
+    "ipa": "/ˌækwɪˈzɪʃn/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự tiếp thu, thâu tóm",
+    "explanation_vi": "Quá trình học được kỹ năng hoặc mua lại tài sản.",
+    "examples": [
+      {
+        "en": "Natural language acquisition thrives on daily listening.",
+        "vi": "Việc tiếp thu ngôn ngữ tự nhiên phát triển mạnh nhờ nghe mỗi ngày."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_m75",
+    "topic_id": "ox_academic_nouns",
+    "word": "adaptation",
+    "ipa": "/ˌædæpˈteɪʃn/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự thích nghi, bản chuyển thể",
+    "explanation_vi": "Quá trình điều chỉnh cho hợp môi trường mới.",
+    "examples": [
+      {
+        "en": "Quick adaptation helps teams thrive during change.",
+        "vi": "Sự thích nghi nhanh giúp tập thể phát triển trong giai đoạn chuyển đổi."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_m76",
+    "topic_id": "ox_academic_nouns",
+    "word": "administration",
+    "ipa": "/ədˌmɪnɪˈstreɪʃn/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự quản trị, ban điều hành",
+    "explanation_vi": "Hoạt động điều hành cơ quan hoặc doanh nghiệp.",
+    "examples": [
+      {
+        "en": "Server administration requires careful permission audits.",
+        "vi": "Quản trị máy chủ đòi hỏi kiểm tra phân quyền cẩn thận."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_m77",
+    "topic_id": "ox_academic_nouns",
+    "word": "allocation",
+    "ipa": "/ˌæləˈkeɪʃn/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự phân bổ",
+    "explanation_vi": "Việc chia nguồn lực theo kế hoạch.",
+    "examples": [
+      {
+        "en": "Smart time allocation keeps study balanced across skills.",
+        "vi": "Phân bổ thời gian thông minh giúp cân bằng các kỹ năng."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_m78",
+    "topic_id": "ox_academic_nouns",
+    "word": "ambiguity",
+    "ipa": "/ˌæmbɪˈɡjuːəti/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự mơ hồ, nhập nhằng",
+    "explanation_vi": "Tính chất có thể hiểu theo nhiều nghĩa khác nhau.",
+    "examples": [
+      {
+        "en": "Clear examples remove ambiguity from abstract verbs.",
+        "vi": "Ví dụ rõ ràng xóa bỏ sự mơ hồ cho các động từ trừu tượng."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_m79",
+    "topic_id": "ox_academic_nouns",
+    "word": "analogy",
+    "ipa": "/əˈnælədʒi/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự tương đồng, phép ví von",
+    "explanation_vi": "So sánh hai sự vật khác nhau nhưng có nét chung để dễ hiểu.",
+    "examples": [
+      {
+        "en": "Using an everyday analogy clarifies complex grammar.",
+        "vi": "Dùng phép so sánh đời thường giúp làm rõ ngữ pháp phức tạp."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_m710",
+    "topic_id": "ox_academic_nouns",
+    "word": "archive",
+    "ipa": "/ˈɑːrkaɪv/",
+    "part_of_speech": "n",
+    "meaning_vi": "kho lưu trữ",
+    "explanation_vi": "Nơi cất giữ tài liệu hoặc dữ liệu cũ có tổ chức.",
+    "examples": [
+      {
+        "en": "Browse the word archive whenever you need a quick review.",
+        "vi": "Mở kho lưu trữ từ vựng bất cứ khi nào bạn muốn xem lại nhanh."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma11",
+    "topic_id": "ox_academic_nouns",
+    "word": "attribute",
+    "ipa": "/ˈætrɪbjuːt/",
+    "part_of_speech": "n",
+    "meaning_vi": "thuộc tính, phẩm chất",
+    "explanation_vi": "Đặc điểm nổi bật thuộc về người hoặc vật.",
+    "examples": [
+      {
+        "en": "Curiosity is a key attribute of top language learners.",
+        "vi": "Tính tò mò là phẩm chất nổi bật của người học giỏi ngoại ngữ."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma12",
+    "topic_id": "ox_academic_nouns",
+    "word": "authentication",
+    "ipa": "/ɔːˌθentɪˈkeɪʃn/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự xác thực danh tính",
+    "explanation_vi": "Quá trình kiểm tra người dùng hợp lệ qua mật khẩu hoặc token.",
+    "examples": [
+      {
+        "en": "JWT authentication protects user accounts reliably.",
+        "vi": "Xác thực JWT bảo vệ tài khoản người dùng một cách tin cậy."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma13",
+    "topic_id": "ox_academic_nouns",
+    "word": "bias",
+    "ipa": "/ˈbaɪəs/",
+    "part_of_speech": "n",
+    "meaning_vi": "thành kiến, sự thiên lệch",
+    "explanation_vi": "Xu hướng đánh giá thiếu khách quan nghiêng về một phía.",
+    "examples": [
+      {
+        "en": "Seek diverse sources to overcome personal bias.",
+        "vi": "Tìm nhiều nguồn tin đa dạng để vượt qua thiên kiến cá nhân."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma14",
+    "topic_id": "ox_academic_nouns",
+    "word": "capability",
+    "ipa": "/ˌkeɪpəˈbɪləti/",
+    "part_of_speech": "n",
+    "meaning_vi": "năng lực, khả năng thực hiện",
+    "explanation_vi": "Sức mạnh hoặc kỹ thuật để giải quyết nhiệm vụ.",
+    "examples": [
+      {
+        "en": "Offline playback expands your study capability anywhere.",
+        "vi": "Phát ngoại tuyến mở rộng khả năng học của bạn ở mọi nơi."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma15",
+    "topic_id": "ox_academic_nouns",
+    "word": "clarity",
+    "ipa": "/ˈklærəti/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự rõ ràng, mạch lạc",
+    "explanation_vi": "Đặc tính dễ nhìn, dễ nghe hoặc dễ hiểu.",
+    "examples": [
+      {
+        "en": "Speak slowly for better clarity during phone calls.",
+        "vi": "Hãy nói chậm hơn để nghe rõ ràng hơn khi gọi điện."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma16",
+    "topic_id": "ox_academic_nouns",
+    "word": "coherence",
+    "ipa": "/koʊˈhɪrəns/",
+    "part_of_speech": "n",
+    "meaning_vi": "tính mạch lạc, gắn kết",
+    "explanation_vi": "Sự thống nhất hợp lý giữa các ý tưởng trong bài viết.",
+    "examples": [
+      {
+        "en": "Linking words greatly improve essay coherence.",
+        "vi": "Từ nối cải thiện đáng kể tính mạch lạc cho bài luận."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma17",
+    "topic_id": "ox_academic_nouns",
+    "word": "collaboration",
+    "ipa": "/kəˌlæbəˈreɪʃn/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự hợp tác",
+    "explanation_vi": "Hành động cùng phối hợp thực hiện mục tiêu chung.",
+    "examples": [
+      {
+        "en": "Close collaboration sped up the mobile interface redesign.",
+        "vi": "Sự phối hợp chặt chẽ đã đẩy nhanh tiến độ làm lại giao diện di động."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma18",
+    "topic_id": "ox_academic_nouns",
+    "word": "commodity",
+    "ipa": "/kəˈmɑːdəti/",
+    "part_of_speech": "n",
+    "meaning_vi": "hàng hóa thiết yếu",
+    "explanation_vi": "Mặt hàng thô hoặc sản phẩm mua bán phổ biến.",
+    "examples": [
+      {
+        "en": "Clean drinking water is a precious global commodity.",
+        "vi": "Nước sạch là nguồn tài nguyên quý giá toàn cầu."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma19",
+    "topic_id": "ox_academic_nouns",
+    "word": "compensation",
+    "ipa": "/ˌkɑːmpenˈseɪʃn/",
+    "part_of_speech": "n",
+    "meaning_vi": "tiền đền bù, thù lao",
+    "explanation_vi": "Khoản chi trả bù đắp thiệt hại hoặc trả công lao động.",
+    "examples": [
+      {
+        "en": "The company offered fair compensation for overtime shifts.",
+        "vi": "Công ty trả thù lao xứng đáng cho các ca làm thêm giờ."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma20",
+    "topic_id": "ox_academic_nouns",
+    "word": "complexity",
+    "ipa": "/kəmˈpleksəti/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự phức tạp",
+    "explanation_vi": "Trạng thái gồm nhiều phần đan xen khó xử lý.",
+    "examples": [
+      {
+        "en": "Break big topics down to reduce learning complexity.",
+        "vi": "Chia nhỏ chủ đề lớn giúp giảm bớt độ phức tạp khi học."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma21",
+    "topic_id": "ox_academic_nouns",
+    "word": "component",
+    "ipa": "/kəmˈpoʊnənt/",
+    "part_of_speech": "n",
+    "meaning_vi": "thành phần, linh kiện",
+    "explanation_vi": "Một bộ phận cấu thành nên hệ thống hoàn chỉnh.",
+    "examples": [
+      {
+        "en": "Vocabulary is an essential component of fluent speech.",
+        "vi": "Từ vựng là thành phần thiết yếu để nói trôi chảy."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma22",
+    "topic_id": "ox_academic_nouns",
+    "word": "compromise",
+    "ipa": "/ˈkɑːmprəmaɪz/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự thỏa hiệp, nhân nhượng",
+    "explanation_vi": "Giải pháp trung hòa đạt được khi các bên nhượng bộ.",
+    "examples": [
+      {
+        "en": "Both teams reached a workable compromise before launch.",
+        "vi": "Cả hai nhóm đạt được thỏa hiệp khả thi trước ngày ra mắt."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma23",
+    "topic_id": "ox_academic_nouns",
+    "word": "constraint",
+    "ipa": "/kənˈstreɪnt/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự ràng buộc, giới hạn",
+    "explanation_vi": "Yếu tố hạn chế quyền tự do hành động hoặc kích thước.",
+    "examples": [
+      {
+        "en": "Small screen constraints call for concise mobile layouts.",
+        "vi": "Giới hạn màn hình nhỏ đòi hỏi bố cục di động gọn gàng."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma24",
+    "topic_id": "ox_academic_nouns",
+    "word": "consultation",
+    "ipa": "/ˌkɑːnslˈteɪʃn/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự tham vấn, tư vấn",
+    "explanation_vi": "Cuộc trao đổi lấy ý kiến chuyên môn.",
+    "examples": [
+      {
+        "en": "Book a free consultation before choosing your study track.",
+        "vi": "Đặt lịch tư vấn miễn phí trước khi chọn lộ trình học."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma25",
+    "topic_id": "ox_academic_nouns",
+    "word": "consumption",
+    "ipa": "/kənˈsʌmpʃn/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự tiêu thụ",
+    "explanation_vi": "Lượng tài nguyên, hàng hóa hoặc thông tin được dùng.",
+    "examples": [
+      {
+        "en": "Optimize images to lower mobile battery consumption.",
+        "vi": "Tối ưu hình ảnh để giảm mức tiêu thụ pin điện thoại."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma26",
+    "topic_id": "ox_academic_nouns",
+    "word": "continuity",
+    "ipa": "/ˌkɑːntɪˈnuːəti/",
+    "part_of_speech": "n",
+    "meaning_vi": "tính liên tục, kế thừa",
+    "explanation_vi": "Sự duy trì không đứt quãng qua các giai đoạn.",
+    "examples": [
+      {
+        "en": "Daily streaks encourage learning continuity.",
+        "vi": "Chuỗi ngày học khích lệ sự duy trì liên tục."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma27",
+    "topic_id": "ox_academic_nouns",
+    "word": "contribution",
+    "ipa": "/ˌkɑːntrɪˈbjuːʃn/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự đóng góp",
+    "explanation_vi": "Phần công sức, tiền bạc hoặc ý tưởng góp vào thành quả chung.",
+    "examples": [
+      {
+        "en": "Every small study session is a contribution to your future.",
+        "vi": "Mỗi buổi học nhỏ đều là sự đóng góp cho tương lai của bạn."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma28",
+    "topic_id": "ox_academic_nouns",
+    "word": "controversy",
+    "ipa": "/ˈkɑːntrəvɜːrsi/",
+    "part_of_speech": "n",
+    "meaning_vi": "cuộc tranh cãi gay gắt",
+    "explanation_vi": "Sự bất đồng quan điểm công khai kéo dài.",
+    "examples": [
+      {
+        "en": "New privacy updates sparked lively public controversy.",
+        "vi": "Bản cập nhật quyền riêng tư mới gây ra tranh luận sôi nổi."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma29",
+    "topic_id": "ox_academic_nouns",
+    "word": "correlation",
+    "ipa": "/ˌkɔːrəˈleɪʃn/",
+    "part_of_speech": "n",
+    "meaning_vi": "mối tương quan",
+    "explanation_vi": "Liên hệ thống kê giữa hai đại lượng cùng thay đổi.",
+    "examples": [
+      {
+        "en": "There is a strong correlation between daily review and high scores.",
+        "vi": "Có mối liên hệ chặt chẽ giữa ôn tập mỗi ngày và điểm thi cao."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma30",
+    "topic_id": "ox_academic_nouns",
+    "word": "credibility",
+    "ipa": "/ˌkredəˈbɪləti/",
+    "part_of_speech": "n",
+    "meaning_vi": "uy tín, độ tin cậy",
+    "explanation_vi": "Mức độ được người khác tin tưởng.",
+    "examples": [
+      {
+        "en": "Verified sources add credibility to academic essays.",
+        "vi": "Nguồn trích dẫn xác thực tăng uy tín cho bài luận học thuật."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma31",
+    "topic_id": "ox_academic_nouns",
+    "word": "critique",
+    "ipa": "/krɪˈtiːk/",
+    "part_of_speech": "n",
+    "meaning_vi": "bài phê bình, đánh giá chi tiết",
+    "explanation_vi": "Nhận xét có phân tích ưu nhược điểm rõ ràng.",
+    "examples": [
+      {
+        "en": "Friendly peer critique sharpens your writing style.",
+        "vi": "Nhận xét mang tính xây dựng từ bạn học giúp mài sắc văn phong."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma32",
+    "topic_id": "ox_academic_nouns",
+    "word": "dedication",
+    "ipa": "/ˌdedɪˈkeɪʃn/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự tận tâm, cống hiến",
+    "explanation_vi": "Tinh thần hết lòng với công việc hoặc học tập.",
+    "examples": [
+      {
+        "en": "Mastering five thousand words reflects true dedication.",
+        "vi": "Làm chủ năm nghìn từ thể hiện sự kiên trì tận tâm thực sự."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma33",
+    "topic_id": "ox_academic_nouns",
+    "word": "deficit",
+    "ipa": "/ˈdefɪsɪt/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự thâm hụt, thiếu hụt",
+    "explanation_vi": "Khoản chênh lệch khi chi lớn hơn thu hoặc thiếu hụt tài nguyên.",
+    "examples": [
+      {
+        "en": "Close your vocabulary deficit by focusing on high-frequency verbs.",
+        "vi": "Lấp khoảng trống từ vựng bằng cách tập trung vào động từ tần suất cao."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma34",
+    "topic_id": "ox_academic_nouns",
+    "word": "dimension",
+    "ipa": "/daɪˈmenʃn/",
+    "part_of_speech": "n",
+    "meaning_vi": "khía cạnh, chiều kích thước",
+    "explanation_vi": "Một phương diện của vấn đề hoặc kích thước đo đạc.",
+    "examples": [
+      {
+        "en": "Cultural context adds a fresh dimension to word meanings.",
+        "vi": "Bối cảnh văn hóa thêm một chiều sâu mới cho nghĩa của từ."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma35",
+    "topic_id": "ox_academic_nouns",
+    "word": "diversity",
+    "ipa": "/daɪˈvɜːrsəti/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự đa dạng",
+    "explanation_vi": "Sự phong phú gồm nhiều loại khác nhau.",
+    "examples": [
+      {
+        "en": "Lexical diversity boosts IELTS Writing band scores.",
+        "vi": "Sự đa dạng từ vựng giúp nâng cao điểm bài viết IELTS."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma36",
+    "topic_id": "ox_academic_nouns",
+    "word": "doctrine",
+    "ipa": "/ˈdɑːktrɪn/",
+    "part_of_speech": "n",
+    "meaning_vi": "học thuyết, nguyên lý",
+    "explanation_vi": "Tập hợp nguyên tắc nền tảng trong chính trị, luật hay giáo dục.",
+    "examples": [
+      {
+        "en": "Follow the core doctrine of active recall over passive reading.",
+        "vi": "Áp dụng nguyên tắc gợi nhớ chủ động thay vì đọc thụ động."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma37",
+    "topic_id": "ox_academic_nouns",
+    "word": "domain",
+    "ipa": "/doʊˈmeɪn/",
+    "part_of_speech": "n",
+    "meaning_vi": "lĩnh vực, tên miền",
+    "explanation_vi": "Phạm vi kiến thức chuyên môn hoặc địa chỉ trang web.",
+    "examples": [
+      {
+        "en": "Each topic explores vocabulary in a practical life domain.",
+        "vi": "Mỗi chủ đề khám phá từ vựng trong một lĩnh vực thực tế."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma38",
+    "topic_id": "ox_academic_nouns",
+    "word": "duration",
+    "ipa": "/duˈreɪʃn/",
+    "part_of_speech": "n",
+    "meaning_vi": "khoảng thời gian kéo dài",
+    "explanation_vi": "Độ dài thời gian tồn tại của một sự kiện hay gói dịch vụ.",
+    "examples": [
+      {
+        "en": "Monthly VIP remains active for a 30-day duration.",
+        "vi": "Gói VIP tháng duy trì hiệu lực trong khoảng thời gian 30 ngày."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma39",
+    "topic_id": "ox_academic_nouns",
+    "word": "ecosystem",
+    "ipa": "/ˈiːkoʊsɪstəm/",
+    "part_of_speech": "n",
+    "meaning_vi": "hệ sinh thái",
+    "explanation_vi": "Mạng lưới tương tác giữa các thành phần tự nhiên hoặc công nghệ.",
+    "examples": [
+      {
+        "en": "Flashcards, audio, and quizzes form a complete learning ecosystem.",
+        "vi": "Thẻ từ, âm thanh và bài kiểm tra tạo thành hệ sinh thái học tập trọn vẹn."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma40",
+    "topic_id": "ox_academic_nouns",
+    "word": "eligibility",
+    "ipa": "/ˌelɪdʒəˈbɪləti/",
+    "part_of_speech": "n",
+    "meaning_vi": "điều kiện hợp lệ",
+    "explanation_vi": "Tư cách đáp ứng tiêu chuẩn quy định.",
+    "examples": [
+      {
+        "en": "Promo eligibility is verified securely on the server.",
+        "vi": "Điều kiện áp mã khuyến mãi được kiểm tra an toàn trên máy chủ."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma41",
+    "topic_id": "ox_academic_nouns",
+    "word": "emergence",
+    "ipa": "/ɪˈmɜːrdʒəns/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự xuất hiện, trỗi dậy",
+    "explanation_vi": "Quá trình điều gì mới bắt đầu hiện hữu rõ ràng.",
+    "examples": [
+      {
+        "en": "The emergence of mobile apps transformed language self-study.",
+        "vi": "Sự xuất hiện của ứng dụng di động đã thay đổi việc tự học ngoại ngữ."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma42",
+    "topic_id": "ox_academic_nouns",
+    "word": "enterprise",
+    "ipa": "/ˈentərpraɪz/",
+    "part_of_speech": "n",
+    "meaning_vi": "doanh nghiệp, dự án lớn",
+    "explanation_vi": "Công ty kinh doanh hoặc công việc quy mô đòi hỏi bản lĩnh.",
+    "examples": [
+      {
+        "en": "Modern enterprises expect clear written English from staff.",
+        "vi": "Các doanh nghiệp hiện đại kỳ vọng nhân viên viết tiếng Anh rõ ràng."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma43",
+    "topic_id": "ox_academic_nouns",
+    "word": "entity",
+    "ipa": "/ˈentəti/",
+    "part_of_speech": "n",
+    "meaning_vi": "thực thể, đơn vị độc lập",
+    "explanation_vi": "Một tổ chức hoặc đối tượng tồn tại riêng biệt.",
+    "examples": [
+      {
+        "en": "Validate every user entity cleanly inside the database.",
+        "vi": "Xác thực mọi thực thể người dùng rõ ràng trong cơ sở dữ liệu."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma44",
+    "topic_id": "ox_academic_nouns",
+    "word": "equilibrium",
+    "ipa": "/ˌiːkwɪˈlɪbriəm/",
+    "part_of_speech": "n",
+    "meaning_vi": "trạng thái cân bằng",
+    "explanation_vi": "Sự ổn định hài hòa giữa các lực đối lập.",
+    "examples": [
+      {
+        "en": "Balance work and rest to keep mental equilibrium.",
+        "vi": "Cân đối làm việc và nghỉ ngơi để giữ cân bằng tinh thần."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma45",
+    "topic_id": "ox_academic_nouns",
+    "word": "estimation",
+    "ipa": "/ˌestɪˈmeɪʃn/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự ước lượng, đánh giá",
+    "explanation_vi": "Phỏng đoán hợp lý về số lượng hoặc giá trị.",
+    "examples": [
+      {
+        "en": "Accurate estimation prevents missed project deadlines.",
+        "vi": "Ước lượng chính xác giúp tránh trễ hạn dự án."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma46",
+    "topic_id": "ox_academic_nouns",
+    "word": "ethics",
+    "ipa": "/ˈeθɪks/",
+    "part_of_speech": "n",
+    "meaning_vi": "đạo đức, chuẩn mực ứng xử",
+    "explanation_vi": "Hệ thống nguyên tắc đúng sai trong nghề nghiệp hay đời sống.",
+    "examples": [
+      {
+        "en": "Data privacy ethics guide every feature we build.",
+        "vi": "Đạo đức bảo mật dữ liệu dẫn dắt mọi tính năng chúng tôi xây dựng."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma47",
+    "topic_id": "ox_academic_nouns",
+    "word": "evaluation",
+    "ipa": "/ɪˌvæljuˈeɪʃn/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự đánh giá kết quả",
+    "explanation_vi": "Quá trình chấm điểm và phân tích hiệu quả.",
+    "examples": [
+      {
+        "en": "Quick weekly evaluation reveals which words need extra review.",
+        "vi": "Đánh giá nhanh hằng tuần chỉ ra những từ cần ôn kỹ hơn."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma48",
+    "topic_id": "ox_academic_nouns",
+    "word": "expansion",
+    "ipa": "/ɪkˈspænʃn/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự mở rộng, bành trướng",
+    "explanation_vi": "Quá trình tăng kích thước hoặc phạm vi phủ sóng.",
+    "examples": [
+      {
+        "en": "Our latest update features a major Oxford word expansion.",
+        "vi": "Bản cập nhật mới bổ sung đợt mở rộng lớn kho từ vựng Oxford."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma49",
+    "topic_id": "ox_academic_nouns",
+    "word": "expertise",
+    "ipa": "/ˌekspɜːrˈtiːz/",
+    "part_of_speech": "n",
+    "meaning_vi": "chuyên môn sâu",
+    "explanation_vi": "Kiến thức và kỹ năng bậc cao trong lĩnh vực cụ thể.",
+    "examples": [
+      {
+        "en": "Build English expertise step by step from core roots.",
+        "vi": "Xây dựng vốn tiếng Anh chuyên sâu từng bước từ các gốc từ cốt lõi."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma50",
+    "topic_id": "ox_academic_nouns",
+    "word": "exposure",
+    "ipa": "/ɪkˈspoʊʒər/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự tiếp xúc, phơi bày",
+    "explanation_vi": "Cơ hội tiếp cận trực tiếp với ngôn ngữ hay môi trường.",
+    "examples": [
+      {
+        "en": "Daily audio exposure trains your ear to natural rhythm.",
+        "vi": "Tiếp xúc âm thanh hằng ngày luyện đôi tai quen với nhịp điệu tự nhiên."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma51",
+    "topic_id": "ox_academic_nouns",
+    "word": "flexibility",
+    "ipa": "/ˌfleksəˈbɪləti/",
+    "part_of_speech": "n",
+    "meaning_vi": "tính linh hoạt",
+    "explanation_vi": "Khả năng thay đổi nhanh chóng cho phù hợp hoàn cảnh.",
+    "examples": [
+      {
+        "en": "Offline study offers total flexibility on your commute.",
+        "vi": "Học ngoại tuyến mang lại sự linh hoạt tuyệt đối trên đường đi làm."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma52",
+    "topic_id": "ox_academic_nouns",
+    "word": "foundation",
+    "ipa": "/faʊnˈdeɪʃn/",
+    "part_of_speech": "n",
+    "meaning_vi": "nền móng, cơ sở",
+    "explanation_vi": "Lớp kiến thức hoặc công trình nâng đỡ toàn bộ phần còn lại.",
+    "examples": [
+      {
+        "en": "Oxford 3000 forms a solid foundation for advanced reading.",
+        "vi": "Oxford 3000 tạo nền móng vững chắc cho việc đọc hiểu nâng cao."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma53",
+    "topic_id": "ox_academic_nouns",
+    "word": "framework",
+    "ipa": "/ˈfreɪmwɜːrk/",
+    "part_of_speech": "n",
+    "meaning_vi": "khung sườn, bộ khung",
+    "explanation_vi": "Cấu trúc cơ bản làm chỗ dựa cho hệ thống hoặc kế hoạch.",
+    "examples": [
+      {
+        "en": "Spaced repetition gives a proven framework for memory.",
+        "vi": "Lặp lại ngắt quãng cung cấp bộ khung đã kiểm chứng cho trí nhớ."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma54",
+    "topic_id": "ox_academic_nouns",
+    "word": "hypothesis",
+    "ipa": "/haɪˈpɑːθəsɪs/",
+    "part_of_speech": "n",
+    "meaning_vi": "giả thuyết khoa học",
+    "explanation_vi": "Ý tưởng đề xuất dựa trên quan sát để kiểm chứng thực nghiệm.",
+    "examples": [
+      {
+        "en": "Run tests to prove or reject each hypothesis.",
+        "vi": "Chạy kiểm thử để chứng minh hoặc bác bỏ từng giả thuyết."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma55",
+    "topic_id": "ox_academic_nouns",
+    "word": "implementation",
+    "ipa": "/ˌɪmplɪmenˈteɪʃn/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự triển khai thực hiện",
+    "explanation_vi": "Quá trình biến kế hoạch hay thiết kế thành hiện thực.",
+    "examples": [
+      {
+        "en": "Clean implementation keeps web apps responsive on mobile.",
+        "vi": "Triển khai gọn sạch giúp ứng dụng web mượt mà trên điện thoại."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma56",
+    "topic_id": "ox_academic_nouns",
+    "word": "implication",
+    "ipa": "/ˌɪmplɪˈkeɪʃn/",
+    "part_of_speech": "n",
+    "meaning_vi": "hàm ý, hệ quả kéo theo",
+    "explanation_vi": "Điều được ngầm hiểu hoặc kết quả tiềm tàng từ một hành động.",
+    "examples": [
+      {
+        "en": "Consider the security implications before adding new endpoints.",
+        "vi": "Cân nhắc kỹ tác động bảo mật trước khi mở thêm điểm API mới."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma57",
+    "topic_id": "ox_academic_nouns",
+    "word": "infrastructure",
+    "ipa": "/ˈɪnfrəstrʌktʃər/",
+    "part_of_speech": "n",
+    "meaning_vi": "cơ sở hạ tầng",
+    "explanation_vi": "Hệ thống nền tảng như đường sá, mạng, máy chủ.",
+    "examples": [
+      {
+        "en": "Serverless infrastructure scales smoothly during traffic spikes.",
+        "vi": "Hạ tầng serverless mở rộng mượt mà khi lưu lượng tăng vọt."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma58",
+    "topic_id": "ox_academic_nouns",
+    "word": "initiative",
+    "ipa": "/ɪˈnɪʃətɪv/",
+    "part_of_speech": "n",
+    "meaning_vi": "sáng kiến, tính chủ động",
+    "explanation_vi": "Ý tưởng mới hoặc khả năng tự đứng ra hành động trước.",
+    "examples": [
+      {
+        "en": "Taking initiative in group talks helps build confidence.",
+        "vi": "Chủ động phát biểu trong thảo luận nhóm giúp xây dựng sự tự tin."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma59",
+    "topic_id": "ox_academic_nouns",
+    "word": "insight",
+    "ipa": "/ˈɪnsaɪt/",
+    "part_of_speech": "n",
+    "meaning_vi": "cái nhìn sâu sắc, hiểu thấu",
+    "explanation_vi": "Sự thấu hiểu bản chất sâu xa của một vấn đề.",
+    "examples": [
+      {
+        "en": "Usage notes give learners quick insight into subtle nuances.",
+        "vi": "Ghi chú cách dùng mang lại hiểu biết sâu về sắc thái tinh tế."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma60",
+    "topic_id": "ox_academic_nouns",
+    "word": "integrity",
+    "ipa": "/ɪnˈteɡrəti/",
+    "part_of_speech": "n",
+    "meaning_vi": "tính toàn vẹn, chính trực",
+    "explanation_vi": "Sự nguyên vẹn của dữ liệu hoặc sự trung thực đạo đức.",
+    "examples": [
+      {
+        "en": "Automated tests protect vocabulary data integrity.",
+        "vi": "Bài kiểm tra tự động bảo vệ tính toàn vẹn của dữ liệu từ vựng."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma61",
+    "topic_id": "ox_academic_nouns",
+    "word": "intervention",
+    "ipa": "/ˌɪntərˈvenʃn/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự can thiệp",
+    "explanation_vi": "Hành động tham gia để thay đổi tiến trình sự việc.",
+    "examples": [
+      {
+        "en": "Early teacher intervention prevents learners from falling behind.",
+        "vi": "Sự hỗ trợ kịp thời của giáo viên giúp học viên không bị tụt lại."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma62",
+    "topic_id": "ox_academic_nouns",
+    "word": "mechanism",
+    "ipa": "/ˈmekənɪzəm/",
+    "part_of_speech": "n",
+    "meaning_vi": "cơ chế vận hành",
+    "explanation_vi": "Cách các bộ phận phối hợp hoặc quy trình hoạt động.",
+    "examples": [
+      {
+        "en": "Webhook verification acts as a safety mechanism against fraud.",
+        "vi": "Xác thực webhook đóng vai trò cơ chế an toàn chống gian lận."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma63",
+    "topic_id": "ox_academic_nouns",
+    "word": "methodology",
+    "ipa": "/ˌmeθəˈdɑːlədʒi/",
+    "part_of_speech": "n",
+    "meaning_vi": "phương pháp luận",
+    "explanation_vi": "Hệ thống nguyên tắc và cách làm chuẩn mực.",
+    "examples": [
+      {
+        "en": "Follow a clear methodology rather than random cramming.",
+        "vi": "Hãy theo một phương pháp rõ ràng thay vì học nhồi ngẫu nhiên."
+      }
+    ]
+  },
+  {
+    "id": "ox_aca_ma64",
+    "topic_id": "ox_academic_nouns",
+    "word": "milestone",
+    "ipa": "/ˈmaɪlstoʊn/",
+    "part_of_speech": "n",
+    "meaning_vi": "cột mốc quan trọng",
+    "explanation_vi": "Sự kiện đánh dấu bước tiến lớn trong hành trình.",
+    "examples": [
+      {
+        "en": "Completing your first chapter is an exciting milestone.",
+        "vi": "Hoàn thành chương đầu tiên là một cột mốc đầy hứng khởi."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma1",
+    "topic_id": "ox_adverbs_connect",
+    "word": "accordingly",
+    "ipa": "/əˈkɔːrdɪŋli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "theo đó, tương ứng",
+    "explanation_vi": "Phù hợp với tình huống hoặc thông tin vừa nêu.",
+    "examples": [
+      {
+        "en": "Check the error log and update your settings accordingly.",
+        "vi": "Kiểm tra nhật ký lỗi và điều chỉnh cài đặt theo đó."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma2",
+    "topic_id": "ox_adverbs_connect",
+    "word": "accurately",
+    "ipa": "/ˈækjərətli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "một cách chính xác",
+    "explanation_vi": "Đúng hoàn toàn không sai sót.",
+    "examples": [
+      {
+        "en": "Pronounce word endings accurately so listeners understand.",
+        "vi": "Phát âm chuẩn âm cuối để người nghe hiểu đúng ý."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma3",
+    "topic_id": "ox_adverbs_connect",
+    "word": "actually",
+    "ipa": "/ˈæktʃuəli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "thực tế là, thật ra",
+    "explanation_vi": "Nhấn mạnh sự thật khác với suy nghĩ thông thường.",
+    "examples": [
+      {
+        "en": "Short five-minute lessons actually improve memory better.",
+        "vi": "Các bài học năm phút thực ra giúp cải thiện trí nhớ tốt hơn."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma4",
+    "topic_id": "ox_adverbs_connect",
+    "word": "additionally",
+    "ipa": "/əˈdɪʃənəli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "ngoài ra, thêm vào đó",
+    "explanation_vi": "Dùng để bổ sung ý mới quan trọng.",
+    "examples": [
+      {
+        "en": "Additionally, VIP users receive custom lock screen cards.",
+        "vi": "Ngoài ra, thành viên VIP còn được dùng thẻ từ màn hình khóa."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma5",
+    "topic_id": "ox_adverbs_connect",
+    "word": "adequately",
+    "ipa": "/ˈædɪkwətli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "đầy đủ, thỏa đáng",
+    "explanation_vi": "Đạt mức cần thiết cho mục tiêu.",
+    "examples": [
+      {
+        "en": "Make sure every API key is adequately protected.",
+        "vi": "Đảm bảo mọi khóa API đều được bảo vệ đầy đủ."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma6",
+    "topic_id": "ox_adverbs_connect",
+    "word": "apparently",
+    "ipa": "/əˈpærəntli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "hình như, rõ ràng là",
+    "explanation_vi": "Theo dấu hiệu bên ngoài hoặc thông tin nghe được.",
+    "examples": [
+      {
+        "en": "Apparently, browser caching kept yesterday data visible.",
+        "vi": "Có vẻ bộ nhớ đệm trình duyệt đã giữ lại dữ liệu hôm qua."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma7",
+    "topic_id": "ox_adverbs_connect",
+    "word": "approximately",
+    "ipa": "/əˈprɑːksɪmətli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "xấp xỉ, khoảng chừng",
+    "explanation_vi": "Gần đúng với con số thực tế.",
+    "examples": [
+      {
+        "en": "The entire dictionary contains approximately eight thousand terms.",
+        "vi": "Toàn bộ từ điển chứa xấp xỉ tám nghìn từ."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma8",
+    "topic_id": "ox_adverbs_connect",
+    "word": "automatically",
+    "ipa": "/ˌɔːtəˈmætɪkli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "một cách tự động",
+    "explanation_vi": "Tự vận hành không cần thao tác thủ công.",
+    "examples": [
+      {
+        "en": "Paid orders unlock VIP status automatically within seconds.",
+        "vi": "Đơn hàng đã thanh toán mở khóa VIP tự động trong vài giây."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma9",
+    "topic_id": "ox_adverbs_connect",
+    "word": "barely",
+    "ipa": "/ˈberli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "hầu như không, vừa đủ",
+    "explanation_vi": "Ít đến mức suýt chút nữa thì không có.",
+    "examples": [
+      {
+        "en": "Without glasses, he could barely read tiny mobile fonts.",
+        "vi": "Không có kính, anh ấy hầu như không đọc được chữ quá nhỏ trên điện thoại."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma10",
+    "topic_id": "ox_adverbs_connect",
+    "word": "briefly",
+    "ipa": "/ˈbriːfli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "ngắn gọn, vắn tắt",
+    "explanation_vi": "Trong thời gian ngắn hoặc dùng ít lời.",
+    "examples": [
+      {
+        "en": "Briefly review five words before going to sleep.",
+        "vi": "Ôn nhanh năm từ trước khi đi ngủ."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma11",
+    "topic_id": "ox_adverbs_connect",
+    "word": "broadly",
+    "ipa": "/ˈbrɔːdli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "nói chung, trên diện rộng",
+    "explanation_vi": "Xét một cách tổng quát không đi sâu ngoại lệ.",
+    "examples": [
+      {
+        "en": "Oxford words are broadly divided by CEFR difficulty levels.",
+        "vi": "Từ Oxford nói chung được chia theo các bậc trình độ CEFR."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma12",
+    "topic_id": "ox_adverbs_connect",
+    "word": "certainly",
+    "ipa": "/ˈsɜːrtnli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "chắc chắn rồi, tất nhiên",
+    "explanation_vi": "Khẳng định không chút nghi ngờ.",
+    "examples": [
+      {
+        "en": "Daily practice will certainly expand your active vocabulary.",
+        "vi": "Luyện tập mỗi ngày chắc chắn sẽ mở rộng vốn từ sử dụng được."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma13",
+    "topic_id": "ox_adverbs_connect",
+    "word": "clearly",
+    "ipa": "/ˈklɪrli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "rõ ràng, rành mạch",
+    "explanation_vi": "Dễ nhìn thấy hoặc dễ hiểu hoàn toàn.",
+    "examples": [
+      {
+        "en": "Speak clearly rather than rushing through unfamiliar syllables.",
+        "vi": "Hãy nói rõ ràng thay vì đọc lướt nhanh các âm tiết lạ."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma14",
+    "topic_id": "ox_adverbs_connect",
+    "word": "closely",
+    "ipa": "/ˈkloʊsli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "chặt chẽ, kỹ lưỡng",
+    "explanation_vi": "Ở khoảng cách gần hoặc quan sát cẩn thận.",
+    "examples": [
+      {
+        "en": "Follow every step closely to configure environment keys.",
+        "vi": "Thực hiện sát từng bước để cấu hình khóa môi trường."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma15",
+    "topic_id": "ox_adverbs_connect",
+    "word": "commonly",
+    "ipa": "/ˈkɑːmənli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "thông thường, phổ biến",
+    "explanation_vi": "Được nhiều người dùng hoặc xảy ra thường xuyên.",
+    "examples": [
+      {
+        "en": "These idioms are commonly heard in workplace meetings.",
+        "vi": "Những thành ngữ này rất hay gặp trong các buổi họp công việc."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma16",
+    "topic_id": "ox_adverbs_connect",
+    "word": "completely",
+    "ipa": "/kəmˈpliːtli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "hoàn toàn, triệt để",
+    "explanation_vi": "Đạt 100%, không còn thiếu sót gì.",
+    "examples": [
+      {
+        "en": "Data remains completely usable even when Wi-Fi disconnects.",
+        "vi": "Dữ liệu vẫn dùng được hoàn toàn ngay cả khi mất kết nối Wi-Fi."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma17",
+    "topic_id": "ox_adverbs_connect",
+    "word": "consequently",
+    "ipa": "/ˈkɑːnsɪkwentli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "do đó, hậu quả là",
+    "explanation_vi": "Diễn tả kết quả tất yếu của hành động trước.",
+    "examples": [
+      {
+        "en": "She practiced daily; consequently, her reading speed doubled.",
+        "vi": "Cô ấy luyện mỗi ngày; kết quả là tốc độ đọc tăng gấp đôi."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma18",
+    "topic_id": "ox_adverbs_connect",
+    "word": "consistently",
+    "ipa": "/kənˈsɪstəntli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "kiên trì đều đặn, nhất quán",
+    "explanation_vi": "Giữ phong độ ổn định không bỏ dở.",
+    "examples": [
+      {
+        "en": "Showing up consistently for ten minutes beats weekend cramming.",
+        "vi": "Kiên trì xuất hiện mười phút mỗi ngày hiệu quả hơn học dồn cuối tuần."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma19",
+    "topic_id": "ox_adverbs_connect",
+    "word": "constantly",
+    "ipa": "/ˈkɑːnstəntli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "liên tục, không ngừng",
+    "explanation_vi": "Diễn ra hết lần này tới lần khác.",
+    "examples": [
+      {
+        "en": "Our word database is constantly refined for clarity.",
+        "vi": "Kho từ vựng của chúng tôi liên tục được tinh chỉnh cho rõ ràng hơn."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma20",
+    "topic_id": "ox_adverbs_connect",
+    "word": "conversely",
+    "ipa": "/ˈkɑːnvɜːrsli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "ngược lại",
+    "explanation_vi": "Giới thiệu ý trái ngược hoàn toàn với câu trước.",
+    "examples": [
+      {
+        "en": "VIP removes all caps; conversely, Free caps chapters at 100 words.",
+        "vi": "VIP gỡ bỏ mọi giới hạn; ngược lại, bản Free giới hạn 100 từ mỗi chương."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma21",
+    "topic_id": "ox_adverbs_connect",
+    "word": "currently",
+    "ipa": "/ˈkɜːrəntli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "hiện tại, lúc này",
+    "explanation_vi": "Đang xảy ra vào thời điểm hiện tại.",
+    "examples": [
+      {
+        "en": "You are currently viewing the first free topic in this group.",
+        "vi": "Bạn hiện đang xem chủ đề miễn phí đầu tiên của nhóm này."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma22",
+    "topic_id": "ox_adverbs_connect",
+    "word": "definitely",
+    "ipa": "/ˈdefɪnətli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "chắc chắn, dứt khoát",
+    "explanation_vi": "Không còn nghi ngờ gì nữa.",
+    "examples": [
+      {
+        "en": "Try the audio quiz — it will definitely boost listening recall.",
+        "vi": "Hãy thử trắc nghiệm âm thanh — chắc chắn sẽ giúp nhớ mặt âm tốt hơn."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma23",
+    "topic_id": "ox_adverbs_connect",
+    "word": "deliberately",
+    "ipa": "/dɪˈlɪbərətli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "cố ý, thận trọng chậm rãi",
+    "explanation_vi": "Làm có chủ đích hoặc từ tốn.",
+    "examples": [
+      {
+        "en": "Slow the audio down deliberately when learning tricky vowels.",
+        "vi": "Hãy chủ động làm chậm tốc độ loa khi học các nguyên âm khó."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma24",
+    "topic_id": "ox_adverbs_connect",
+    "word": "dramatically",
+    "ipa": "/drəˈmætɪkli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "đáng kể, đột ngột mạnh mẽ",
+    "explanation_vi": "Thay đổi nhanh và rất rõ rệt.",
+    "examples": [
+      {
+        "en": "Spaced review dramatically reduces forgetting rates.",
+        "vi": "Ôn tập ngắt quãng làm giảm đáng kể tỷ lệ quên từ."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma25",
+    "topic_id": "ox_adverbs_connect",
+    "word": "effectively",
+    "ipa": "/ɪˈfektɪvli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "một cách hiệu quả",
+    "explanation_vi": "Mang lại đúng kết quả mong muốn.",
+    "examples": [
+      {
+        "en": "Use personal examples to anchor new words effectively.",
+        "vi": "Dùng ví dụ cá nhân để ghi nhớ từ mới một cách hiệu quả."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma26",
+    "topic_id": "ox_adverbs_connect",
+    "word": "efficiently",
+    "ipa": "/ɪˈfɪʃntli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "hiệu suất cao, gọn nhẹ",
+    "explanation_vi": "Đạt kết quả tốt mà không lãng phí công sức.",
+    "examples": [
+      {
+        "en": "Smart filtering lets you study efficiently on busy workdays.",
+        "vi": "Bộ lọc thông minh giúp bạn học gọn gàng trong những ngày bận rộn."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma27",
+    "topic_id": "ox_adverbs_connect",
+    "word": "entirely",
+    "ipa": "/ɪnˈtaɪərli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "hoàn toàn, toàn bộ",
+    "explanation_vi": "Bao gồm 100% không ngoại lệ.",
+    "examples": [
+      {
+        "en": "Bookmark notes are stored entirely in your browser storage.",
+        "vi": "Ghi chú đánh dấu được lưu hoàn toàn trên bộ nhớ trình duyệt của bạn."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma28",
+    "topic_id": "ox_adverbs_connect",
+    "word": "especially",
+    "ipa": "/ɪˈspeʃəli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "đặc biệt là",
+    "explanation_vi": "Nhấn mạnh đối tượng hoặc tình huống nổi bật hơn cả.",
+    "examples": [
+      {
+        "en": "Morning study is useful, especially before checking social media.",
+        "vi": "Học buổi sáng rất hữu ích, đặc biệt là trước khi lướt mạng xã hội."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma29",
+    "topic_id": "ox_adverbs_connect",
+    "word": "essentially",
+    "ipa": "/ɪˈsenʃəli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "về cơ bản, cốt lõi là",
+    "explanation_vi": "Nêu bản chất quan trọng nhất của vấn đề.",
+    "examples": [
+      {
+        "en": "Spaced repetition is essentially reviewing right before you forget.",
+        "vi": "Lặp lại ngắt quãng về cơ bản là ôn lại ngay trước lúc bạn sắp quên."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma30",
+    "topic_id": "ox_adverbs_connect",
+    "word": "eventually",
+    "ipa": "/ɪˈventʃuəli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "cuối cùng thì, rốt cuộc",
+    "explanation_vi": "Sau một quãng thời gian dài hoặc nhiều bước.",
+    "examples": [
+      {
+        "en": "Every word you mark tough eventually becomes effortless.",
+        "vi": "Mọi từ bạn đánh dấu khó cuối cùng rồi cũng trở nên nhẹ nhàng."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma31",
+    "topic_id": "ox_adverbs_connect",
+    "word": "evidently",
+    "ipa": "/ˈevɪdəntli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "hiển nhiên là, rõ ràng",
+    "explanation_vi": "Dễ nhận thấy từ bằng chứng sẵn có.",
+    "examples": [
+      {
+        "en": "Evidently, mobile screen width requires tighter spacing.",
+        "vi": "Rõ ràng chiều ngang màn hình điện thoại đòi hỏi căn lề gọn hơn."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma32",
+    "topic_id": "ox_adverbs_connect",
+    "word": "exclusively",
+    "ipa": "/ɪkˈskluːsɪvli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "độc quyền, chỉ dành riêng cho",
+    "explanation_vi": "Giới hạn hoàn toàn cho một nhóm hay mục đích.",
+    "examples": [
+      {
+        "en": "Server secret keys live exclusively in Vercel variables.",
+        "vi": "Khóa bí mật máy chủ chỉ nằm duy nhất trong biến môi trường Vercel."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma33",
+    "topic_id": "ox_adverbs_connect",
+    "word": "extremely",
+    "ipa": "/ɪkˈstriːmli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "cực kỳ, hết sức",
+    "explanation_vi": "Ở mức độ rất cao.",
+    "examples": [
+      {
+        "en": "Strong input validation is extremely important for security.",
+        "vi": "Kiểm tra chặt dữ liệu đầu vào cực kỳ quan trọng cho bảo mật."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma34",
+    "topic_id": "ox_adverbs_connect",
+    "word": "fairly",
+    "ipa": "/ˈferli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "khá là, công bằng",
+    "explanation_vi": "Ở mức tương đối cao hoặc không thiên vị.",
+    "examples": [
+      {
+        "en": "Most core Oxford 3000 terms are fairly short and practical.",
+        "vi": "Phần lớn từ cốt lõi Oxford 3000 khá ngắn gọn và thiết thực."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma35",
+    "topic_id": "ox_adverbs_connect",
+    "word": "finally",
+    "ipa": "/ˈfaɪnəli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "cuối cùng",
+    "explanation_vi": "Sau cùng trong chuỗi sự việc.",
+    "examples": [
+      {
+        "en": "Finally, verify all payment alerts on real mobile devices.",
+        "vi": "Cuối cùng, hãy kiểm tra mọi thông báo thanh toán trên điện thoại thật."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma36",
+    "topic_id": "ox_adverbs_connect",
+    "word": "fortunately",
+    "ipa": "/ˈfɔːrtʃənətli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "may mắn thay",
+    "explanation_vi": "Nhờ gặp điều thuận lợi ngoài mong đợi.",
+    "examples": [
+      {
+        "en": "Fortunately, cached lessons remain ready when underground.",
+        "vi": "May mắn thay, bài học đã lưu vẫn sẵn sàng khi đi qua hầm ngầm."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma37",
+    "topic_id": "ox_adverbs_connect",
+    "word": "frequently",
+    "ipa": "/ˈfriːkwəntli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "thường xuyên",
+    "explanation_vi": "Nhiều lần lặp đi lặp lại.",
+    "examples": [
+      {
+        "en": "Review frequently missed terms inside the Mistakes deck.",
+        "vi": "Ôn lại các từ hay sai trong bộ Lỗi sai thường xuyên."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma38",
+    "topic_id": "ox_adverbs_connect",
+    "word": "furthermore",
+    "ipa": "/ˌfɜːrðərˈmɔːr/",
+    "part_of_speech": "adv",
+    "meaning_vi": "hơn thế nữa, vả lại",
+    "explanation_vi": "Bổ sung thêm lý lẽ mạnh mẽ cùng hướng.",
+    "examples": [
+      {
+        "en": "Furthermore, HTTPS cookies block unauthorized token scripts.",
+        "vi": "Hơn thế nữa, cookie HTTPS ngăn chặn mã độc đánh cắp token."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma39",
+    "topic_id": "ox_adverbs_connect",
+    "word": "generally",
+    "ipa": "/ˈdʒenrəli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "nói chung, thông thường",
+    "explanation_vi": "Áp dụng cho đa số trường hợp.",
+    "examples": [
+      {
+        "en": "Nouns generally appear with a short Vietnamese gloss.",
+        "vi": "Danh từ nói chung luôn đi kèm nghĩa tiếng Việt ngắn gọn."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma40",
+    "topic_id": "ox_adverbs_connect",
+    "word": "gradually",
+    "ipa": "/ˈɡrædʒuəli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "dần dần, từ từ",
+    "explanation_vi": "Tăng hoặc giảm đều theo từng bước nhỏ.",
+    "examples": [
+      {
+        "en": "Gradually increase daily words from five to twenty.",
+        "vi": "Hãy tăng dần số từ mỗi ngày từ năm lên hai mươi."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma41",
+    "topic_id": "ox_adverbs_connect",
+    "word": "hardly",
+    "ipa": "/ˈhɑːrdli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "hầu như không",
+    "explanation_vi": "Gần như bằng không.",
+    "examples": [
+      {
+        "en": "Without sound, beginners hardly remember stressed syllables.",
+        "vi": "Nếu không có âm thanh, người mới hầu như không nhớ vị trí trọng âm."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma42",
+    "topic_id": "ox_adverbs_connect",
+    "word": "hence",
+    "ipa": "/hens/",
+    "part_of_speech": "adv",
+    "meaning_vi": "do đó, vì vậy",
+    "explanation_vi": "Suy ra kết quả hợp lý từ câu trước.",
+    "examples": [
+      {
+        "en": "Tokens expire hourly; hence, refresh rotation keeps you logged in.",
+        "vi": "Token hết hạn sau mỗi giờ; vì thế cơ chế xoay vòng giúp bạn giữ đăng nhập."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma43",
+    "topic_id": "ox_adverbs_connect",
+    "word": "however",
+    "ipa": "/haʊˈevər/",
+    "part_of_speech": "adv",
+    "meaning_vi": "tuy nhiên, dẫu vậy",
+    "explanation_vi": "Giới thiệu ý tương phản nhẹ nhàng.",
+    "examples": [
+      {
+        "en": "English spelling looks irregular; however, patterns repeat often.",
+        "vi": "Chính tả tiếng Anh trông phức tạp; tuy nhiên các quy luật lặp lại khá nhiều."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma44",
+    "topic_id": "ox_adverbs_connect",
+    "word": "immediately",
+    "ipa": "/ɪˈmiːdiətli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "ngay lập tức",
+    "explanation_vi": "Không chậm trễ một giây nào.",
+    "examples": [
+      {
+        "en": "Payment confirmation unlocks all topics immediately.",
+        "vi": "Xác nhận thanh toán sẽ mở khóa toàn bộ chủ đề ngay lập tức."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma45",
+    "topic_id": "ox_adverbs_connect",
+    "word": "increasingly",
+    "ipa": "/ɪnˈkriːsɪŋli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "ngày càng nhiều hơn",
+    "explanation_vi": "Tăng dần cường độ theo thời gian.",
+    "examples": [
+      {
+        "en": "Bilingual mobile apps are increasingly popular with commuters.",
+        "vi": "Ứng dụng song ngữ trên di động ngày càng phổ biến với người đi làm."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma46",
+    "topic_id": "ox_adverbs_connect",
+    "word": "independently",
+    "ipa": "/ˌɪndɪˈpendəntli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "một cách độc lập",
+    "explanation_vi": "Tự thực hiện không cần hỗ trợ ngoài.",
+    "examples": [
+      {
+        "en": "Test each module independently before integrating everything.",
+        "vi": "Kiểm tra từng mô-đun độc lập trước khi ghép chung hệ thống."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma47",
+    "topic_id": "ox_adverbs_connect",
+    "word": "inevitably",
+    "ipa": "/ɪnˈevɪtəbli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "chắc chắn sẽ, không tránh khỏi",
+    "explanation_vi": "Chắc chắn xảy ra như quy luật.",
+    "examples": [
+      {
+        "en": "Skipping review inevitably causes learned idioms to fade.",
+        "vi": "Bỏ ôn tập chắc chắn sẽ khiến các thành ngữ đã học bị phai mờ."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma48",
+    "topic_id": "ox_adverbs_connect",
+    "word": "initially",
+    "ipa": "/ɪˈnɪʃəli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "lúc đầu, thoạt tiên",
+    "explanation_vi": "Vào giai đoạn mở màn.",
+    "examples": [
+      {
+        "en": "Initially start with five daily words so you stay consistent.",
+        "vi": "Thoạt tiên hãy bắt đầu với năm từ mỗi ngày để giữ thói quen."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma49",
+    "topic_id": "ox_adverbs_connect",
+    "word": "instead",
+    "ipa": "/ɪnˈsted/",
+    "part_of_speech": "adv",
+    "meaning_vi": "thay vào đó",
+    "explanation_vi": "Lựa chọn phương án thay thế.",
+    "examples": [
+      {
+        "en": "Instead of cramming for hours, study five minutes twice daily.",
+        "vi": "Thay vì học nhồi nhiều giờ, hãy học năm phút hai lần mỗi ngày."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma50",
+    "topic_id": "ox_adverbs_connect",
+    "word": "literally",
+    "ipa": "/ˈlɪtərəli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "theo nghĩa đen, thực sự",
+    "explanation_vi": "Đúng y như từng chữ hoặc nhấn mạnh tính chính xác.",
+    "examples": [
+      {
+        "en": "You can literally tap any daily word on the card to hear it.",
+        "vi": "Bạn thực sự có thể chạm vào bất kỳ từ nào trên thẻ để nghe phát âm."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma51",
+    "topic_id": "ox_adverbs_connect",
+    "word": "mainly",
+    "ipa": "/ˈmeɪnli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "chủ yếu, phần lớn",
+    "explanation_vi": "Chiếm tỷ trọng lớn nhất.",
+    "examples": [
+      {
+        "en": "Oxford 3000 focuses mainly on essential communication terms.",
+        "vi": "Oxford 3000 tập trung chủ yếu vào từ vựng giao tiếp thiết yếu."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma52",
+    "topic_id": "ox_adverbs_connect",
+    "word": "meanwhile",
+    "ipa": "/ˈmiːnwaɪl/",
+    "part_of_speech": "adv",
+    "meaning_vi": "trong khi đó",
+    "explanation_vi": "Diễn ra song song cùng lúc ở nơi khác.",
+    "examples": [
+      {
+        "en": "Tap Play; meanwhile, your lock screen tracks the active word.",
+        "vi": "Bấm Phát; trong khi đó, màn hình khóa sẽ theo dõi từ hiện tại."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma53",
+    "topic_id": "ox_adverbs_connect",
+    "word": "merely",
+    "ipa": "/ˈmɪrli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "chỉ là, đơn thuần",
+    "explanation_vi": "Nhấn mạnh mức độ nhỏ bé không đáng kể.",
+    "examples": [
+      {
+        "en": "Memorizing spelling alone is merely half the skill.",
+        "vi": "Thuộc mặt chữ đơn thuần mới chỉ là một nửa kỹ năng."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma54",
+    "topic_id": "ox_adverbs_connect",
+    "word": "moreover",
+    "ipa": "/mɔːrˈoʊvər/",
+    "part_of_speech": "adv",
+    "meaning_vi": "hơn nữa, ngoài ra",
+    "explanation_vi": "Thêm thông tin bổ trợ trang trọng.",
+    "examples": [
+      {
+        "en": "Moreover, adaptive intervals prevent repetitive boredom.",
+        "vi": "Hơn nữa, giãn cách thông minh giúp tránh cảm giác lặp lại nhàm chán."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma55",
+    "topic_id": "ox_adverbs_connect",
+    "word": "naturally",
+    "ipa": "/ˈnætʃrəli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "một cách tự nhiên, lẽ dĩ nhiên",
+    "explanation_vi": "Thuận theo tự nhiên không gượng ép.",
+    "examples": [
+      {
+        "en": "Phrases stick naturally once you hear real dialogue.",
+        "vi": "Cụm từ sẽ đọng lại tự nhiên khi bạn nghe hội thoại thực tế."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma56",
+    "topic_id": "ox_adverbs_connect",
+    "word": "nearly",
+    "ipa": "/ˈnɪrli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "gần như, suýt soát",
+    "explanation_vi": "Thiếu một chút nữa là đạt mốc.",
+    "examples": [
+      {
+        "en": "The expanded app now includes nearly eight thousand three hundred words.",
+        "vi": "Ứng dụng mở rộng nay có gần tám nghìn ba trăm từ vựng."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma57",
+    "topic_id": "ox_adverbs_connect",
+    "word": "nevertheless",
+    "ipa": "/ˌnevərðəˈles/",
+    "part_of_speech": "adv",
+    "meaning_vi": "tuy thế nhưng, mặc dù vậy",
+    "explanation_vi": "Nhượng bộ thừa nhận vế trước nhưng vẫn giữ kết luận.",
+    "examples": [
+      {
+        "en": "Pronunciation varies across accents; nevertheless, core stress stays similar.",
+        "vi": "Phát âm khác nhau theo vùng miền; tuy vậy vị trí trọng âm chính vẫn tương đồng."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma58",
+    "topic_id": "ox_adverbs_connect",
+    "word": "nonetheless",
+    "ipa": "/ˌnʌnðəˈles/",
+    "part_of_speech": "adv",
+    "meaning_vi": "dù sao đi nữa",
+    "explanation_vi": "Đồng nghĩa trang trọng của nevertheless.",
+    "examples": [
+      {
+        "en": "Errors were tiny; nonetheless, we rebuilt tests cleanly.",
+        "vi": "Lỗi rất nhỏ; dù sao chúng tôi vẫn chạy lại toàn bộ kiểm thử sạch sẽ."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma59",
+    "topic_id": "ox_adverbs_connect",
+    "word": "normally",
+    "ipa": "/ˈnɔːrməli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "thông thường, bình thường",
+    "explanation_vi": "Theo lệ thường xảy ra.",
+    "examples": [
+      {
+        "en": "Normally, new PWA updates activate as soon as you reload.",
+        "vi": "Thông thường, bản cập nhật PWA kích hoạt ngay khi bạn tải lại trang."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma60",
+    "topic_id": "ox_adverbs_connect",
+    "word": "notably",
+    "ipa": "/ˈnoʊtəbli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "đáng chú ý là",
+    "explanation_vi": "Đặc biệt nêu ví dụ tiêu biểu.",
+    "examples": [
+      {
+        "en": "Several sections grew larger, notably the Oxford C1 module.",
+        "vi": "Nhiều phần đã được mở rộng, đáng chú ý là mục Oxford C1."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma61",
+    "topic_id": "ox_adverbs_connect",
+    "word": "obviously",
+    "ipa": "/ˈɑːbviəsli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "hiển nhiên, tất nhiên rồi",
+    "explanation_vi": "Dễ nhận ra không cần bàn cãi.",
+    "examples": [
+      {
+        "en": "Obviously, consistent sleep helps memory consolidate overnight.",
+        "vi": "Hiển nhiên giấc ngủ đều đặn giúp củng cố trí nhớ qua đêm."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma62",
+    "topic_id": "ox_adverbs_connect",
+    "word": "occasionally",
+    "ipa": "/əˈkeɪʒnəli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "thỉnh thoảng, đôi lúc",
+    "explanation_vi": "Thỉnh thoảng mới làm.",
+    "examples": [
+      {
+        "en": "Shuffle all topics occasionally to test pure recall.",
+        "vi": "Thỉnh thoảng hãy trộn tất cả chủ đề để kiểm tra trí nhớ thuần túy."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma63",
+    "topic_id": "ox_adverbs_connect",
+    "word": "otherwise",
+    "ipa": "/ˈʌðərwaɪz/",
+    "part_of_speech": "adv",
+    "meaning_vi": "nếu không thì, mặt khác",
+    "explanation_vi": "Chỉ hậu quả nếu không thực hiện điều vừa nêu.",
+    "examples": [
+      {
+        "en": "Log in first; otherwise, orders cannot link to your account.",
+        "vi": "Đăng nhập trước; nếu không đơn hàng không thể gắn vào tài khoản của bạn."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma64",
+    "topic_id": "ox_adverbs_connect",
+    "word": "overall",
+    "ipa": "/ˌoʊvərˈɔːl/",
+    "part_of_speech": "adv",
+    "meaning_vi": "nhìn chung, tổng thể",
+    "explanation_vi": "Tính toàn bộ quá trình hay chi phí.",
+    "examples": [
+      {
+        "en": "Overall, user feedback guided every layout improvement.",
+        "vi": "Nhìn chung, góp ý người dùng dẫn dắt mọi cải tiến giao diện."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma65",
+    "topic_id": "ox_adverbs_connect",
+    "word": "partially",
+    "ipa": "/ˈpɑːrʃəli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "một phần",
+    "explanation_vi": "Chưa hoàn toàn 100%.",
+    "examples": [
+      {
+        "en": "Free tiers remain partially locked until VIP activation.",
+        "vi": "Gói miễn phí vẫn khóa một phần cho tới khi kích hoạt VIP."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma66",
+    "topic_id": "ox_adverbs_connect",
+    "word": "particularly",
+    "ipa": "/pərˈtɪkjələrli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "đặc biệt, riêng biệt",
+    "explanation_vi": "Hơn các thứ còn lại cùng nhóm.",
+    "examples": [
+      {
+        "en": "IELTS Writing rewards particularly precise academic verbs.",
+        "vi": "Bài viết IELTS đánh giá cao đặc biệt các động từ học thuật chuẩn xác."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma67",
+    "topic_id": "ox_adverbs_connect",
+    "word": "precisely",
+    "ipa": "/prɪˈsaɪsli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "chính xác tuyệt đối",
+    "explanation_vi": "Đúng từng li không sai lệch.",
+    "examples": [
+      {
+        "en": "Type PAYOS_CLIENT_ID precisely without missing the first letter.",
+        "vi": "Nhập PAYOS_CLIENT_ID thật chính xác đừng thiếu chữ cái đầu."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma68",
+    "topic_id": "ox_adverbs_connect",
+    "word": "primarily",
+    "ipa": "/praɪˈmerəli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "chủ yếu, trước hết",
+    "explanation_vi": "Vì lý do chính nhất.",
+    "examples": [
+      {
+        "en": "PayOS QR codes are primarily designed for Vietnamese banking apps.",
+        "vi": "Mã VietQR PayOS được thiết kế chủ yếu cho app ngân hàng Việt Nam."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma69",
+    "topic_id": "ox_adverbs_connect",
+    "word": "presumably",
+    "ipa": "/prɪˈzuːməbli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "có lẽ, phỏng đoán là",
+    "explanation_vi": "Cho là nhiều khả năng đúng.",
+    "examples": [
+      {
+        "en": "Presumably, most mobile learners study during quick commutes.",
+        "vi": "Có lẽ đa số người dùng di động học tranh thủ lúc đi lại."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_ma70",
+    "topic_id": "ox_adverbs_connect",
+    "word": "previously",
+    "ipa": "/ˈpriːviəsli/",
+    "part_of_speech": "adv",
+    "meaning_vi": "trước đây",
+    "explanation_vi": "Ở khoảng thời gian trước.",
+    "examples": [
+      {
+        "en": "Sync accounts previously registered directly inside Supabase.",
+        "vi": "Đồng bộ các tài khoản đã đăng ký trước đây trong Supabase."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma1",
+    "topic_id": "ox_work_society",
+    "word": "applicant",
+    "ipa": "/ˈæplɪkənt/",
+    "part_of_speech": "n",
+    "meaning_vi": "ứng viên nộp đơn",
+    "explanation_vi": "Người gửi hồ sơ xin việc hoặc xin học bổng.",
+    "examples": [
+      {
+        "en": "Every applicant receives an automatic confirmation email.",
+        "vi": "Mỗi ứng viên đều nhận được email xác nhận tự động."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma2",
+    "topic_id": "ox_work_society",
+    "word": "apprenticeship",
+    "ipa": "/əˈprentɪsʃɪp/",
+    "part_of_speech": "n",
+    "meaning_vi": "kỳ học nghề, thực tập nghề",
+    "explanation_vi": "Chương trình đào tạo tay nghề thực tế tại doanh nghiệp.",
+    "examples": [
+      {
+        "en": "An apprenticeship builds hands-on workshop experience.",
+        "vi": "Kỳ học nghề giúp tích lũy kinh nghiệm thực hành trực tiếp."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma3",
+    "topic_id": "ox_work_society",
+    "word": "audit",
+    "ipa": "/ˈɔːdɪt/",
+    "part_of_speech": "n",
+    "meaning_vi": "cuộc kiểm toán, rà soát",
+    "explanation_vi": "Kiểm tra chính thức sổ sách tài chính hoặc bảo mật.",
+    "examples": [
+      {
+        "en": "Annual security audits check every server dependency.",
+        "vi": "Kiểm tra bảo mật hằng năm rà soát từng thư viện máy chủ."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma4",
+    "topic_id": "ox_work_society",
+    "word": "authorization",
+    "ipa": "/ˌɔːθərəˈzeɪʃn/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự cấp phép, ủy quyền",
+    "explanation_vi": "Quyền hợp lệ để truy cập tài nguyên.",
+    "examples": [
+      {
+        "en": "API requests require valid Bearer token authorization.",
+        "vi": "Yêu cầu API cần có quyền xác thực Bearer token hợp lệ."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma5",
+    "topic_id": "ox_work_society",
+    "word": "bankruptcy",
+    "ipa": "/ˈbæŋkrʌptsi/",
+    "part_of_speech": "n",
+    "meaning_vi": "tình trạng phá sản",
+    "explanation_vi": "Tình trạng doanh nghiệp mất khả năng thanh toán nợ.",
+    "examples": [
+      {
+        "en": "Careful cashflow planning helps startups avoid bankruptcy.",
+        "vi": "Quản lý dòng tiền cẩn thận giúp startup tránh phá sản."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma6",
+    "topic_id": "ox_work_society",
+    "word": "benchmark",
+    "ipa": "/ˈbentʃmɑːrk/",
+    "part_of_speech": "n",
+    "meaning_vi": "tiêu chuẩn đối chiếu",
+    "explanation_vi": "Mức chuẩn dùng làm cơ sở so sánh hiệu suất.",
+    "examples": [
+      {
+        "en": "Oxford vocabulary scores serve as a clear IELTS benchmark.",
+        "vi": "Điểm từ vựng Oxford là thước đo tham chiếu rõ ràng cho IELTS."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma7",
+    "topic_id": "ox_work_society",
+    "word": "beneficiary",
+    "ipa": "/ˌbenɪˈfɪʃieri/",
+    "part_of_speech": "n",
+    "meaning_vi": "người thụ hưởng",
+    "explanation_vi": "Người nhận quyền lợi, bảo hiểm hoặc tiền chuyển khoản.",
+    "examples": [
+      {
+        "en": "Verify the beneficiary account name before scanning QR.",
+        "vi": "Kiểm tra tên chủ tài khoản thụ hưởng trước khi quét QR."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma8",
+    "topic_id": "ox_work_society",
+    "word": "budget",
+    "ipa": "/ˈbʌdʒɪt/",
+    "part_of_speech": "n",
+    "meaning_vi": "ngân sách, dự toán chi tiêu",
+    "explanation_vi": "Kế hoạch thu chi cho khoảng thời gian nhất định.",
+    "examples": [
+      {
+        "en": "Stay within monthly marketing budget guidelines.",
+        "vi": "Giữ chi tiêu trong hạn mức ngân sách tiếp thị hằng tháng."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma9",
+    "topic_id": "ox_work_society",
+    "word": "candidate",
+    "ipa": "/ˈkændɪdət/",
+    "part_of_speech": "n",
+    "meaning_vi": "ứng cử viên, thí sinh",
+    "explanation_vi": "Người dự thi hoặc ứng tuyển vị trí.",
+    "examples": [
+      {
+        "en": "Fluent candidates stand out quickly in final interviews.",
+        "vi": "Ứng viên giao tiếp trôi chảy nhanh chóng nổi bật ở vòng phỏng vấn cuối."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma10",
+    "topic_id": "ox_work_society",
+    "word": "career",
+    "ipa": "/kəˈrɪr/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự nghiệp, nghề nghiệp",
+    "explanation_vi": "Con đường công việc lâu dài trong đời.",
+    "examples": [
+      {
+        "en": "Business English accelerates international career growth.",
+        "vi": "Tiếng Anh thương mại thúc đẩy phát triển sự nghiệp quốc tế."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma11",
+    "topic_id": "ox_work_society",
+    "word": "citizen",
+    "ipa": "/ˈsɪtɪzn/",
+    "part_of_speech": "n",
+    "meaning_vi": "công dân",
+    "explanation_vi": "Người có quốc tịch hợp pháp của một quốc gia.",
+    "examples": [
+      {
+        "en": "Informed citizens verify news before sharing widely.",
+        "vi": "Công dân hiểu biết kiểm chứng tin tức trước khi chia sẻ rộng rãi."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma12",
+    "topic_id": "ox_work_society",
+    "word": "commerce",
+    "ipa": "/ˈkɑːmərs/",
+    "part_of_speech": "n",
+    "meaning_vi": "thương mại, giao thương",
+    "explanation_vi": "Hoạt động mua bán hàng hóa dịch vụ quy mô lớn.",
+    "examples": [
+      {
+        "en": "Electronic commerce relies heavily on instant QR payments.",
+        "vi": "Thương mại điện tử phụ thuộc lớn vào thanh toán QR tức thời."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma13",
+    "topic_id": "ox_work_society",
+    "word": "commission",
+    "ipa": "/kəˈmɪʃn/",
+    "part_of_speech": "n",
+    "meaning_vi": "tiền hoa hồng, ủy ban",
+    "explanation_vi": "Khoản phần trăm trả cho người bán hoặc hội đồng chuyên trách.",
+    "examples": [
+      {
+        "en": "Sales partners earn a modest commission per referral.",
+        "vi": "Đối tác bán hàng nhận hoa hồng hợp lý trên mỗi lượt giới thiệu."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma14",
+    "topic_id": "ox_work_society",
+    "word": "community",
+    "ipa": "/kəˈmjuːnəti/",
+    "part_of_speech": "n",
+    "meaning_vi": "cộng đồng",
+    "explanation_vi": "Nhóm người chia sẻ chung sở thích hoặc nơi sinh sống.",
+    "examples": [
+      {
+        "en": "Learner communities motivate everyone to keep streaks alive.",
+        "vi": "Cộng đồng người học tạo động lực cho mọi người giữ chuỗi học."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma15",
+    "topic_id": "ox_work_society",
+    "word": "complaint",
+    "ipa": "/kəmˈpleɪnt/",
+    "part_of_speech": "n",
+    "meaning_vi": "lời phàn nàn, đơn khiếu nại",
+    "explanation_vi": "Phản hồi bày tỏ sự chưa hài lòng.",
+    "examples": [
+      {
+        "en": "Handle user complaints politely and deploy fixes quickly.",
+        "vi": "Xử lý phản hồi người dùng lịch sự và tung bản sửa lỗi nhanh chóng."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma16",
+    "topic_id": "ox_work_society",
+    "word": "compliance",
+    "ipa": "/kəmˈplaɪəns/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự tuân thủ quy định",
+    "explanation_vi": "Thực hiện đúng chuẩn mực pháp lý và bảo mật.",
+    "examples": [
+      {
+        "en": "Strict privacy compliance builds lasting customer trust.",
+        "vi": "Tuân thủ quyền riêng tư nghiêm ngặt tạo niềm tin bền vững."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma17",
+    "topic_id": "ox_work_society",
+    "word": "conference",
+    "ipa": "/ˈkɑːnfərəns/",
+    "part_of_speech": "n",
+    "meaning_vi": "hội nghị, hội thảo chuyên đề",
+    "explanation_vi": "Sự kiện tập hợp chuyên gia thảo luận chuyên ngành.",
+    "examples": [
+      {
+        "en": "She presented her research at an annual tech conference.",
+        "vi": "Cô ấy trình bày nghiên cứu tại hội nghị công nghệ thường niên."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma18",
+    "topic_id": "ox_work_society",
+    "word": "consensus",
+    "ipa": "/kənˈsensəs/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự đồng thuận chung",
+    "explanation_vi": "Ý kiến thống nhất của đa số thành viên.",
+    "examples": [
+      {
+        "en": "The team reached consensus on keeping mobile buttons large.",
+        "vi": "Cả nhóm thống nhất giữ các nút bấm trên điện thoại to rõ."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma19",
+    "topic_id": "ox_work_society",
+    "word": "consumer",
+    "ipa": "/kənˈsuːmər/",
+    "part_of_speech": "n",
+    "meaning_vi": "người tiêu dùng",
+    "explanation_vi": "Người mua và sử dụng hàng hóa, dịch vụ.",
+    "examples": [
+      {
+        "en": "Modern consumers expect transparent subscription pricing.",
+        "vi": "Người tiêu dùng hiện đại kỳ vọng mức giá gói cước minh bạch."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma20",
+    "topic_id": "ox_work_society",
+    "word": "contract",
+    "ipa": "/ˈkɑːntrækt/",
+    "part_of_speech": "n",
+    "meaning_vi": "hợp đồng",
+    "explanation_vi": "Thỏa thuận pháp lý bằng văn bản giữa các bên.",
+    "examples": [
+      {
+        "en": "Read all renewal terms carefully before signing a contract.",
+        "vi": "Đọc kỹ mọi điều khoản gia hạn trước khi ký hợp đồng."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma21",
+    "topic_id": "ox_work_society",
+    "word": "corporation",
+    "ipa": "/ˌkɔːrpəˈreɪʃn/",
+    "part_of_speech": "n",
+    "meaning_vi": "tập đoàn, công ty cổ phần",
+    "explanation_vi": "Doanh nghiệp lớn hoạt động theo tư cách pháp nhân.",
+    "examples": [
+      {
+        "en": "Multinational corporations recruit bilingual project managers.",
+        "vi": "Các tập đoàn đa quốc gia tuyển dụng quản lý dự án song ngữ."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma22",
+    "topic_id": "ox_work_society",
+    "word": "council",
+    "ipa": "/ˈkaʊnsl/",
+    "part_of_speech": "n",
+    "meaning_vi": "hội đồng, ủy ban địa phương",
+    "explanation_vi": "Cơ quan bầu chọn điều hành thành phố hoặc tổ chức.",
+    "examples": [
+      {
+        "en": "City council funded free evening language workshops.",
+        "vi": "Hội đồng thành phố tài trợ các lớp học ngoại ngữ miễn phí buổi tối."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma23",
+    "topic_id": "ox_work_society",
+    "word": "currency",
+    "ipa": "/ˈkɜːrənsi/",
+    "part_of_speech": "n",
+    "meaning_vi": "tiền tệ, đơn vị tiền",
+    "explanation_vi": "Hệ thống tiền dùng giao dịch ở một quốc gia.",
+    "examples": [
+      {
+        "en": "All checkout amounts are processed in VND currency.",
+        "vi": "Mọi số tiền thanh toán đều xử lý theo đơn vị tiền đồng Việt Nam."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma24",
+    "topic_id": "ox_work_society",
+    "word": "deadline",
+    "ipa": "/ˈdedlaɪn/",
+    "part_of_speech": "n",
+    "meaning_vi": "hạn chót",
+    "explanation_vi": "Thời điểm cuối cùng phải hoàn thành công việc.",
+    "examples": [
+      {
+        "en": "Finish the Oxford quiz well ahead of the evening deadline.",
+        "vi": "Hoàn thành bài kiểm tra Oxford trước hạn chót buổi tối."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma25",
+    "topic_id": "ox_work_society",
+    "word": "debt",
+    "ipa": "/det/",
+    "part_of_speech": "n",
+    "meaning_vi": "khoản nợ",
+    "explanation_vi": "Số tiền còn thiếu phải trả lại cho ai đó.",
+    "examples": [
+      {
+        "en": "Avoid high-interest consumer debt whenever possible.",
+        "vi": "Tránh các khoản nợ tiêu dùng lãi suất cao bất cứ khi nào có thể."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma26",
+    "topic_id": "ox_work_society",
+    "word": "delegate",
+    "ipa": "/ˈdelɪɡət/",
+    "part_of_speech": "n",
+    "meaning_vi": "đại biểu, người được ủy quyền",
+    "explanation_vi": "Người thay mặt tập thể tham dự hoặc xử lý việc.",
+    "examples": [
+      {
+        "en": "Delegates gathered from twenty Asian universities.",
+        "vi": "Các đại biểu hội tụ từ hai mươi trường đại học châu Á."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma27",
+    "topic_id": "ox_work_society",
+    "word": "demand",
+    "ipa": "/dɪˈmænd/",
+    "part_of_speech": "n",
+    "meaning_vi": "nhu cầu thị trường",
+    "explanation_vi": "Mức độ mong muốn và sẵn sàng chi trả của khách hàng.",
+    "examples": [
+      {
+        "en": "Demand for fluent English engineers keeps rising worldwide.",
+        "vi": "Nhu cầu kỹ sư giỏi tiếng Anh vẫn tiếp tục tăng trên toàn cầu."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma28",
+    "topic_id": "ox_work_society",
+    "word": "democracy",
+    "ipa": "/dɪˈmɑːkrəsi/",
+    "part_of_speech": "n",
+    "meaning_vi": "nền dân chủ",
+    "explanation_vi": "Hệ thống quản trị dựa trên quyền bầu chọn của công dân.",
+    "examples": [
+      {
+        "en": "Open dialogue strengthens accountability in a democracy.",
+        "vi": "Đối thoại cởi mở tăng cường trách nhiệm giải trình trong xã hội dân chủ."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma29",
+    "topic_id": "ox_work_society",
+    "word": "department",
+    "ipa": "/dɪˈpɑːrtmənt/",
+    "part_of_speech": "n",
+    "meaning_vi": "phòng ban, khoa",
+    "explanation_vi": "Bộ phận chuyên trách trong công ty hoặc trường đại học.",
+    "examples": [
+      {
+        "en": "Contact the support department if a receipt is delayed.",
+        "vi": "Liên hệ bộ phận hỗ trợ nếu hóa đơn bị gửi chậm."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma30",
+    "topic_id": "ox_work_society",
+    "word": "deployment",
+    "ipa": "/dɪˈplɔɪmənt/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự triển khai lên hệ thống thật",
+    "explanation_vi": "Quá trình đưa bản cập nhật phần mềm tới người dùng.",
+    "examples": [
+      {
+        "en": "Check Vercel deployment logs after pushing a new commit.",
+        "vi": "Kiểm tra nhật ký triển khai trên Vercel sau khi đẩy commit mới."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma31",
+    "topic_id": "ox_work_society",
+    "word": "deposit",
+    "ipa": "/dɪˈpɑːzɪt/",
+    "part_of_speech": "n",
+    "meaning_vi": "tiền đặt cọc, khoản gửi ngân hàng",
+    "explanation_vi": "Số tiền trả trước để giữ chỗ hoặc gửi vào tài khoản.",
+    "examples": [
+      {
+        "en": "Pay a small refundable deposit to reserve the meeting room.",
+        "vi": "Đặt cọc một khoản nhỏ có hoàn lại để giữ phòng họp."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma32",
+    "topic_id": "ox_work_society",
+    "word": "discount",
+    "ipa": "/ˈdɪskaʊnt/",
+    "part_of_speech": "n",
+    "meaning_vi": "chiết khấu, giảm giá",
+    "explanation_vi": "Phần tiền được trừ bớt trên giá gốc.",
+    "examples": [
+      {
+        "en": "Apply promo code TIENGANH50 for a fifty percent discount.",
+        "vi": "Áp mã khuyến mãi TIENGANH50 để được giảm năm mươi phần trăm."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma33",
+    "topic_id": "ox_work_society",
+    "word": "discrimination",
+    "ipa": "/dɪˌskrɪmɪˈneɪʃn/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự phân biệt đối xử",
+    "explanation_vi": "Hành vi đối xử bất công dựa trên nguồn gốc hoặc giới tính.",
+    "examples": [
+      {
+        "en": "Workplace policies prohibit any form of discrimination.",
+        "vi": "Chính sách nơi làm việc nghiêm cấm mọi hình thức phân biệt đối xử."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma34",
+    "topic_id": "ox_work_society",
+    "word": "distribution",
+    "ipa": "/ˌdɪstrɪˈbjuːʃn/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự phân phối, phân tán",
+    "explanation_vi": "Hoạt động đưa sản phẩm tới nhiều nơi.",
+    "examples": [
+      {
+        "en": "CDN distribution ensures fast loading across all continents.",
+        "vi": "Mạng phân phối CDN giúp tải trang nhanh trên mọi châu lục."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma35",
+    "topic_id": "ox_work_society",
+    "word": "dividend",
+    "ipa": "/ˈdɪvɪdend/",
+    "part_of_speech": "n",
+    "meaning_vi": "cổ tức",
+    "explanation_vi": "Phần lợi nhuận công ty chia cho cổ đông.",
+    "examples": [
+      {
+        "en": "Daily study pays big dividends during final exams.",
+        "vi": "Học mỗi ngày mang lại trái ngọt xứng đáng vào kỳ thi cuối kỳ."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma36",
+    "topic_id": "ox_work_society",
+    "word": "economy",
+    "ipa": "/ɪˈkɑːnəmi/",
+    "part_of_speech": "n",
+    "meaning_vi": "nền kinh tế, sự tiết kiệm",
+    "explanation_vi": "Hệ thống sản xuất, trao đổi và tiêu dùng của quốc gia.",
+    "examples": [
+      {
+        "en": "Digital payments drive rapid growth in the local economy.",
+        "vi": "Thanh toán số thúc đẩy tăng trưởng nhanh cho nền kinh tế địa phương."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma37",
+    "topic_id": "ox_work_society",
+    "word": "employer",
+    "ipa": "/ɪmˈplɔɪər/",
+    "part_of_speech": "n",
+    "meaning_vi": "nhà tuyển dụng, chủ lao động",
+    "explanation_vi": "Cá nhân hoặc công ty thuê nhân viên làm việc.",
+    "examples": [
+      {
+        "en": "Many employers test practical English during hiring.",
+        "vi": "Nhiều nhà tuyển dụng kiểm tra tiếng Anh thực tế khi phỏng vấn."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma38",
+    "topic_id": "ox_work_society",
+    "word": "employment",
+    "ipa": "/ɪmˈplɔɪmənt/",
+    "part_of_speech": "n",
+    "meaning_vi": "việc làm, tình trạng có việc",
+    "explanation_vi": "Công việc mang lại thu nhập hợp pháp.",
+    "examples": [
+      {
+        "en": "Communication skills significantly raise employment prospects.",
+        "vi": "Kỹ năng giao tiếp nâng cao đáng kể cơ hội việc làm."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma39",
+    "topic_id": "ox_work_society",
+    "word": "entrepreneur",
+    "ipa": "/ˌɑːntrəprəˈnɜːr/",
+    "part_of_speech": "n",
+    "meaning_vi": "doanh nhân khởi nghiệp",
+    "explanation_vi": "Người tự sáng lập và chấp nhận rủi ro kinh doanh mới.",
+    "examples": [
+      {
+        "en": "Young entrepreneurs build global apps from tiny laptops.",
+        "vi": "Các doanh nhân trẻ xây dựng ứng dụng toàn cầu từ chiếc laptop nhỏ."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma40",
+    "topic_id": "ox_work_society",
+    "word": "environment",
+    "ipa": "/ɪnˈvaɪrənmənt/",
+    "part_of_speech": "n",
+    "meaning_vi": "môi trường",
+    "explanation_vi": "Hoàn cảnh xung quanh hoặc thiên nhiên.",
+    "examples": [
+      {
+        "en": "Set up Vercel environment keys safely before going live.",
+        "vi": "Thiết lập khóa môi trường trên Vercel an toàn trước khi chạy thật."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma41",
+    "topic_id": "ox_work_society",
+    "word": "equality",
+    "ipa": "/iˈkwɑːləti/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự bình đẳng",
+    "explanation_vi": "Trạng thái mọi người có quyền lợi và cơ hội ngang nhau.",
+    "examples": [
+      {
+        "en": "Free first chapters promote equal access to core learning.",
+        "vi": "Miễn phí chương đầu giúp mọi người dễ tiếp cận kiến thức cốt lõi."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma42",
+    "topic_id": "ox_work_society",
+    "word": "equity",
+    "ipa": "/ˈekwəti/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự công bằng, vốn chủ sở hữu",
+    "explanation_vi": "Sự công tâm hoặc giá trị cổ phần sau khi trừ nợ.",
+    "examples": [
+      {
+        "en": "Fair policies foster equity across growing organizations.",
+        "vi": "Chính sách công bằng nuôi dưỡng sự gắn bó trong tổ chức."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma43",
+    "topic_id": "ox_work_society",
+    "word": "expenditure",
+    "ipa": "/ɪkˈspendɪtʃər/",
+    "part_of_speech": "n",
+    "meaning_vi": "khoản chi tiêu",
+    "explanation_vi": "Tổng số tiền đã bỏ ra.",
+    "examples": [
+      {
+        "en": "Keep cloud expenditure lean with lightweight static assets.",
+        "vi": "Giữ chi phí đám mây gọn nhẹ nhờ tài nguyên tĩnh tối ưu."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma44",
+    "topic_id": "ox_work_society",
+    "word": "export",
+    "ipa": "/ˈekspɔːrt/",
+    "part_of_speech": "n",
+    "meaning_vi": "hàng xuất khẩu, sự xuất dữ liệu",
+    "explanation_vi": "Bán hàng ra nước ngoài hoặc trích xuất tệp.",
+    "examples": [
+      {
+        "en": "Export your personal notes list anytime as backup.",
+        "vi": "Xuất danh sách ghi chú cá nhân bất cứ lúc nào để sao lưu."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma45",
+    "topic_id": "ox_work_society",
+    "word": "feedback",
+    "ipa": "/ˈfiːdbæk/",
+    "part_of_speech": "n",
+    "meaning_vi": "ý kiến phản hồi",
+    "explanation_vi": "Nhận xét giúp cải thiện sản phẩm hay kỹ năng.",
+    "examples": [
+      {
+        "en": "Honest mobile feedback spotted cramped header text right away.",
+        "vi": "Phản hồi chân thật trên di động đã chỉ ra ngay phần đầu trang bị chật."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma46",
+    "topic_id": "ox_work_society",
+    "word": "finance",
+    "ipa": "/ˈfaɪnæns/",
+    "part_of_speech": "n",
+    "meaning_vi": "tài chính",
+    "explanation_vi": "Hoạt động quản lý tiền bạc, đầu tư và ngân hàng.",
+    "examples": [
+      {
+        "en": "Read finance news weekly to master business terminology.",
+        "vi": "Đọc tin tài chính hằng tuần để nắm vững thuật ngữ kinh doanh."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma47",
+    "topic_id": "ox_work_society",
+    "word": "governance",
+    "ipa": "/ˈɡʌvərnəns/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự quản trị, điều hành",
+    "explanation_vi": "Cách thiết lập luật lệ và giám sát tổ chức.",
+    "examples": [
+      {
+        "en": "Strong data governance prevents unauthorized profile edits.",
+        "vi": "Quản trị dữ liệu chặt chẽ ngăn chặn chỉnh sửa hồ sơ trái phép."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma48",
+    "topic_id": "ox_work_society",
+    "word": "guideline",
+    "ipa": "/ˈɡaɪdlaɪn/",
+    "part_of_speech": "n",
+    "meaning_vi": "hướng dẫn, quy chuẩn",
+    "explanation_vi": "Lời khuyên chính thức về cách thực hiện đúng.",
+    "examples": [
+      {
+        "en": "Follow mobile UI guidelines for clean button spacing.",
+        "vi": "Tuân thủ quy chuẩn giao diện di động để nút bấm thoáng gọn."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma49",
+    "topic_id": "ox_work_society",
+    "word": "household",
+    "ipa": "/ˈhaʊshoʊld/",
+    "part_of_speech": "n",
+    "meaning_vi": "hộ gia đình",
+    "explanation_vi": "Những người cùng sống chung dưới một mái nhà.",
+    "examples": [
+      {
+        "en": "Everyday household phrases appear in the Common chapter.",
+        "vi": "Các cụm từ sinh hoạt hộ gia đình nằm trong chương Thông dụng."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma50",
+    "topic_id": "ox_work_society",
+    "word": "import",
+    "ipa": "/ˈɪmpɔːrt/",
+    "part_of_speech": "n",
+    "meaning_vi": "hàng nhập khẩu, nhập dữ liệu",
+    "explanation_vi": "Mua hàng nước ngoài hoặc nạp tệp vào chương trình.",
+    "examples": [
+      {
+        "en": "Import existing vocabulary lists cleanly in JSON format.",
+        "vi": "Nhập danh sách từ vựng có sẵn gọn gàng theo định dạng JSON."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma51",
+    "topic_id": "ox_work_society",
+    "word": "incentive",
+    "ipa": "/ɪnˈsentɪv/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự khích lệ, ưu đãi",
+    "explanation_vi": "Phần thưởng thúc đẩy hành động tích cực.",
+    "examples": [
+      {
+        "en": "Promo vouchers provide a nice incentive to upgrade early.",
+        "vi": "Mã giảm giá tạo động lực tốt để nâng cấp sớm."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma52",
+    "topic_id": "ox_work_society",
+    "word": "income",
+    "ipa": "/ˈɪnkʌm/",
+    "part_of_speech": "n",
+    "meaning_vi": "thu nhập",
+    "explanation_vi": "Tiền kiếm được đều đặn từ lao động hay đầu tư.",
+    "examples": [
+      {
+        "en": "Diversify skills to grow long-term personal income.",
+        "vi": "Đa dạng hóa kỹ năng để tăng thu nhập dài hạn."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma53",
+    "topic_id": "ox_work_society",
+    "word": "industry",
+    "ipa": "/ˈɪndəstri/",
+    "part_of_speech": "n",
+    "meaning_vi": "ngành công nghiệp, lĩnh vực",
+    "explanation_vi": "Nhóm doanh nghiệp hoạt động trong cùng mảng.",
+    "examples": [
+      {
+        "en": "Software industry documentation is written mostly in English.",
+        "vi": "Tài liệu ngành phần mềm phần lớn được viết bằng tiếng Anh."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma54",
+    "topic_id": "ox_work_society",
+    "word": "inflation",
+    "ipa": "/ɪnˈfleɪʃn/",
+    "part_of_speech": "n",
+    "meaning_vi": "lạm phát",
+    "explanation_vi": "Mức tăng giá chung khiến sức mua giảm.",
+    "examples": [
+      {
+        "en": "Economists track food prices closely to measure inflation.",
+        "vi": "Nhà kinh tế theo dõi sát giá thực phẩm để đo lường lạm phát."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma55",
+    "topic_id": "ox_work_society",
+    "word": "insurance",
+    "ipa": "/ɪnˈʃʊrəns/",
+    "part_of_speech": "n",
+    "meaning_vi": "bảo hiểm",
+    "explanation_vi": "Dịch vụ bù đắp rủi ro tài chính khi xảy ra sự cố.",
+    "examples": [
+      {
+        "en": "Travel insurance covers unexpected flight delays.",
+        "vi": "Bảo hiểm du lịch chi trả cho những chuyến bay bị hoãn bất ngờ."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma56",
+    "topic_id": "ox_work_society",
+    "word": "investment",
+    "ipa": "/ɪnˈvestmənt/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự đầu tư",
+    "explanation_vi": "Bỏ tiền hoặc thời gian để thu lợi ích tương lai.",
+    "examples": [
+      {
+        "en": "Thirty minutes of English study is a lifelong investment.",
+        "vi": "Ba mươi phút học tiếng Anh là khoản đầu tư trọn đời."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma57",
+    "topic_id": "ox_work_society",
+    "word": "invoice",
+    "ipa": "/ˈɪnvɔɪs/",
+    "part_of_speech": "n",
+    "meaning_vi": "hóa đơn thanh toán",
+    "explanation_vi": "Chứng từ ghi rõ số tiền và dịch vụ đã mua.",
+    "examples": [
+      {
+        "en": "Each PayOS order generates a unique order code invoice.",
+        "vi": "Mỗi đơn PayOS tạo một mã đơn hóa đơn duy nhất."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma58",
+    "topic_id": "ox_work_society",
+    "word": "journalism",
+    "ipa": "/ˈdʒɜːrnəlɪzəm/",
+    "part_of_speech": "n",
+    "meaning_vi": "ngành báo chí",
+    "explanation_vi": "Nghề thu thập, viết và đưa tin tức.",
+    "examples": [
+      {
+        "en": "Reading international journalism strengthens C1 comprehension.",
+        "vi": "Đọc báo chí quốc tế rèn khả năng đọc hiểu trình độ C1."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma59",
+    "topic_id": "ox_work_society",
+    "word": "jurisdiction",
+    "ipa": "/ˌdʒʊrɪsˈdɪkʃn/",
+    "part_of_speech": "n",
+    "meaning_vi": "thẩm quyền pháp lý",
+    "explanation_vi": "Phạm vi quyền lực xét xử hoặc quản lý.",
+    "examples": [
+      {
+        "en": "Privacy laws depend on regional legal jurisdiction.",
+        "vi": "Luật quyền riêng tư phụ thuộc vào phạm vi pháp lý từng khu vực."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma60",
+    "topic_id": "ox_work_society",
+    "word": "labor",
+    "ipa": "/ˈleɪbər/",
+    "part_of_speech": "n",
+    "meaning_vi": "lao động, nhân công",
+    "explanation_vi": "Công việc thể chất hoặc lực lượng người đi làm.",
+    "examples": [
+      {
+        "en": "Automated deployments save hours of manual labor.",
+        "vi": "Triển khai tự động tiết kiệm nhiều giờ công làm thủ công."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma61",
+    "topic_id": "ox_work_society",
+    "word": "legislation",
+    "ipa": "/ˌledʒɪsˈleɪʃn/",
+    "part_of_speech": "n",
+    "meaning_vi": "luật pháp, văn bản lập pháp",
+    "explanation_vi": "Bộ luật được cơ quan lập pháp ban hành.",
+    "examples": [
+      {
+        "en": "Strict data protection legislation shields user records.",
+        "vi": "Luật bảo vệ dữ liệu nghiêm ngặt che chở hồ sơ người dùng."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma62",
+    "topic_id": "ox_work_society",
+    "word": "liability",
+    "ipa": "/ˌlaɪəˈbɪləti/",
+    "part_of_speech": "n",
+    "meaning_vi": "trách nhiệm pháp lý, khoản nợ",
+    "explanation_vi": "Nghĩa vụ đền bù theo luật hoặc tiền nợ doanh nghiệp.",
+    "examples": [
+      {
+        "en": "Backups reduce business liability during outages.",
+        "vi": "Sao lưu dữ liệu giảm rủi ro trách nhiệm khi xảy ra sự cố."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma63",
+    "topic_id": "ox_work_society",
+    "word": "logistics",
+    "ipa": "/ləˈdʒɪstɪks/",
+    "part_of_speech": "n",
+    "meaning_vi": "hậu cần, chuỗi vận chuyển",
+    "explanation_vi": "Quản lý kho bãi và vận chuyển hàng hóa.",
+    "examples": [
+      {
+        "en": "E-commerce relies on smooth nationwide logistics.",
+        "vi": "Thương mại điện tử dựa vào chuỗi vận chuyển thông suốt toàn quốc."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma64",
+    "topic_id": "ox_work_society",
+    "word": "management",
+    "ipa": "/ˈmænɪdʒmənt/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự quản lý, ban giám đốc",
+    "explanation_vi": "Việc điều phối nhân sự và tài nguyên.",
+    "examples": [
+      {
+        "en": "Time management starts with setting realistic daily targets.",
+        "vi": "Quản lý thời gian bắt đầu từ việc đặt mục tiêu hằng ngày hợp lý."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma65",
+    "topic_id": "ox_work_society",
+    "word": "manufacture",
+    "ipa": "/ˌmænjuˈfæktʃər/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự sản xuất công nghiệp",
+    "explanation_vi": "Quá trình chế tạo sản phẩm hàng loạt bằng máy móc.",
+    "examples": [
+      {
+        "en": "Strict quality checks govern modern device manufacture.",
+        "vi": "Kiểm tra chất lượng nghiêm ngặt chi phối sản xuất thiết bị hiện đại."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma66",
+    "topic_id": "ox_work_society",
+    "word": "margin",
+    "ipa": "/ˈmɑːrdʒɪn/",
+    "part_of_speech": "n",
+    "meaning_vi": "biên độ, phần lề",
+    "explanation_vi": "Khoảng cách dự phòng hoặc phần chênh lệch lợi nhuận.",
+    "examples": [
+      {
+        "en": "Leave clean spacing margins around cards on narrow screens.",
+        "vi": "Chừa khoảng lề thoáng quanh các thẻ trên màn hình hẹp."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma67",
+    "topic_id": "ox_work_society",
+    "word": "marketing",
+    "ipa": "/ˈmɑːrkɪtɪŋ/",
+    "part_of_speech": "n",
+    "meaning_vi": "tiếp thị, quảng bá",
+    "explanation_vi": "Hoạt động giới thiệu sản phẩm tới đúng khách hàng.",
+    "examples": [
+      {
+        "en": "Clear product benefits work better than flashy marketing.",
+        "vi": "Lợi ích sản phẩm rõ ràng hiệu quả hơn quảng cáo phô trương."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma68",
+    "topic_id": "ox_work_society",
+    "word": "merchandise",
+    "ipa": "/ˈmɜːrtʃəndaɪz/",
+    "part_of_speech": "n",
+    "meaning_vi": "hàng hóa thương mại",
+    "explanation_vi": "Sản phẩm bày bán trong cửa hàng.",
+    "examples": [
+      {
+        "en": "Scan barcode tags quickly to track store merchandise.",
+        "vi": "Quét mã vạch nhanh để theo dõi hàng hóa trong cửa hàng."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma69",
+    "topic_id": "ox_work_society",
+    "word": "merger",
+    "ipa": "/ˈmɜːrdʒər/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự sáp nhập doanh nghiệp",
+    "explanation_vi": "Hai công ty hợp nhất thành một thực thể.",
+    "examples": [
+      {
+        "en": "The bank merger created stronger digital payment rails.",
+        "vi": "Vụ sáp nhập ngân hàng tạo ra hạ tầng thanh toán số mạnh hơn."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma70",
+    "topic_id": "ox_work_society",
+    "word": "negotiation",
+    "ipa": "/nɪˌɡoʊʃiˈeɪʃn/",
+    "part_of_speech": "n",
+    "meaning_vi": "cuộc đàm phán, thương lượng",
+    "explanation_vi": "Thảo luận nhằm đi tới thỏa thuận đôi bên.",
+    "examples": [
+      {
+        "en": "Polite phrasing leads to smoother salary negotiation.",
+        "vi": "Cách diễn đạt lịch sự giúp đàm phán lương thuận lợi hơn."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma71",
+    "topic_id": "ox_work_society",
+    "word": "obligation",
+    "ipa": "/ˌɑːblɪˈɡeɪʃn/",
+    "part_of_speech": "n",
+    "meaning_vi": "nghĩa vụ, bổn phận",
+    "explanation_vi": "Điều bắt buộc phải làm theo đạo đức hoặc hợp đồng.",
+    "examples": [
+      {
+        "en": "There is no obligation to buy VIP before testing the free tier.",
+        "vi": "Không có nghĩa vụ phải mua VIP trước khi dùng thử bản miễn phí."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma72",
+    "topic_id": "ox_work_society",
+    "word": "partnership",
+    "ipa": "/ˈpɑːrtnərʃɪp/",
+    "part_of_speech": "n",
+    "meaning_vi": "quan hệ đối tác",
+    "explanation_vi": "Hợp tác lâu dài giữa hai bên cùng phát triển.",
+    "examples": [
+      {
+        "en": "Official PayOS integration builds reliable payment partnership.",
+        "vi": "Tích hợp PayOS chính thức tạo cầu nối thanh toán tin cậy."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma73",
+    "topic_id": "ox_work_society",
+    "word": "policy",
+    "ipa": "/ˈpɑːləsi/",
+    "part_of_speech": "n",
+    "meaning_vi": "chính sách, quy tắc",
+    "explanation_vi": "Nguyên tắc hành động cố định của tổ chức.",
+    "examples": [
+      {
+        "en": "Row-Level Security policies enforce strict database isolation.",
+        "vi": "Chính sách RLS thực thi cách ly cơ sở dữ liệu nghiêm ngặt."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma74",
+    "topic_id": "ox_work_society",
+    "word": "portfolio",
+    "ipa": "/pɔːrtˈfoʊlioʊ/",
+    "part_of_speech": "n",
+    "meaning_vi": "hồ sơ năng lực, danh mục",
+    "explanation_vi": "Tập hợp dự án hoặc tài sản đầu tư của cá nhân.",
+    "examples": [
+      {
+        "en": "Ship clean public repositories to strengthen your portfolio.",
+        "vi": "Đưa dự án sạch sẽ lên Git để làm đẹp hồ sơ năng lực của bạn."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma75",
+    "topic_id": "ox_work_society",
+    "word": "poverty",
+    "ipa": "/ˈpɑːvərti/",
+    "part_of_speech": "n",
+    "meaning_vi": "cảnh nghèo đói",
+    "explanation_vi": "Tình trạng thiếu thốn nhu cầu sống cơ bản.",
+    "examples": [
+      {
+        "en": "Accessible education helps communities rise above poverty.",
+        "vi": "Giáo dục dễ tiếp cận giúp cộng đồng vượt qua cái nghèo."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma76",
+    "topic_id": "ox_work_society",
+    "word": "profitability",
+    "ipa": "/ˌprɑːfɪtəˈbɪləti/",
+    "part_of_speech": "n",
+    "meaning_vi": "khả năng sinh lời",
+    "explanation_vi": "Năng lực tạo ra lợi nhuận ròng ổn định.",
+    "examples": [
+      {
+        "en": "Low operating costs boost long-term profitability.",
+        "vi": "Chi phí vận hành thấp giúp tăng khả năng sinh lời dài hạn."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma77",
+    "topic_id": "ox_work_society",
+    "word": "promotion",
+    "ipa": "/prəˈmoʊʃn/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự thăng chức, khuyến mãi",
+    "explanation_vi": "Lên vị trí cao hơn hoặc chương trình ưu đãi.",
+    "examples": [
+      {
+        "en": "Fluent English often unlocks international job promotions.",
+        "vi": "Tiếng Anh lưu loát thường mở ra cơ hội thăng tiến quốc tế."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma78",
+    "topic_id": "ox_work_society",
+    "word": "prosperity",
+    "ipa": "/prɑːˈsperəti/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự thịnh vượng",
+    "explanation_vi": "Trạng thái giàu có, thành công và ổn định.",
+    "examples": [
+      {
+        "en": "Lifelong skills lay the groundwork for career prosperity.",
+        "vi": "Kỹ năng học suốt đời đặt nền móng cho sự thịnh vượng nghề nghiệp."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma79",
+    "topic_id": "ox_work_society",
+    "word": "provision",
+    "ipa": "/prəˈvɪʒn/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự cung cấp, điều khoản",
+    "explanation_vi": "Điều kiện ghi trong hợp đồng hoặc nguồn dự trữ.",
+    "examples": [
+      {
+        "en": "Service provision resumes cleanly right after payment.",
+        "vi": "Cung cấp dịch vụ tiếp tục mượt mà ngay sau khi thanh toán."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma80",
+    "topic_id": "ox_work_society",
+    "word": "purchase",
+    "ipa": "/ˈpɜːrtʃəs/",
+    "part_of_speech": "n",
+    "meaning_vi": "giao dịch mua hàng",
+    "explanation_vi": "Món đồ đã mua hoặc hành vi mua sắm.",
+    "examples": [
+      {
+        "en": "Lifetime VIP is a one-time purchase with zero recurring fees.",
+        "vi": "VIP trọn đời là giao dịch mua một lần không thu phí định kỳ."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma81",
+    "topic_id": "ox_work_society",
+    "word": "regulation",
+    "ipa": "/ˌreɡjuˈleɪʃn/",
+    "part_of_speech": "n",
+    "meaning_vi": "quy định pháp chế",
+    "explanation_vi": "Điều luật do cơ quan chức năng ban hành.",
+    "examples": [
+      {
+        "en": "Payment gateways follow strict banking security regulations.",
+        "vi": "Cổng thanh toán tuân thủ quy định bảo mật ngân hàng nghiêm ngặt."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma82",
+    "topic_id": "ox_work_society",
+    "word": "revenue",
+    "ipa": "/ˈrevənuː/",
+    "part_of_speech": "n",
+    "meaning_vi": "doanh thu",
+    "explanation_vi": "Tổng số tiền thu về trước khi trừ chi phí.",
+    "examples": [
+      {
+        "en": "Transparent value propositions grow subscription revenue.",
+        "vi": "Giá trị minh bạch giúp tăng trưởng doanh thu gói thành viên."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma83",
+    "topic_id": "ox_work_society",
+    "word": "salary",
+    "ipa": "/ˈsæləri/",
+    "part_of_speech": "n",
+    "meaning_vi": "tiền lương cố định",
+    "explanation_vi": "Thu nhập trả định kỳ hằng tháng cho nhân viên.",
+    "examples": [
+      {
+        "en": "Compare total benefits alongside base monthly salary.",
+        "vi": "So sánh tổng phúc lợi cùng mức lương cơ bản hằng tháng."
+      }
+    ]
+  },
+  {
+    "id": "ox_wor_ma84",
+    "topic_id": "ox_work_society",
+    "word": "sector",
+    "ipa": "/ˈsektər/",
+    "part_of_speech": "n",
+    "meaning_vi": "khu vực kinh tế, ngành",
+    "explanation_vi": "Một phân mảng lớn của nền kinh tế.",
+    "examples": [
+      {
+        "en": "EdTech is a fast-growing sector in Southeast Asia.",
+        "vi": "Công nghệ giáo dục là lĩnh vực tăng trưởng nhanh tại Đông Nam Á."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_1_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "ambivalent",
+    "ipa": "/æmˈbɪvələnt/",
+    "part_of_speech": "adj",
+    "meaning_vi": "mâu thuẫn nội tâm, nửa muốn nửa không",
+    "explanation_vi": "Vừa có cảm xúc tích cực vừa có cảm xúc tiêu cực cùng lúc.",
+    "examples": [
+      {
+        "en": "Some users felt ambivalent about automatic notifications.",
+        "vi": "Một số người dùng cảm thấy phân vân với thông báo tự động."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_2_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "arbitrary",
+    "ipa": "/ˈɑːrbətreri/",
+    "part_of_speech": "adj",
+    "meaning_vi": "tùy hứng, độc đoán",
+    "explanation_vi": "Thiếu quy tắc nhất quán hoặc cơ sở khách quan.",
+    "examples": [
+      {
+        "en": "Clear quotas replace arbitrary locks with fair rules.",
+        "vi": "Hạn mức rõ ràng thay thế việc khóa tùy hứng bằng quy tắc công bằng."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_3_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "articulate",
+    "ipa": "/ɑːrˈtɪkjuleɪt/",
+    "part_of_speech": "v",
+    "meaning_vi": "diễn đạt rành mạch, lưu loát",
+    "explanation_vi": "Trình bày ý tưởng phức tạp một cách rõ ràng dễ hiểu.",
+    "examples": [
+      {
+        "en": "Learn C1 verbs to articulate opinions with confidence.",
+        "vi": "Học động từ C1 để diễn đạt quan điểm đầy tự tin."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_4_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "aspiration",
+    "ipa": "/ˌæspəˈreɪʃn/",
+    "part_of_speech": "n",
+    "meaning_vi": "khát vọng lớn lao",
+    "explanation_vi": "Mong muốn mạnh mẽ đạt được thành tựu cao đẹp.",
+    "examples": [
+      {
+        "en": "Studying abroad remains a top aspiration for young graduates.",
+        "vi": "Du học vẫn là khát vọng hàng đầu của sinh viên mới tốt nghiệp."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_5_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "augment",
+    "ipa": "/ɔːɡˈment/",
+    "part_of_speech": "v",
+    "meaning_vi": "gia tăng, bổ sung làm mạnh thêm",
+    "explanation_vi": "Mở rộng quy mô hoặc giá trị của thứ có sẵn.",
+    "examples": [
+      {
+        "en": "Offline flashcards augment classroom speaking sessions.",
+        "vi": "Thẻ từ ngoại tuyến bổ trợ hiệu quả cho các buổi nói trên lớp."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_6_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "authentic",
+    "ipa": "/ɔːˈθentɪk/",
+    "part_of_speech": "adj",
+    "meaning_vi": "chân thực, chính gốc",
+    "explanation_vi": "Đáng tin cậy, không sao chép giả mạo.",
+    "examples": [
+      {
+        "en": "Immerse yourself in authentic interviews and essays.",
+        "vi": "Đắm mình trong các bài phỏng vấn và tiểu luận chân thực."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_7_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "benevolent",
+    "ipa": "/bəˈnevələnt/",
+    "part_of_speech": "adj",
+    "meaning_vi": "nhân hậu, thiện chí",
+    "explanation_vi": "Tốt bụng, rộng lượng giúp đỡ người khác.",
+    "examples": [
+      {
+        "en": "Benevolent mentors guide junior colleagues patiently.",
+        "vi": "Người hướng dẫn thiện chí chỉ bảo đồng nghiệp mới đầy kiên nhẫn."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_8_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "candid",
+    "ipa": "/ˈkændɪd/",
+    "part_of_speech": "adj",
+    "meaning_vi": "thẳng thắn, bộc trực",
+    "explanation_vi": "Chia sẻ sự thật chân thành không giấu giếm.",
+    "examples": [
+      {
+        "en": "Candid user screenshots helped pinpoint mobile layout issues.",
+        "vi": "Ảnh chụp màn hình thẳng thắn của người dùng giúp phát hiện ngay lỗi bố cục di động."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_9_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "coherent",
+    "ipa": "/koʊˈhɪrənt/",
+    "part_of_speech": "adj",
+    "meaning_vi": "chặt chẽ, hợp lý",
+    "explanation_vi": "Các phần liên kết thông suốt.",
+    "examples": [
+      {
+        "en": "Present a coherent argument backed by evidence.",
+        "vi": "Trình bày lập luận chặt chẽ có dẫn chứng kèm theo."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_10_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "complacent",
+    "ipa": "/kəmˈpleɪsnt/",
+    "part_of_speech": "adj",
+    "meaning_vi": "tự mãn, chủ quan",
+    "explanation_vi": "Thỏa mãn quá mức mà quên cải tiến hoặc đề phòng rủi ro.",
+    "examples": [
+      {
+        "en": "Never grow complacent about server input sanitization.",
+        "vi": "Đừng bao giờ chủ quan với bước lọc dữ liệu đầu vào trên máy chủ."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_11_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "comprehensive",
+    "ipa": "/ˌkɑːmprɪˈhensɪv/",
+    "part_of_speech": "adj",
+    "meaning_vi": "toàn diện, bao hàm đầy đủ",
+    "explanation_vi": "Bao quát mọi yếu tố cần thiết.",
+    "examples": [
+      {
+        "en": "This chapter offers comprehensive Oxford exam readiness.",
+        "vi": "Chương này cung cấp sự chuẩn bị toàn diện cho kỳ thi Oxford."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_12_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "concede",
+    "ipa": "/kənˈsiːd/",
+    "part_of_speech": "v",
+    "meaning_vi": "thừa nhận, nhượng bộ",
+    "explanation_vi": "Chấp nhận điều gì đúng dù ban đầu không muốn.",
+    "examples": [
+      {
+        "en": "He conceded that mobile spacing needed extra breathing room.",
+        "vi": "Anh ấy thừa nhận giao diện di động cần thêm khoảng thở thoáng hơn."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_13_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "conducive",
+    "ipa": "/kənˈduːsɪv/",
+    "part_of_speech": "adj",
+    "meaning_vi": "có lợi cho, góp phần tạo ra",
+    "explanation_vi": "Tạo điều kiện thuận lợi cho kết quả tốt.",
+    "examples": [
+      {
+        "en": "A quiet desk is conducive to deep vocabulary retention.",
+        "vi": "Bàn học yên tĩnh rất có lợi cho việc ghi nhớ từ vựng sâu."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_14_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "conjecture",
+    "ipa": "/kənˈdʒektʃər/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự phỏng đoán chưa kiểm chứng",
+    "explanation_vi": "Ý kiến suy đoán khi thiếu dữ liệu chắc chắn.",
+    "examples": [
+      {
+        "en": "Verify bugs in logs instead of relying on conjecture.",
+        "vi": "Kiểm chứng lỗi trong nhật ký thay vì dựa vào phỏng đoán."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_15_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "conscientious",
+    "ipa": "/ˌkɑːnʃiˈenʃəs/",
+    "part_of_speech": "adj",
+    "meaning_vi": "tận tụy, chu đáo cẩn thận",
+    "explanation_vi": "Làm việc có lương tâm và trách nhiệm cao.",
+    "examples": [
+      {
+        "en": "Conscientious proofreading catches subtle typos early.",
+        "vi": "Đọc soát chu đáo giúp bắt sớm những lỗi gõ tinh vi."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_16_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "contingent",
+    "ipa": "/kənˈtɪndʒənt/",
+    "part_of_speech": "adj",
+    "meaning_vi": "tùy thuộc vào điều kiện khác",
+    "explanation_vi": "Chỉ xảy ra nếu yếu tố đi kèm được đáp ứng.",
+    "examples": [
+      {
+        "en": "VIP unlocking is contingent upon confirmed payment webhooks.",
+        "vi": "Mở khóa VIP phụ thuộc vào xác nhận thanh toán từ webhook."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_17_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "credible",
+    "ipa": "/ˈkredəbl/",
+    "part_of_speech": "adj",
+    "meaning_vi": "đáng tin cậy, thuyết phục",
+    "explanation_vi": "Có đủ cơ sở để người khác tin.",
+    "examples": [
+      {
+        "en": "Build a credible study habit starting with five words a day.",
+        "vi": "Xây dựng thói quen học đáng tin cậy từ năm từ mỗi ngày."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_18_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "deplete",
+    "ipa": "/dɪˈpliːt/",
+    "part_of_speech": "v",
+    "meaning_vi": "làm cạn kiệt, rút cạn",
+    "explanation_vi": "Giảm mạnh nguồn dự trữ cho tới lúc hết.",
+    "examples": [
+      {
+        "en": "Uncached large files deplete mobile data plans quickly.",
+        "vi": "Tệp lớn không qua bộ nhớ đệm sẽ rút cạn gói cước di động nhanh chóng."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_19_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "disparity",
+    "ipa": "/dɪˈspærəti/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự chênh lệch, bất bình đẳng",
+    "explanation_vi": "Khoảng cách lớn giữa hai nhóm đối tượng.",
+    "examples": [
+      {
+        "en": "Bridge the disparity between passive reading and active speaking.",
+        "vi": "Thu hẹp khoảng cách giữa đọc thụ động và nói chủ động."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_20_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "divergent",
+    "ipa": "/daɪˈvɜːrdʒənt/",
+    "part_of_speech": "adj",
+    "meaning_vi": "phân kỳ, khác biệt hướng đi",
+    "explanation_vi": "Tách ra theo nhiều hướng hoặc quan điểm khác nhau.",
+    "examples": [
+      {
+        "en": "Test divergent screen sizes from compact phones to tablets.",
+        "vi": "Kiểm tra nhiều kích cỡ màn hình khác nhau từ điện thoại nhỏ tới máy tính bảng."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_21_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "empirical",
+    "ipa": "/ɪmˈpɪrɪkl/",
+    "part_of_speech": "adj",
+    "meaning_vi": "dựa trên thực nghiệm, quan sát thực tế",
+    "explanation_vi": "Kiểm chứng bằng số liệu đo lường thật thay vì lý thuyết suông.",
+    "examples": [
+      {
+        "en": "Empirical test runs confirmed all seven verification suites pass.",
+        "vi": "Các lượt chạy thực nghiệm xác nhận cả bảy bộ kiểm thử đều đạt."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_22_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "enigmatic",
+    "ipa": "/ˌenɪɡˈmætɪk/",
+    "part_of_speech": "adj",
+    "meaning_vi": "bí ẩn, khó lý giải",
+    "explanation_vi": "Gây tò mò vì khó hiểu rõ ý nghĩa ngay.",
+    "examples": [
+      {
+        "en": "Replace enigmatic error codes with clear Vietnamese guidance.",
+        "vi": "Thay các mã lỗi khó hiểu bằng hướng dẫn tiếng Việt rõ ràng."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_23_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "ephemeral",
+    "ipa": "/ɪˈfemərəl/",
+    "part_of_speech": "adj",
+    "meaning_vi": "ngắn ngủi, sớm nở tối tàn",
+    "explanation_vi": "Chỉ tồn tại trong thời gian rất ngắn.",
+    "examples": [
+      {
+        "en": "Short-lived access tokens stay ephemeral to limit exposure.",
+        "vi": "Token truy cập ngắn hạn luôn tồn tại ngắn để hạn chế rủi ro lộ."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_24_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "equivocal",
+    "ipa": "/ɪˈkwɪvəkl/",
+    "part_of_speech": "adj",
+    "meaning_vi": "lập lờ nước đôi",
+    "explanation_vi": "Cố tình nói mơ hồ có thể hiểu hai chiều.",
+    "examples": [
+      {
+        "en": "Avoid equivocal wording when explaining pricing plans.",
+        "vi": "Tránh dùng từ ngữ nước đôi khi giải thích các gói học phí."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_25_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "erratic",
+    "ipa": "/ɪˈrætɪk/",
+    "part_of_speech": "adj",
+    "meaning_vi": "thất thường, không ổn định",
+    "explanation_vi": "Thay đổi bất ngờ khó đoán trước.",
+    "examples": [
+      {
+        "en": "Fix erratic button wrapping on narrow mobile headers.",
+        "vi": "Sửa tình trạng nút bị xuống dòng thất thường trên tiêu đề điện thoại hẹp."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_26_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "exemplary",
+    "ipa": "/ɪɡˈzempləri/",
+    "part_of_speech": "adj",
+    "meaning_vi": "gương mẫu, xuất sắc làm chuẩn",
+    "explanation_vi": "Tốt đẹp đến mức xứng đáng làm hình mẫu.",
+    "examples": [
+      {
+        "en": "Maintain exemplary code hygiene before pushing to GitHub.",
+        "vi": "Duy trì mã nguồn sạch chuẩn mực trước khi đẩy lên GitHub."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_27_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "exhaustive",
+    "ipa": "/ɪɡˈzɔːstɪv/",
+    "part_of_speech": "adj",
+    "meaning_vi": "thấu đáo, vét cạn mọi khía cạnh",
+    "explanation_vi": "Kiểm tra trọn vẹn không bỏ sót trường hợp nào.",
+    "examples": [
+      {
+        "en": "Run an exhaustive verification check across all endpoints.",
+        "vi": "Chạy kiểm tra toàn diện qua mọi điểm cuối API."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_28_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "expedite",
+    "ipa": "/ˈekspədaɪt/",
+    "part_of_speech": "v",
+    "meaning_vi": "xúc tiến, đẩy nhanh tiến độ",
+    "explanation_vi": "Giúp công việc hoàn thành sớm hơn.",
+    "examples": [
+      {
+        "en": "Instant QR activation helps expedite user onboarding.",
+        "vi": "Kích hoạt QR tức thì giúp đẩy nhanh trải nghiệm bắt đầu của người dùng."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_29_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "extraneous",
+    "ipa": "/ɪkˈstreɪniəs/",
+    "part_of_speech": "adj",
+    "meaning_vi": "thừa thãi, không liên quan",
+    "explanation_vi": "Không thuộc phần cốt lõi cần thiết.",
+    "examples": [
+      {
+        "en": "Strip extraneous clutter so mobile readers focus on vocabulary.",
+        "vi": "Loại bỏ chi tiết rườm rà để người dùng di động tập trung vào từ vựng."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_30_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "facet",
+    "ipa": "/ˈfæsɪt/",
+    "part_of_speech": "n",
+    "meaning_vi": "khía cạnh, mặt cắt",
+    "explanation_vi": "Một phần riêng biệt của vấn đề đa chiều.",
+    "examples": [
+      {
+        "en": "Consider every facet of lock-screen usability on iOS.",
+        "vi": "Cân nhắc mọi khía cạnh sử dụng của thẻ từ màn hình khóa trên iOS."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_31_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "fallacy",
+    "ipa": "/ˈfæləsi/",
+    "part_of_speech": "n",
+    "meaning_vi": "ngụy biện, lầm tưởng sai lầm",
+    "explanation_vi": "Niềm tin sai lệch dựa trên suy luận hỏng.",
+    "examples": [
+      {
+        "en": "Overcoming the fallacy of passive cramming transforms fluency.",
+        "vi": "Vượt qua lầm tưởng học nhồi thụ động giúp thay đổi hoàn toàn sự trôi chảy."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_32_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "fortuitous",
+    "ipa": "/fɔːrˈtuːɪtəs/",
+    "part_of_speech": "adj",
+    "meaning_vi": "tình cờ mà may mắn",
+    "explanation_vi": "Xảy ra ngẫu nhiên nhưng đem lại kết quả tốt.",
+    "examples": [
+      {
+        "en": "A fortuitous screenshot caught the tiny header wrapping bug.",
+        "vi": "Ảnh chụp màn hình kịp lúc đã giúp phát hiện ngay lỗi xuống dòng ở header."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_33_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "frugal",
+    "ipa": "/ˈfruːɡl/",
+    "part_of_speech": "adj",
+    "meaning_vi": "tiết kiệm, chắt chiu hợp lý",
+    "explanation_vi": "Chi tiêu thông minh tránh lãng phí.",
+    "examples": [
+      {
+        "en": "Frugal bandwidth design caches assets locally after first load.",
+        "vi": "Thiết kế tiết kiệm băng thông lưu cục bộ tài nguyên sau lần tải đầu."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_34_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "gregarious",
+    "ipa": "/ɡrɪˈɡeriəs/",
+    "part_of_speech": "adj",
+    "meaning_vi": "hòa đồng, thích giao du",
+    "explanation_vi": "Vui vẻ cởi mở khi trò chuyện cùng đám đông.",
+    "examples": [
+      {
+        "en": "Practice speaking daily to grow more gregarious in English.",
+        "vi": "Luyện nói mỗi ngày để tự tin hòa đồng hơn bằng tiếng Anh."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_35_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "homogeneous",
+    "ipa": "/ˌhoʊməˈdʒiːniəs/",
+    "part_of_speech": "adj",
+    "meaning_vi": "đồng nhất, thuần nhất",
+    "explanation_vi": "Các phần tử có tính chất giống nhau.",
+    "examples": [
+      {
+        "en": "Keep icon proportions homogeneous across iOS and web tabs.",
+        "vi": "Giữ tỷ lệ biểu tượng đồng nhất giữa màn hình chính iOS và thanh web."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_36_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "hypothetical",
+    "ipa": "/ˌhaɪpəˈθetɪkl/",
+    "part_of_speech": "adj",
+    "meaning_vi": "giả định, giả thuyết",
+    "explanation_vi": "Dựng lên để phân tích dù chưa xảy ra thật.",
+    "examples": [
+      {
+        "en": "Walk through hypothetical failure scenarios before deployment.",
+        "vi": "Xem xét các kịch bản lỗi giả định trước khi triển khai."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_37_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "idiosyncrasy",
+    "ipa": "/ˌɪdiəˈsɪŋkrəsi/",
+    "part_of_speech": "n",
+    "meaning_vi": "nét đặc thù riêng biệt",
+    "explanation_vi": "Thói quen hoặc điểm riêng khác thường của một hệ thống hay cá nhân.",
+    "examples": [
+      {
+        "en": "Handle iOS Safari media session idiosyncrasies carefully.",
+        "vi": "Xử lý khéo léo các đặc thù của Media Session trên iOS Safari."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_38_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "imperative",
+    "ipa": "/ɪmˈperətɪv/",
+    "part_of_speech": "adj",
+    "meaning_vi": "cấp thiết, bắt buộc phải làm",
+    "explanation_vi": "Cực kỳ quan trọng không thể trì hoãn.",
+    "examples": [
+      {
+        "en": "It is imperative to run the SQL schema before verifying tables.",
+        "vi": "Bắt buộc phải chạy file schema SQL trước khi kiểm tra các bảng dữ liệu."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_39_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "inadvertent",
+    "ipa": "/ˌɪnədˈvɜːrtnt/",
+    "part_of_speech": "adj",
+    "meaning_vi": "vô tình, sơ ý",
+    "explanation_vi": "Không cố ý nhưng lỡ gây ra.",
+    "examples": [
+      {
+        "en": "Prevent inadvertent secret leaks with automated pre-push scans.",
+        "vi": "Ngăn chặn vô tình lộ bí mật bằng bước quét tự động trước khi push."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_40_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "indispensable",
+    "ipa": "/ˌɪndɪˈspensəbl/",
+    "part_of_speech": "adj",
+    "meaning_vi": "không thể thay thế, thiết yếu",
+    "explanation_vi": "Quá quan trọng tới mức thiếu là hỏng việc.",
+    "examples": [
+      {
+        "en": "A clear lock-screen artwork card is indispensable for passive review.",
+        "vi": "Thẻ ảnh màn hình khóa rõ nét là công cụ không thể thiếu để ôn tập thụ động."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_41_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "inexorable",
+    "ipa": "/ɪnˈeksərəbl/",
+    "part_of_speech": "adj",
+    "meaning_vi": "không thể ngăn cản, tất yếu",
+    "explanation_vi": "Tiếp tục tiến lên không gì chặn nổi.",
+    "examples": [
+      {
+        "en": "Consistent ten-minute study builds inexorable fluency over months.",
+        "vi": "Mười phút học đều đặn tạo ra sự trôi chảy không gì cản nổi sau vài tháng."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_42_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "ingenuity",
+    "ipa": "/ˌɪndʒəˈnuːəti/",
+    "part_of_speech": "n",
+    "meaning_vi": "sự khéo léo sáng tạo",
+    "explanation_vi": "Tài giải quyết vấn đề khó bằng cách thông minh.",
+    "examples": [
+      {
+        "en": "Render all daily words onto artwork through clever canvas ingenuity.",
+        "vi": "Hiển thị toàn bộ từ trong ngày lên ảnh bìa bằng giải pháp canvas khéo léo."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_43_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "inherent",
+    "ipa": "/ɪnˈhɪrənt/",
+    "part_of_speech": "adj",
+    "meaning_vi": "vốn có, cố hữu",
+    "explanation_vi": "Tồn tại tự nhiên như thuộc tính bẩm sinh.",
+    "examples": [
+      {
+        "en": "Tackle inherent mobile viewport limits with clean flex rules.",
+        "vi": "Xử lý giới hạn khung nhìn di động cố hữu bằng quy tắc flex gọn sạch."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_44_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "innocuous",
+    "ipa": "/ɪˈnɑːkjuəs/",
+    "part_of_speech": "adj",
+    "meaning_vi": "vô hại, lành tính",
+    "explanation_vi": "Không gây tổn thương hay nguy hiểm gì.",
+    "examples": [
+      {
+        "en": "Silent WAV tracks remain innocuous to battery and speakers.",
+        "vi": "Đoạn sóng âm tĩnh hoàn toàn vô hại với pin và loa điện thoại."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_45_1",
+    "topic_id": "ox_advanced_c1",
+    "word": "intricate",
+    "ipa": "/ˈɪntrɪkət/",
+    "part_of_speech": "adj",
+    "meaning_vi": "tinh xảo, nhiều chi tiết đan xen",
+    "explanation_vi": "Phức tạp đòi hỏi quan sát kỹ từng phần.",
+    "examples": [
+      {
+        "en": "Simplify intricate backend flows behind a one-tap QR button.",
+        "vi": "Đơn giản hóa quy trình hậu trường phức tạp sau một nút quét QR."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_mb46",
+    "topic_id": "ox_advanced_c1",
+    "word": "irrefutable",
+    "ipa": "/ˌɪrɪˈfjuːtəbl/",
+    "part_of_speech": "adj",
+    "meaning_vi": "không thể bác bỏ",
+    "explanation_vi": "Quá rõ ràng và chính xác để tranh cãi.",
+    "examples": [
+      {
+        "en": "Signature checks provide irrefutable proof of valid PayOS payments.",
+        "vi": "Kiểm tra chữ ký mang lại bằng chứng không thể bác bỏ cho giao dịch PayOS."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_mb47",
+    "topic_id": "ox_advanced_c1",
+    "word": "juxtapose",
+    "ipa": "/ˌdʒʌkstəˈpoʊz/",
+    "part_of_speech": "v",
+    "meaning_vi": "đặt cạnh nhau để đối chiếu",
+    "explanation_vi": "Xếp hai vật kề nhau làm nổi bật sự khác biệt.",
+    "examples": [
+      {
+        "en": "Juxtapose English idioms beside natural Vietnamese translations.",
+        "vi": "Đặt thành ngữ tiếng Anh ngay cạnh bản dịch tiếng Việt tự nhiên."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_mb48",
+    "topic_id": "ox_advanced_c1",
+    "word": "lethargic",
+    "ipa": "/ləˈθɑːrdʒɪk/",
+    "part_of_speech": "adj",
+    "meaning_vi": "uể oải, lờ đờ",
+    "explanation_vi": "Thiếu năng lượng hoặc chậm chạp.",
+    "examples": [
+      {
+        "en": "Keep lessons short so commuters never feel lethargic.",
+        "vi": "Giữ bài học ngắn gọn để người đi làm không bao giờ thấy nản."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_mb49",
+    "topic_id": "ox_advanced_c1",
+    "word": "magnanimous",
+    "ipa": "/mæɡˈnænɪməs/",
+    "part_of_speech": "adj",
+    "meaning_vi": "hào phóng, cao thượng",
+    "explanation_vi": "Rộng lượng tha thứ hoặc chia sẻ không tính toán.",
+    "examples": [
+      {
+        "en": "Giving away whole opening chapters is a magnanimous free tier.",
+        "vi": "Tặng trọn vẹn chủ đề mở đầu là gói miễn phí rất hào phóng."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_mb50",
+    "topic_id": "ox_advanced_c1",
+    "word": "obsolete",
+    "ipa": "/ˌɑːbsəˈliːt/",
+    "part_of_speech": "adj",
+    "meaning_vi": "lỗi thời, cũ kỹ",
+    "explanation_vi": "Không còn phù hợp vì đã có bản mới tốt hơn.",
+    "examples": [
+      {
+        "en": "Cache version bumps immediately purge obsolete mobile scripts.",
+        "vi": "Tăng phiên bản cache lập tức dọn sạch mã cũ lỗi thời trên điện thoại."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_mb51",
+    "topic_id": "ox_advanced_c1",
+    "word": "omnipresent",
+    "ipa": "/ˌɑːmnɪˈpreznt/",
+    "part_of_speech": "adj",
+    "meaning_vi": "có mặt ở khắp mọi nơi",
+    "explanation_vi": "Hiện diện liên tục xung quanh.",
+    "examples": [
+      {
+        "en": "Short daily notifications keep target words gently omnipresent.",
+        "vi": "Thông báo ngắn hằng ngày giúp từ mục tiêu hiện diện nhẹ nhàng quanh bạn."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_mb52",
+    "topic_id": "ox_advanced_c1",
+    "word": "pervasive",
+    "ipa": "/pərˈveɪsɪv/",
+    "part_of_speech": "adj",
+    "meaning_vi": "lan tỏa rộng khắp",
+    "explanation_vi": "Ảnh hưởng sâu tới mọi ngóc ngách.",
+    "examples": [
+      {
+        "en": "QR banking has become pervasive across everyday Vietnam.",
+        "vi": "Chuyển khoản QR đã trở nên phổ biến sâu rộng khắp đời sống Việt Nam."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_mb53",
+    "topic_id": "ox_advanced_c1",
+    "word": "plausible",
+    "ipa": "/ˈplɔːzəbl/",
+    "part_of_speech": "adj",
+    "meaning_vi": "hợp lý, có vẻ đúng",
+    "explanation_vi": "Có sức thuyết phục ban đầu dù cần kiểm chứng thêm.",
+    "examples": [
+      {
+        "en": "Every multiple-choice option uses plausible Vietnamese meanings.",
+        "vi": "Mỗi lựa chọn trắc nghiệm đều dùng nghĩa tiếng Việt hợp lý."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_mb54",
+    "topic_id": "ox_advanced_c1",
+    "word": "redundant",
+    "ipa": "/rɪˈdʌndənt/",
+    "part_of_speech": "adj",
+    "meaning_vi": "dư thừa, lặp lại vô ích",
+    "explanation_vi": "Không cần thiết vì đã có cái khác đảm nhiệm.",
+    "examples": [
+      {
+        "en": "Remove redundant header text on small iPhone viewports.",
+        "vi": "Loại bỏ chữ thừa trên thanh tiêu đề đối với màn hình iPhone nhỏ."
+      }
+    ]
+  },
+  {
+    "id": "ox_adv_mb55",
+    "topic_id": "ox_advanced_c1",
+    "word": "transient",
+    "ipa": "/ˈtrænʒnt/",
+    "part_of_speech": "adj",
+    "meaning_vi": "thoáng qua, tạm thời",
+    "explanation_vi": "Chỉ lưu lại trong chốc lát rồi biến mất.",
+    "examples": [
+      {
+        "en": "Network hiccups are transient when offline caching takes over.",
+        "vi": "Mất mạng chỉ là sự cố thoáng qua khi bộ nhớ đệm ngoại tuyến tiếp quản."
+      }
+    ]
   }
 ]
