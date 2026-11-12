@@ -1,29 +1,33 @@
-import { supabaseAdmin, authenticateUser } from './_lib/config.js';
+import { supabaseAdmin, authenticateUser, checkRateLimit, getClientIp, activateUserVip } from './_lib/config.js';
+
+const PROMO_REGEX = /^[A-Z0-9_-]{3,32}$/;
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ success: false, message: 'Method Not Allowed' });
   }
 
+  const ip = getClientIp(req);
+  const rl = checkRateLimit(`apply-promo:${ip}`, 10, 60_000);
+  if (!rl.allowed) {
+    return res.status(429).json({ success: false, message: `Thử mã quá nhiều lần, vui lòng chờ ${rl.retryAfterSec}s.` });
+  }
+
   try {
-    // 1. Xác thực người dùng nghiêm ngặt qua JWT Token
     const { user, error: authError } = await authenticateUser(req);
     if (authError || !user) {
       return res.status(401).json({ success: false, message: authError || 'Vui lòng đăng nhập trước khi áp dụng mã' });
     }
 
-    const { promo_code = '' } = req.body || {};
-    const cleanCode = String(promo_code).trim().toUpperCase();
-
-    if (!cleanCode) {
-      return res.status(400).json({ success: false, message: 'Vui lòng nhập mã khuyến mãi' });
+    const rawCode = typeof req.body?.promo_code === 'string' ? req.body.promo_code.trim().toUpperCase() : '';
+    if (!PROMO_REGEX.test(rawCode)) {
+      return res.status(400).json({ success: false, message: 'Mã khuyến mãi chỉ gồm chữ cái, số, gạch ngang (3–32 ký tự)' });
     }
 
-    // 2. Kiểm tra mã trong bảng promo_codes bằng Service Role (Bảo mật, chống brute force)
     const { data: promo, error: promoError } = await supabaseAdmin
       .from('promo_codes')
       .select('*')
-      .eq('code', cleanCode)
+      .eq('code', rawCode)
       .single();
 
     if (promoError || !promo) {
@@ -42,40 +46,27 @@ export default async function handler(req, res) {
       return res.status(400).json({ success: false, message: 'Mã khuyến mãi đã quá hạn sử dụng' });
     }
 
-    // 3. Nếu mã giảm 100% (Ví dụ ENGLISHVIP100) -> Kích hoạt VIP trực tiếp luôn!
     if (promo.discount_percent === 100) {
-      await supabaseAdmin
-        .from('profiles')
-        .update({
-          is_vip: true,
-          vip_plan: 'promo_vip',
-          vip_expires_at: null, // Trọn đời
-          updated_at: new Date().toISOString()
-        })
-        .eq('id', user.id);
-
-      // Tăng số lượt đã dùng của mã
+      await activateUserVip(user.id, 'promo_vip');
       await supabaseAdmin
         .from('promo_codes')
         .update({ used_count: promo.used_count + 1 })
-        .eq('code', cleanCode);
+        .eq('code', rawCode);
 
       return res.status(200).json({
         success: true,
         activated: true,
         discountPercent: 100,
-        message: '🎉 Mã hợp lệ! Bạn đã được kích hoạt VIP Trọn Đời miễn phí thành công!'
+        message: '🎉 Mã hợp lệ! Bạn đã được kích hoạt VIP Trọn Đời miễn phí!'
       });
     }
 
-    // 4. Nếu mã giảm theo % (ví dụ 50%) -> Trả về % giảm giá để trừ vào đơn PayOS
     return res.status(200).json({
       success: true,
       activated: false,
       discountPercent: promo.discount_percent,
-      message: `Đã áp dụng mã giảm giá ${promo.discount_percent}% thành công!`
+      message: `Đã áp dụng mã giảm ${promo.discount_percent}%! Bấm Quét mã VietQR để thanh toán.`
     });
-
   } catch (err) {
     console.error('Lỗi áp dụng mã khuyến mãi:', err);
     return res.status(500).json({ success: false, message: err.message || 'Lỗi xử lý mã' });

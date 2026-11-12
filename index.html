@@ -691,7 +691,7 @@
         <div class="space-y-2">
           <label class="block text-xs font-bold text-slate-700">Chọn gói học:</label>
           <div class="grid grid-cols-2 gap-2">
-            <label class="cursor-pointer border-2 border-brand-500 bg-brand-50/40 rounded-2xl p-3 flex flex-col justify-between">
+            <label id="plan-card-lifetime" class="cursor-pointer border-2 border-brand-500 bg-brand-50/40 rounded-2xl p-3 flex flex-col justify-between transition">
               <input type="radio" name="vip_plan_choice" value="lifetime_vip" checked class="sr-only">
               <div>
                 <span class="text-[10px] font-bold uppercase text-brand-600">Khuyên dùng</span>
@@ -699,7 +699,7 @@
               </div>
               <p class="text-base font-extrabold text-brand-600 mt-2">99.000đ</p>
             </label>
-            <label class="cursor-pointer border-2 border-slate-200 bg-white rounded-2xl p-3 flex flex-col justify-between hover:border-slate-300">
+            <label id="plan-card-monthly" class="cursor-pointer border-2 border-slate-200 bg-white rounded-2xl p-3 flex flex-col justify-between hover:border-slate-300 transition">
               <input type="radio" name="vip_plan_choice" value="monthly_vip" class="sr-only">
               <div>
                 <span class="text-[10px] font-bold uppercase text-slate-400">1 Tháng</span>
@@ -711,7 +711,7 @@
         </div>
 
         <div class="text-xs text-slate-600 space-y-1.5 p-3 rounded-2xl bg-slate-50 border border-slate-100">
-          <p class="flex items-center gap-1.5">✓ Mở khóa toàn bộ 26 chủ đề (7.618 từ Oxford/TOEIC/IELTS)</p>
+          <p class="flex items-center gap-1.5">✓ Mở khóa toàn bộ 30 chủ đề (7.849 từ Oxford/TOEIC/IELTS)</p>
           <p class="flex items-center gap-1.5">✓ Khung thẻ từ vựng Màn hình khóa chuẩn Spotify/YouTube</p>
           <p class="flex items-center gap-1.5">✓ Tự động kích hoạt ngay sau khi quét mã ngân hàng VietQR</p>
         </div>
@@ -730,7 +730,7 @@
 
         <!-- Button Tạo mã QR PayOS -->
         <button id="btn-payos-create-qr" type="button" class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white font-black text-xs shadow-md active:scale-98 transition flex items-center justify-center gap-2">
-          <span>Quét mã VietQR (PayOS)</span>
+          <span id="btn-payos-label">Quét mã VietQR — 99.000đ</span>
         </button>
 
         <!-- QR Display Section (Hidden initially) -->
@@ -749,6 +749,8 @@
               <span>Đang chờ chuyển khoản để kích hoạt VIP...</span>
             </div>
           </div>
+
+          <p id="payos-bank-info" class="hidden text-[11px] font-medium text-slate-700 bg-slate-50 p-2 rounded-xl border border-slate-100 text-left break-words"></p>
 
           <a id="payos-checkout-link" href="#" target="_blank" class="block text-xs font-bold text-brand-600 underline">
             Mở trang thanh toán PayOS →

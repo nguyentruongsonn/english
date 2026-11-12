@@ -4,7 +4,7 @@
  * tự động fallback về CacheStorage khi offline hoàn toàn.
  */
 
-const CACHE_NAME = 'english-pwa-cache-v17';
+const CACHE_NAME = 'english-pwa-cache-v18';
 
 const ASSETS_TO_CACHE = [
   './',

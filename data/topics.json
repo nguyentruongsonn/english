@@ -259,5 +259,50 @@
     "icon": "💬",
     "color": "#64748B",
     "description": "Động từ, tính từ, liên từ và khái niệm cốt lõi dùng trong mọi tình huống."
+  },
+  {
+    "id": "oxford",
+    "title_vi": "Từ điển Oxford 3000 & 5000",
+    "title_en": "Oxford 3000 & 5000 Core Vocabulary",
+    "icon": "📘",
+    "color": "teal",
+    "description": "Bộ từ vựng chuẩn quốc tế Oxford 3000 & 5000 (CEFR B1–C1)",
+    "is_group": true
+  },
+  {
+    "id": "ox_core_verbs",
+    "parent_id": "oxford",
+    "title_vi": "Động từ cốt lõi (Oxford 3000)",
+    "title_en": "Core Oxford 3000 Verbs",
+    "icon": "⚡",
+    "color": "teal",
+    "description": "120 động từ thiết yếu tần suất cao nhất trong Oxford 3000"
+  },
+  {
+    "id": "ox_descriptive_adj",
+    "parent_id": "oxford",
+    "title_vi": "Tính từ miêu tả & đánh giá",
+    "title_en": "Descriptive & Evaluative Adjectives",
+    "icon": "🎨",
+    "color": "sky",
+    "description": "Tính từ Oxford 3000–5000 dùng trong giao tiếp và viết học thuật"
+  },
+  {
+    "id": "ox_academic_nouns",
+    "parent_id": "oxford",
+    "title_vi": "Danh từ xã hội & học thuật",
+    "title_en": "Social & Academic Nouns",
+    "icon": "🏛️",
+    "color": "indigo",
+    "description": "Danh từ trừu tượng trọng tâm Oxford 5000 (B2–C1)"
+  },
+  {
+    "id": "ox_advanced_c1",
+    "parent_id": "oxford",
+    "title_vi": "Từ vựng nâng cao Oxford 5000 (C1)",
+    "title_en": "Advanced Oxford 5000 (C1)",
+    "icon": "🚀",
+    "color": "violet",
+    "description": "Từ vựng C1 nâng cao cho IELTS/TOEIC và đọc hiểu chuyên sâu"
   }
 ]

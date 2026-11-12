@@ -1,4 +1,4 @@
-import { supabaseAdmin, payOS } from './_lib/config.js';
+import { supabaseAdmin, getPayOS, activateUserVip } from './_lib/config.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -7,20 +7,18 @@ export default async function handler(req, res) {
 
   try {
     const webhookData = req.body;
+    const payOS = getPayOS();
 
-    // 1. Xác minh chữ ký bảo mật khắt khe (HMAC SHA-256) từ PayOS
-    // Nếu dữ liệu bị kẻ xấu giả mạo hoặc sai chữ ký, hàm verifyPaymentWebhookData sẽ throw error
-    const verifiedData = payOS.verifyPaymentWebhookData(webhookData);
-
+    // 1. Xác minh chữ ký HMAC SHA-256 chuẩn PayOS v2 (async verify)
+    const verifiedData = await payOS.webhooks.verify(webhookData);
     if (!verifiedData) {
-      return res.status(400).json({ success: false, message: 'Dữ liệu webhook không hợp lệ' });
+      return res.status(400).json({ success: false, message: 'Chữ ký Webhook không hợp lệ' });
     }
 
-    const { orderCode, code } = webhookData;
+    const orderCode = verifiedData.orderCode || webhookData?.data?.orderCode || webhookData?.orderCode;
+    const code = webhookData?.code || verifiedData?.code;
 
-    // Mã '00' nghĩa là giao dịch chuyển khoản thành công
-    if (code === '00' || verifiedData.code === '00') {
-      // 2. Tìm đơn hàng tương ứng trong cơ sở dữ liệu
+    if (code === '00' && orderCode) {
       const { data: order, error: orderError } = await supabaseAdmin
         .from('orders')
         .select('*')
@@ -28,48 +26,46 @@ export default async function handler(req, res) {
         .single();
 
       if (orderError || !order) {
-        console.warn(`Webhook: Order ${orderCode} không tìm thấy trong database`);
         return res.status(200).json({ success: true, message: 'Order not found, acknowledged' });
       }
 
-      // Nếu đơn đã được xử lý rồi thì bỏ qua (Idempotency)
       if (order.status === 'PAID') {
         return res.status(200).json({ success: true, message: 'Đơn hàng đã được thanh toán trước đó' });
       }
 
-      // 3. Cập nhật trạng thái đơn hàng sang PAID
+      // Kiểm tra khớp số tiền tránh gian lận
+      if (typeof verifiedData.amount === 'number' && verifiedData.amount < order.amount) {
+        return res.status(400).json({ success: false, message: 'Số tiền thanh toán không đủ' });
+      }
+
       await supabaseAdmin
         .from('orders')
         .update({
           status: 'PAID',
-          paid_at: new Date().toISOString()
+          paid_at: new Date().toISOString(),
+          updated_at: new Date().toISOString()
         })
         .eq('order_code', orderCode);
 
-      // 4. KÍCH HOẠT VIP CHO USER (BẢO MẬT BẰNG SERVICE ROLE)
-      let vipExpiresAt = null; // Trọn đời
-      if (order.plan_type === 'monthly_vip') {
-        const d = new Date();
-        d.setDate(d.getDate() + 30);
-        vipExpiresAt = d.toISOString();
+      if (order.promo_code) {
+        const { data: promo } = await supabaseAdmin
+          .from('promo_codes')
+          .select('used_count')
+          .eq('code', order.promo_code)
+          .single();
+        if (promo) {
+          await supabaseAdmin
+            .from('promo_codes')
+            .update({ used_count: (promo.used_count || 0) + 1 })
+            .eq('code', order.promo_code);
+        }
       }
 
-      await supabaseAdmin
-        .from('profiles')
-        .update({
-          is_vip: true,
-          vip_plan: order.plan_type,
-          vip_expires_at: vipExpiresAt,
-          updated_at: new Date().toISOString()
-        })
-        .eq('id', order.user_id);
-
-      console.log(`[PAYMENT SUCCESS] Đã nâng cấp VIP thành công cho User: ${order.user_id}`);
+      await activateUserVip(order.user_id, order.plan_type);
+      console.log(`[PAYMENT SUCCESS] Kích hoạt VIP thành công cho User: ${order.user_id}`);
     }
 
-    // Luôn trả về 200 OK cho PayOS theo chuẩn Webhook
     return res.status(200).json({ success: true, message: 'Webhook xử lý thành công' });
-
   } catch (err) {
     console.error('Webhook error:', err);
     return res.status(400).json({ success: false, message: 'Chữ ký Webhook không hợp lệ hoặc lỗi xử lý' });
