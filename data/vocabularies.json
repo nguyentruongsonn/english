@@ -134256,5 +134256,2205 @@
         "vi": "Mất mạng chỉ là sự cố thoáng qua khi bộ nhớ đệm ngoại tuyến tiếp quản."
       }
     ]
+  },
+  {
+    "id": "gram_tenses_1",
+    "topic_id": "gram_tenses",
+    "word": "Present Simple (Hiện tại đơn)",
+    "ipa": "S + V(s/es) | S + am/is/are",
+    "part_of_speech": "Thì động từ",
+    "meaning_vi": "Diễn tả thói quen, lịch trình cố định, sự thật hiển nhiên",
+    "explanation_vi": "Phủ định: S + do/does + not + V0. Nghi vấn: Do/Does + S + V0? Ngôi thứ 3 số ít (he/she/it) thêm -s/-es vào động từ.",
+    "usage_notes": "Dấu hiệu: always, usually, often, sometimes, every day, once a week.",
+    "examples": [
+      {
+        "en": "The train leaves at 7:30 every morning.",
+        "vi": "Chuyến tàu rời bến lúc 7:30 mỗi sáng."
+      },
+      {
+        "en": "Water boils at 100 degrees Celsius.",
+        "vi": "Nước sôi ở 100 độ C."
+      }
+    ]
+  },
+  {
+    "id": "gram_tenses_2",
+    "topic_id": "gram_tenses",
+    "word": "Present Continuous (Hiện tại tiếp diễn)",
+    "ipa": "S + am/is/are + V-ing",
+    "part_of_speech": "Thì động từ",
+    "meaning_vi": "Hành động đang diễn ra lúc nói hoặc kế hoạch sắp làm có lịch cụ thể",
+    "explanation_vi": "Phủ định: S + am/is/are + not + V-ing. Không dùng với động từ tri giác/trạng thái như know, believe, love, own.",
+    "usage_notes": "Dấu hiệu: now, right now, at the moment, Look!, Listen!",
+    "examples": [
+      {
+        "en": "She is preparing slides for the afternoon meeting.",
+        "vi": "Cô ấy đang chuẩn bị trang chiếu cho cuộc họp chiều."
+      },
+      {
+        "en": "We are flying to Da Nang tomorrow morning.",
+        "vi": "Chúng tôi sẽ bay đi Đà Nẵng sáng mai."
+      }
+    ]
+  },
+  {
+    "id": "gram_tenses_3",
+    "topic_id": "gram_tenses",
+    "word": "Present Perfect (Hiện tại hoàn thành)",
+    "ipa": "S + have/has + V3/ed",
+    "part_of_speech": "Thì động từ",
+    "meaning_vi": "Hành động đã xảy ra trong quá khứ còn kết quả ở hiện tại hoặc kéo dài tới nay",
+    "explanation_vi": "Phủ định: S + have/has + not + V3/ed. Khác Quá khứ đơn ở chỗ không nêu mốc thời gian cụ thể đã chấm dứt.",
+    "usage_notes": "Dấu hiệu: already, yet, just, ever, never, since + mốc, for + khoảng.",
+    "examples": [
+      {
+        "en": "I have worked at this studio since 2022.",
+        "vi": "Tôi đã làm việc tại xưởng này từ năm 2022."
+      },
+      {
+        "en": "Have you finished updating the mobile app yet?",
+        "vi": "Bạn đã cập nhật xong ứng dụng di động chưa?"
+      }
+    ]
+  },
+  {
+    "id": "gram_tenses_4",
+    "topic_id": "gram_tenses",
+    "word": "Present Perfect Continuous (HT hoàn thành tiếp diễn)",
+    "ipa": "S + have/has + been + V-ing",
+    "part_of_speech": "Thì động từ",
+    "meaning_vi": "Nhấn mạnh tính liên tục không ngừng của hành động từ quá khứ tới hiện tại",
+    "explanation_vi": "Thường dùng khi muốn nhấn mạnh độ dài thời gian hoặc dấu vết mệt mỏi/kết quả còn thấy rõ ngay lúc nói.",
+    "usage_notes": "Dấu hiệu: all day, all morning, for hours, since early morning.",
+    "examples": [
+      {
+        "en": "They have been debugging the payment server for three hours.",
+        "vi": "Họ đã gỡ lỗi máy chủ thanh toán liên tục ba tiếng rồi."
+      },
+      {
+        "en": "Your eyes look tired; have you been reading in low light?",
+        "vi": "Mắt bạn trông mệt; bạn vừa đọc sách dưới ánh sáng yếu à?"
+      }
+    ]
+  },
+  {
+    "id": "gram_tenses_5",
+    "topic_id": "gram_tenses",
+    "word": "Past Simple (Quá khứ đơn)",
+    "ipa": "S + V2/ed | S + was/were",
+    "part_of_speech": "Thì động từ",
+    "meaning_vi": "Hành động đã xảy ra và chấm dứt hoàn toàn tại một thời điểm quá khứ",
+    "explanation_vi": "Phủ định: S + did + not + V0. Nghi vấn: Did + S + V0? Chú ý bảng động từ bất quy tắc.",
+    "usage_notes": "Dấu hiệu: yesterday, last week, ago, in 2020, when I was young.",
+    "examples": [
+      {
+        "en": "She launched her first online store last month.",
+        "vi": "Cô ấy đã khai trương cửa hàng trực tuyến đầu tiên tháng trước."
+      },
+      {
+        "en": "We did not receive the verification email yesterday.",
+        "vi": "Hôm qua chúng tôi không nhận được email xác minh."
+      }
+    ]
+  },
+  {
+    "id": "gram_tenses_6",
+    "topic_id": "gram_tenses",
+    "word": "Past Continuous (Quá khứ tiếp diễn)",
+    "ipa": "S + was/were + V-ing",
+    "part_of_speech": "Thì động từ",
+    "meaning_vi": "Hành động đang diễn ra tại một thời điểm xác định trong quá khứ hoặc bị xen vào",
+    "explanation_vi": "Hành động đang diễn ra dùng Past Continuous, hành động ngắn xen vào dùng Past Simple (When/While).",
+    "usage_notes": "Dấu hiệu: at 8 PM yesterday, while, when, all yesterday afternoon.",
+    "examples": [
+      {
+        "en": "I was studying English when the power went out.",
+        "vi": "Tôi đang học tiếng Anh thì mất điện."
+      },
+      {
+        "en": "At 9 PM last night, they were still reviewing the contract.",
+        "vi": "Lúc 9 giờ tối qua họ vẫn đang rà soát hợp đồng."
+      }
+    ]
+  },
+  {
+    "id": "gram_tenses_7",
+    "topic_id": "gram_tenses",
+    "word": "Past Perfect (Quá khứ hoàn thành)",
+    "ipa": "S + had + V3/ed",
+    "part_of_speech": "Thì động từ",
+    "meaning_vi": "Hành động xảy ra hoàn tất TRƯỚC một hành động khác trong quá khứ",
+    "explanation_vi": "Dùng để làm rõ thứ tự thời gian: việc trước dùng had + V3/ed, việc sau dùng Past Simple.",
+    "usage_notes": "Dấu hiệu: before, after, by the time, until then, already.",
+    "examples": [
+      {
+        "en": "By the time we arrived, the workshop had already started.",
+        "vi": "Lúc chúng tôi tới nơi thì buổi hội thảo đã bắt đầu rồi."
+      },
+      {
+        "en": "She realized she had left her access card at home.",
+        "vi": "Cô ấy nhận ra mình đã để quên thẻ ra vào ở nhà."
+      }
+    ]
+  },
+  {
+    "id": "gram_tenses_8",
+    "topic_id": "gram_tenses",
+    "word": "Past Perfect Continuous (QK hoàn thành tiếp diễn)",
+    "ipa": "S + had + been + V-ing",
+    "part_of_speech": "Thì động từ",
+    "meaning_vi": "Nhấn mạnh hành động kéo dài liên tục trước một mốc trong quá khứ",
+    "explanation_vi": "Thường giải thích nguyên nhân cho một sự việc ở quá khứ (ví dụ: kiệt sức vì chạy suốt 2 giờ trước khi về đích).",
+    "usage_notes": "Dấu hiệu: for + khoảng thời gian trước when/before.",
+    "examples": [
+      {
+        "en": "He had been waiting for 40 minutes before the bus came.",
+        "vi": "Anh ấy đã đứng đợi suốt 40 phút trước khi xe buýt tới."
+      },
+      {
+        "en": "The ground was wet because it had been raining all night.",
+        "vi": "Mặt đất ướt sũng vì trời đã mưa suốt đêm qua."
+      }
+    ]
+  },
+  {
+    "id": "gram_tenses_9",
+    "topic_id": "gram_tenses",
+    "word": "Future Simple (Tương lai đơn)",
+    "ipa": "S + will + V0",
+    "part_of_speech": "Thì động từ",
+    "meaning_vi": "Quyết định ngay lúc nói, lời hứa, dự đoán không có căn cứ chắc chắn",
+    "explanation_vi": "Phủ định: S + will not (won’t) + V0. Dùng shall với I/We trong lời đề nghị trang trọng (Shall we start?).",
+    "usage_notes": "Dấu hiệu: tomorrow, next week, I think, probably, promise.",
+    "examples": [
+      {
+        "en": "I will send you the payment link right away.",
+        "vi": "Tôi sẽ gửi bạn đường dẫn thanh toán ngay lập tức."
+      },
+      {
+        "en": "Hopefully, the weather will stay clear this weekend.",
+        "vi": "Hy vọng cuối tuần này thời tiết sẽ tạnh ráo."
+      }
+    ]
+  },
+  {
+    "id": "gram_tenses_10",
+    "topic_id": "gram_tenses",
+    "word": "Near Future (Tương lai gần be going to)",
+    "ipa": "S + am/is/are + going to + V0",
+    "part_of_speech": "Thì động từ",
+    "meaning_vi": "Kế hoạch đã dự định trước hoặc dự đoán có dấu hiệu rõ ràng ngay trước mắt",
+    "explanation_vi": "Khác will ở chỗ ý định đã được lên kế hoạch từ trước khi nói, hoặc thấy mây đen báo hiệu sắp mưa.",
+    "usage_notes": "Dấu hiệu: Look at those clouds, tonight, next month (có kế hoạch).",
+    "examples": [
+      {
+        "en": "We are going to upgrade our database this Friday.",
+        "vi": "Chúng tôi dự định nâng cấp cơ sở dữ liệu vào thứ Sáu này."
+      },
+      {
+        "en": "Look at the dark clouds! It is going to rain soon.",
+        "vi": "Nhìn đám mây đen kìa! Trời sắp mưa to rồi."
+      }
+    ]
+  },
+  {
+    "id": "gram_tenses_11",
+    "topic_id": "gram_tenses",
+    "word": "Future Continuous (Tương lai tiếp diễn)",
+    "ipa": "S + will + be + V-ing",
+    "part_of_speech": "Thì động từ",
+    "meaning_vi": "Hành động sẽ đang diễn ra tại một thời điểm cụ thể trong tương lai",
+    "explanation_vi": "Thường hỏi lịch một cách lịch sự để xem ai đó có rảnh vào thời điểm cụ thể hay không.",
+    "usage_notes": "Dấu hiệu: at this time tomorrow, at 10 AM next Monday.",
+    "examples": [
+      {
+        "en": "At 8 AM tomorrow, I will be presenting in Hanoi.",
+        "vi": "Lúc 8 giờ sáng mai, tôi sẽ đang thuyết trình ở Hà Nội."
+      },
+      {
+        "en": "Will you be using the projector tomorrow afternoon?",
+        "vi": "Chiều mai bạn có đang dùng máy chiếu không?"
+      }
+    ]
+  },
+  {
+    "id": "gram_tenses_12",
+    "topic_id": "gram_tenses",
+    "word": "Future Perfect (Tương lai hoàn thành)",
+    "ipa": "S + will + have + V3/ed",
+    "part_of_speech": "Thì động từ",
+    "meaning_vi": "Hành động sẽ hoàn tất TRƯỚC một mốc thời gian hoặc sự kiện trong tương lai",
+    "explanation_vi": "Rất hay gặp trong TOEIC và IELTS khi cam kết mốc bàn giao dự án.",
+    "usage_notes": "Dấu hiệu: by + mốc tương lai, by the end of this month, before + HTĐ.",
+    "examples": [
+      {
+        "en": "By next June, she will have mastered 3,000 Oxford words.",
+        "vi": "Trước tháng Sáu tới, cô ấy sẽ làm chủ 3.000 từ Oxford."
+      },
+      {
+        "en": "We will have shipped the new feature by Friday noon.",
+        "vi": "Chúng tôi sẽ bàn giao tính năng mới trước trưa thứ Sáu."
+      }
+    ]
+  },
+  {
+    "id": "gram_tenses_13",
+    "topic_id": "gram_tenses",
+    "word": "Future Perfect Continuous (TL hoàn thành tiếp diễn)",
+    "ipa": "S + will + have been + V-ing",
+    "part_of_speech": "Thì động từ",
+    "meaning_vi": "Nhấn mạnh quãng thời gian liên tục tính tới một mốc tương lai",
+    "explanation_vi": "Ít dùng hơn Future Perfect nhưng chuẩn xác khi nhấn mạnh tổng thâm niên hoặc thời lượng.",
+    "usage_notes": "Dấu hiệu: by next year + for + khoảng thời gian.",
+    "examples": [
+      {
+        "en": "By December, they will have been living here for ten years.",
+        "vi": "Tính đến tháng Mười hai, họ sẽ sống ở đây tròn mười năm."
+      },
+      {
+        "en": "At 5 PM, I will have been coding for six straight hours.",
+        "vi": "Đến 5 giờ chiều là tôi đã lập trình liên tục sáu tiếng rồi."
+      }
+    ]
+  },
+  {
+    "id": "gram_tenses_14",
+    "topic_id": "gram_tenses",
+    "word": "Gerund (Danh động từ V-ing)",
+    "ipa": "enjoy / avoid / suggest / mind + V-ing",
+    "part_of_speech": "Dạng động từ",
+    "meaning_vi": "Dùng V-ing làm chủ ngữ hoặc sau một số động từ và mọi giới từ",
+    "explanation_vi": "Các động từ luôn theo sau bởi V-ing: enjoy, avoid, admit, deny, consider, finish, mind, suggest, postpone, keep, practice, spend time.",
+    "usage_notes": "Sau giới từ (in, on, at, without, before, look forward to) luôn dùng V-ing.",
+    "examples": [
+      {
+        "en": "She avoids checking work messages after 9 PM.",
+        "vi": "Cô ấy tránh kiểm tra tin nhắn công việc sau 9 giờ tối."
+      },
+      {
+        "en": "Thank you for helping me fix the authentication flow.",
+        "vi": "Cảm ơn bạn đã giúp tôi sửa luồng xác thực."
+      }
+    ]
+  },
+  {
+    "id": "gram_tenses_15",
+    "topic_id": "gram_tenses",
+    "word": "To-Infinitive (Động từ nguyên mẫu có To)",
+    "ipa": "want / decide / agree / promise + to V0",
+    "part_of_speech": "Dạng động từ",
+    "meaning_vi": "Dùng to V0 chỉ mục đích hoặc sau nhóm động từ mong muốn, quyết định",
+    "explanation_vi": "Nhóm động từ đi với to V0: want, hope, decide, plan, expect, refuse, offer, promise, manage, fail, afford, learn, would like.",
+    "usage_notes": "Cấu trúc: It is + adj + (for sb) + to V0.",
+    "examples": [
+      {
+        "en": "They decided to deploy the update tonight.",
+        "vi": "Họ quyết định triển khai bản cập nhật vào tối nay."
+      },
+      {
+        "en": "He worked extra hours to afford a new laptop.",
+        "vi": "Anh ấy làm thêm giờ để đủ tiền mua máy tính xách tay mới."
+      }
+    ]
+  },
+  {
+    "id": "gram_tenses_16",
+    "topic_id": "gram_tenses",
+    "word": "Remember / Forget / Stop / Try + V-ing vs To-V",
+    "ipa": "V-ing (việc đã qua / thử) | to V0 (việc cần làm / cố)",
+    "part_of_speech": "Dạng động từ",
+    "meaning_vi": "Phân biệt 4 động từ thay đổi nghĩa hoàn toàn giữa V-ing và to V0",
+    "explanation_vi": "remember/forget + to V: nhớ/quên phải làm; + V-ing: nhớ/quên việc đã làm. stop + V-ing: dừng hẳn; stop + to V: dừng lại để làm việc khác. try + V-ing: thử nghiệm; try + to V: cố gắng.",
+    "usage_notes": "Cực kỳ hay ra trong đề thi trắc nghiệm TOEIC và THPT.",
+    "examples": [
+      {
+        "en": "Please remember to lock the door before leaving.",
+        "vi": "Hãy nhớ khóa cửa trước khi rời đi nhé."
+      },
+      {
+        "en": "I clearly remember meeting her at the seminar last year.",
+        "vi": "Tôi nhớ rõ đã từng gặp cô ấy ở buổi hội thảo năm ngoái."
+      }
+    ]
+  },
+  {
+    "id": "gram_tenses_17",
+    "topic_id": "gram_tenses",
+    "word": "Used to / Be used to / Get used to",
+    "ipa": "used to V0 | be/get used to + V-ing/N",
+    "part_of_speech": "Dạng động từ",
+    "meaning_vi": "Phân biệt thói quen cũ trong quá khứ với sự quen thuộc hiện tại",
+    "explanation_vi": "used to + V0: từng làm trong quá khứ nay không còn. be used to + V-ing/N: đã quen với việc gì. get used to + V-ing/N: đang dần làm quen.",
+    "usage_notes": "Cẩn thận bẫy to trong be/get used to là giới từ nên đi với V-ing!",
+    "examples": [
+      {
+        "en": "He used to drink three cups of coffee a day.",
+        "vi": "Anh ấy từng uống ba cốc cà phê mỗi ngày."
+      },
+      {
+        "en": "She quickly got used to speaking English at work.",
+        "vi": "Cô ấy nhanh chóng quen với việc nói tiếng Anh ở chỗ làm."
+      }
+    ]
+  },
+  {
+    "id": "gram_tenses_18",
+    "topic_id": "gram_tenses",
+    "word": "Modal Verbs (Can / Could / May / Might / Must / Should)",
+    "ipa": "S + Modal + V0",
+    "part_of_speech": "Động từ khuyết thiếu",
+    "meaning_vi": "Diễn đạt khả năng, xin phép, nghĩa vụ, lời khuyên và suy đoán",
+    "explanation_vi": "Không chia -s/-es ở ngôi thứ ba, không dùng do/does khi phủ định hay hỏi. must = bắt buộc chủ quan; have to = bắt buộc khách quan.",
+    "usage_notes": "Suy đoán chắc chắn quá khứ: must have + V3/ed (chắc hẳn đã).",
+    "examples": [
+      {
+        "en": "You should review mistakes before starting a new test.",
+        "vi": "Bạn nên ôn lại lỗi sai trước khi làm bài kiểm tra mới."
+      },
+      {
+        "en": "Passengers must show valid boarding passes at the gate.",
+        "vi": "Hành khách phải xuất trình thẻ lên máy bay hợp lệ tại cổng."
+      }
+    ]
+  },
+  {
+    "id": "gram_tenses_19",
+    "topic_id": "gram_tenses",
+    "word": "Modal Perfect (Should have / Could have / Must have V3)",
+    "ipa": "S + modal + have + V3/ed",
+    "part_of_speech": "Động từ khuyết thiếu",
+    "meaning_vi": "Diễn tả hối tiếc, khả năng hoặc suy đoán về chuyện ĐÃ XẢY RA trong quá khứ",
+    "explanation_vi": "should have V3: đáng lẽ nên làm (nhưng đã không làm). must have V3: chắc hẳn đã. can’t have V3: không thể nào đã. might have V3: có lẽ đã.",
+    "usage_notes": "Thường kèm ngữ cảnh cho thấy sự việc đã kết thúc.",
+    "examples": [
+      {
+        "en": "We should have backed up the table before migrating.",
+        "vi": "Đáng lẽ chúng ta nên sao lưu bảng dữ liệu trước khi chuyển đổi."
+      },
+      {
+        "en": "The screen is blank; the token must have expired.",
+        "vi": "Màn hình trống rồi; hẳn là mã phiên đã hết hạn."
+      }
+    ]
+  },
+  {
+    "id": "gram_tenses_20",
+    "topic_id": "gram_tenses",
+    "word": "Had better / Would rather",
+    "ipa": "had better (not) V0 | would rather V0 (than V0)",
+    "part_of_speech": "Cấu trúc động từ",
+    "meaning_vi": "Đưa ra lời khuyên cấp bách hoặc diễn đạt sở thích ưu tiên",
+    "explanation_vi": "had better + V0 (= should nhưng cảnh báo hậu quả nếu không làm). would rather + S2 + V2/ed: muốn người khác làm gì ở hiện tại.",
+    "usage_notes": "Phủ định: had better NOT V0, would rather NOT V0.",
+    "examples": [
+      {
+        "en": "You had better save your secret keys outside Git.",
+        "vi": "Bạn nên cất khóa bí mật ở ngoài Git kẻo gặp rắc rối."
+      },
+      {
+        "en": "I would rather read short examples than memorize dry lists.",
+        "vi": "Tôi thích đọc ví dụ ngắn hơn là học vẹt danh sách khô khan."
+      }
+    ]
+  },
+  {
+    "id": "gram_tenses_21",
+    "topic_id": "gram_tenses",
+    "word": "Subject-Verb Agreement (Hòa hợp Chủ ngữ - Động từ)",
+    "ipa": "Chủ ngữ số ít -> V ít | Chủ ngữ số nhiều -> V nhiều",
+    "part_of_speech": "Quy tắc câu",
+    "meaning_vi": "Xác định chia động từ số ít hay số nhiều cho đúng với chủ ngữ thật",
+    "explanation_vi": "Chủ ngữ là V-ing, To-V, đại từ bất định (everyone, anything), Each/Every + N, The number of + N nhiều -> chia SỐ ÍT. A number of + N nhiều -> chia SỐ NHIỀU.",
+    "usage_notes": "Cẩn thận cụm xen giữa: S1 + as well as / along with + S2 -> chia theo S1.",
+    "examples": [
+      {
+        "en": "A number of students are joining the English club.",
+        "vi": "Một số đông sinh viên đang tham gia câu lạc bộ tiếng Anh."
+      },
+      {
+        "en": "The number of remote jobs has increased sharply.",
+        "vi": "Số lượng công việc từ xa đã tăng mạnh."
+      }
+    ]
+  },
+  {
+    "id": "gram_tenses_22",
+    "topic_id": "gram_tenses",
+    "word": "Either...or / Neither...nor / Not only...but also",
+    "ipa": "Chia động từ theo chủ ngữ đứng GẦN động từ nhất (S2)",
+    "part_of_speech": "Quy tắc câu",
+    "meaning_vi": "Quy tắc chia động từ khi có hai chủ ngữ nối bằng liên từ tương quan",
+    "explanation_vi": "Với either A or B, neither A nor B, not only A but also B thì động từ luôn chia theo danh từ B gần nhất.",
+    "usage_notes": "Còn both A and B luôn luôn chia động từ số nhiều.",
+    "examples": [
+      {
+        "en": "Neither the manager nor the interns were informed.",
+        "vi": "Cả quản lý lẫn các thực tập sinh đều không được thông báo."
+      },
+      {
+        "en": "Either Tom or Anna is hosting today’s call.",
+        "vi": "Hoặc Tom hoặc Anna sẽ chủ trì cuộc gọi hôm nay."
+      }
+    ]
+  },
+  {
+    "id": "gram_tenses_23",
+    "topic_id": "gram_tenses",
+    "word": "Subjunctive Mood (Thức giả định)",
+    "ipa": "suggest/recommend/insist/essential + that + S + (should) + V0",
+    "part_of_speech": "Nâng cao C1",
+    "meaning_vi": "Dùng động từ nguyên mẫu V0 (không chia) sau động từ yêu cầu, đề xuất",
+    "explanation_vi": "Ngay cả khi chủ ngữ sau that là he/she/it hay ngữ cảnh quá khứ, động từ vẫn giữ nguyên V0 (hoặc be cho to be).",
+    "usage_notes": "Gặp ở: suggest, propose, advise, demand, imperative, vital, crucial.",
+    "examples": [
+      {
+        "en": "The auditor insisted that every route validate user tokens.",
+        "vi": "Kiểm toán viên yêu cầu mọi tuyến API phải xác thực token người dùng."
+      },
+      {
+        "en": "It is essential that he be present at the briefing.",
+        "vi": "Việc anh ấy có mặt ở buổi họp ngắn là tối quan trọng."
+      }
+    ]
+  },
+  {
+    "id": "gram_tenses_24",
+    "topic_id": "gram_tenses",
+    "word": "Bare Infinitive (Động từ nguyên mẫu không To)",
+    "ipa": "make / let / help + O + V0 | see/hear + O + V0/V-ing",
+    "part_of_speech": "Dạng động từ",
+    "meaning_vi": "Dùng V0 không có to sau động từ sai khiến và giác quan",
+    "explanation_vi": "make/let + O + V0 (nhưng chuyển sang bị động phải trả lại to: be made to V0). Nhóm giác quan see/watch/hear + O + V0 (thấy trọn vẹn) hoặc V-ing (thấy đang xảy ra).",
+    "usage_notes": "Chú ý bị động của let dùng be allowed to V0.",
+    "examples": [
+      {
+        "en": "Strong feedback made us redesign the header spacing.",
+        "vi": "Góp ý thẳng thắn đã khiến chúng tôi thiết kế lại khoảng cách header."
+      },
+      {
+        "en": "Did you hear someone knock on the office door?",
+        "vi": "Bạn có nghe thấy ai đó gõ cửa văn phòng không?"
+      }
+    ]
+  },
+  {
+    "id": "gram_tenses_25",
+    "topic_id": "gram_tenses",
+    "word": "Stative Verbs (Động từ trạng thái)",
+    "ipa": "know, believe, belong, seem, own, consist (Không chia tiếp diễn)",
+    "part_of_speech": "Dạng động từ",
+    "meaning_vi": "Nhóm động từ chỉ trạng thái nhận thức, sở hữu thường KHÔNG dùng thì tiếp diễn",
+    "explanation_vi": "Một số từ đổi nghĩa khi chia tiếp diễn: think (nghĩ/cho là -> tĩnh; đang cân nhắc -> động), have (sở hữu -> tĩnh; đang ăn/tổ chức -> động).",
+    "usage_notes": "Sai: I am knowing him -> Đúng: I know him.",
+    "examples": [
+      {
+        "en": "This vocabulary package belongs to VIP members.",
+        "vi": "Gói từ vựng này thuộc về các thành viên VIP."
+      },
+      {
+        "en": "We are thinking of adding more IELTS speaking samples.",
+        "vi": "Chúng tôi đang cân nhắc bổ sung thêm mẫu nói IELTS."
+      }
+    ]
+  },
+  {
+    "id": "gram_tenses_26",
+    "topic_id": "gram_tenses",
+    "word": "Causative Have / Get (Thể nhờ vả)",
+    "ipa": "have sb V0 / get sb to V0 | have/get sth V3/ed",
+    "part_of_speech": "Cấu trúc động từ",
+    "meaning_vi": "Nhờ ai đó làm giúp hoặc thuê dịch vụ làm một việc gì đó",
+    "explanation_vi": "Chủ động: have + người + V0; get + người + to V0. Bị động (nhấn mạnh việc được làm giúp): have/get + vật + V3/ed.",
+    "usage_notes": "Rất thông dụng trong giao tiếp hằng ngày (cắt tóc, sửa xe, bảo trì).",
+    "examples": [
+      {
+        "en": "I had a mechanic inspect the brakes before the trip.",
+        "vi": "Tôi đã nhờ thợ kiểm tra phanh xe trước chuyến đi."
+      },
+      {
+        "en": "You should get your laptop screen cleaned properly.",
+        "vi": "Bạn nên mang màn hình laptop đi vệ sinh cẩn thận."
+      }
+    ]
+  },
+  {
+    "id": "gram_tenses_27",
+    "topic_id": "gram_tenses",
+    "word": "Sequence of Tenses in Time Clauses",
+    "ipa": "Mệnh đề thời gian (when/while/until/as soon as) KHÔNG dùng will",
+    "part_of_speech": "Quy tắc câu",
+    "meaning_vi": "Phối hợp thì giữa mệnh đề chính và mệnh đề trạng ngữ thời gian",
+    "explanation_vi": "Khi nói về tương lai, mệnh đề chứa when, as soon as, before, after, until phải chia Hiện tại đơn hoặc Hiện tại hoàn thành thay cho will.",
+    "usage_notes": "Sai: When he will come -> Đúng: When he comes.",
+    "examples": [
+      {
+        "en": "I will call you as soon as the QR code loads.",
+        "vi": "Tôi sẽ gọi cho bạn ngay khi mã QR tải xong."
+      },
+      {
+        "en": "Wait here until the confirmation badge turns green.",
+        "vi": "Hãy đợi ở đây cho tới khi huy hiệu xác nhận chuyển xanh."
+      }
+    ]
+  },
+  {
+    "id": "gram_tenses_28",
+    "topic_id": "gram_tenses",
+    "word": "Need + V-ing vs Need + to V0",
+    "ipa": "người + need + to V0 | vật + need + V-ing / to be V3",
+    "part_of_speech": "Dạng động từ",
+    "meaning_vi": "Phân biệt nghĩa chủ động và bị động của động từ need",
+    "explanation_vi": "Khi chủ ngữ là người tự làm -> need to V0. Khi chủ ngữ là đồ vật/việc cần được tác động -> need + V-ing (= need to be V3).",
+    "usage_notes": "Tương tự với want và require trong văn nói tự nhiên.",
+    "examples": [
+      {
+        "en": "You need to confirm your email before logging in.",
+        "vi": "Bạn cần xác nhận email trước khi đăng nhập."
+      },
+      {
+        "en": "The phone battery needs charging overnight.",
+        "vi": "Pin điện thoại cần được sạc qua đêm."
+      }
+    ]
+  },
+  {
+    "id": "gram_tenses_29",
+    "topic_id": "gram_tenses",
+    "word": "Be about to / Be due to / Be bound to",
+    "ipa": "be about to V0 | be due to V0 | be bound to V0",
+    "part_of_speech": "Diễn đạt tương lai",
+    "meaning_vi": "Cấu trúc diễn tả sắp sửa xảy ra, theo lịch trình hoặc chắc chắn xảy ra",
+    "explanation_vi": "be about to V0 = sắp làm ngay tức thì. be due to V0 = đến hạn/theo lịch. be bound to V0 = chắc chắn không tránh khỏi.",
+    "usage_notes": "Rất hay gặp trong báo chí và IELTS Reading/Writing.",
+    "examples": [
+      {
+        "en": "The flight is due to depart in twenty minutes.",
+        "vi": "Chuyến bay theo lịch sẽ khởi hành trong hai mươi phút nữa."
+      },
+      {
+        "en": "With daily review, your score is bound to improve.",
+        "vi": "Với việc ôn tập hằng ngày, điểm số của bạn chắc chắn sẽ tăng."
+      }
+    ]
+  },
+  {
+    "id": "gram_tenses_30",
+    "topic_id": "gram_tenses",
+    "word": "Prefer / Would prefer (Thích hơn)",
+    "ipa": "prefer V-ing to V-ing | prefer to V0 rather than (to) V0",
+    "part_of_speech": "Cấu trúc động từ",
+    "meaning_vi": "Diễn đạt sự ưu tiên lựa chọn giữa hai hành động hoặc sự vật",
+    "explanation_vi": "Nói thói quen chung dùng prefer N/V-ing to N/V-ing. Nói lựa chọn cho một dịp cụ thể dùng would prefer to V0.",
+    "usage_notes": "Không dùng than sau V-ing + V-ing (dùng TO)!",
+    "examples": [
+      {
+        "en": "Many commuters prefer listening to reading on crowded buses.",
+        "vi": "Nhiều người đi làm thích nghe hơn đọc trên xe buýt đông."
+      },
+      {
+        "en": "Tonight I would prefer to practice fill-in-the-blank questions.",
+        "vi": "Tối nay tôi muốn luyện dạng bài điền vào chỗ trống hơn."
+      }
+    ]
+  },
+  {
+    "id": "gram_clauses_1",
+    "topic_id": "gram_clauses",
+    "word": "Zero & First Conditional (Câu điều kiện loại 0 & 1)",
+    "ipa": "Type 0: If + HTĐ, HTĐ | Type 1: If + HTĐ, will/can + V0",
+    "part_of_speech": "Câu điều kiện",
+    "meaning_vi": "Điều kiện hiển nhiên đúng (loại 0) hoặc có thể xảy ra ở hiện tại/tương lai (loại 1)",
+    "explanation_vi": "Loại 0 dùng cho quy luật khoa học/sự thật chung. Loại 1 có thể thay will bằng may/might/should/mệnh lệnh thức.",
+    "usage_notes": "Có thể thay If...not bằng Unless + mệnh đề khẳng định.",
+    "examples": [
+      {
+        "en": "If you heat ice, it melts into water.",
+        "vi": "Nếu bạn đun nóng đá, nó tan thành nước."
+      },
+      {
+        "en": "If you review ten words daily, you will finish 300 words a month.",
+        "vi": "Nếu ôn mười từ mỗi ngày, bạn sẽ học xong 300 từ một tháng."
+      }
+    ]
+  },
+  {
+    "id": "gram_clauses_2",
+    "topic_id": "gram_clauses",
+    "word": "Second Conditional (Câu điều kiện loại 2)",
+    "ipa": "If + S + V2/ed (were), S + would/could + V0",
+    "part_of_speech": "Câu điều kiện",
+    "meaning_vi": "Giả định KHÔNG CÓ THẬT hoặc khó xảy ra ở hiện tại / tương lai",
+    "explanation_vi": "Động từ to be dùng WERE cho tất cả các ngôi (If I were you...).",
+    "usage_notes": "Dùng nhiều để đưa lời khuyên hoặc ước muốn trái thực tế hiện tại.",
+    "examples": [
+      {
+        "en": "If I had more spare time, I would learn a third language.",
+        "vi": "Nếu tôi có nhiều thời gian rảnh hơn, tôi sẽ học thêm ngoại ngữ thứ ba."
+      },
+      {
+        "en": "If I were you, I would enable two-factor authentication right away.",
+        "vi": "Nếu tôi là bạn, tôi sẽ bật xác thực hai lớp ngay lập tức."
+      }
+    ]
+  },
+  {
+    "id": "gram_clauses_3",
+    "topic_id": "gram_clauses",
+    "word": "Third Conditional (Câu điều kiện loại 3)",
+    "ipa": "If + S + had + V3/ed, S + would/could + have + V3/ed",
+    "part_of_speech": "Câu điều kiện",
+    "meaning_vi": "Giả định TRÁI VỚI QUÁ KHỨ (không thể thay đổi kết quả đã qua)",
+    "explanation_vi": "Thường dùng để diễn tả sự nuối tiếc hoặc phân tích nguyên nhân trong quá khứ.",
+    "usage_notes": "Mẹo: Quá khứ đơn ở thực tế -> lùi về Quá khứ hoàn thành trong If loại 3.",
+    "examples": [
+      {
+        "en": "If we had checked the logs earlier, we would have spotted the typo.",
+        "vi": "Nếu kiểm tra nhật ký sớm hơn, chúng tôi đã phát hiện lỗi gõ từ lâu."
+      },
+      {
+        "en": "She would have passed the interview if she had prepared examples.",
+        "vi": "Cô ấy đã đỗ phỏng vấn rồi nếu chuẩn bị sẵn các ví dụ."
+      }
+    ]
+  },
+  {
+    "id": "gram_clauses_4",
+    "topic_id": "gram_clauses",
+    "word": "Mixed Conditional (Câu điều kiện hỗn hợp)",
+    "ipa": "If + S + had + V3/ed, S + would + V0 (now)",
+    "part_of_speech": "Câu điều kiện",
+    "meaning_vi": "Nguyên nhân trái quá khứ (loại 3) dẫn đến kết quả trái hiện tại (loại 2)",
+    "explanation_vi": "Kiểu phổ biến nhất: Giả sử quá khứ làm khác đi thì BÂY GIỜ tình hình đã khác.",
+    "usage_notes": "Thường có từ now / today ở mệnh đề chính.",
+    "examples": [
+      {
+        "en": "If I had studied harder at school, I would speak English fluently now.",
+        "vi": "Nếu hồi đi học tôi chăm hơn, bây giờ tôi đã nói tiếng Anh trôi chảy rồi."
+      },
+      {
+        "en": "If they hadn’t missed the flight, they would be in Tokyo right now.",
+        "vi": "Nếu không lỡ chuyến bay, giờ này họ đã đang ở Tokyo rồi."
+      }
+    ]
+  },
+  {
+    "id": "gram_clauses_5",
+    "topic_id": "gram_clauses",
+    "word": "Unless / Provided that / In case / As long as",
+    "ipa": "Unless = If...not | Provided/As long as = Miễn là | In case = Phòng khi",
+    "part_of_speech": "Câu điều kiện",
+    "meaning_vi": "Các từ nối thay thế If để diễn đạt điều kiện sắc nét hơn",
+    "explanation_vi": "Mệnh đề sau Unless, Provided that, As long as, In case chia giống mệnh đề If (không dùng will).",
+    "usage_notes": "In case nói việc chuẩn bị trước phòng rủi ro (Take an umbrella in case it rains).",
+    "examples": [
+      {
+        "en": "You cannot access advanced chapters unless you upgrade to VIP.",
+        "vi": "Bạn không thể mở các chương nâng cao trừ phi nâng cấp lên VIP."
+      },
+      {
+        "en": "Bring a power bank in case the presentation runs long.",
+        "vi": "Mang theo sạc dự phòng phòng trường hợp buổi thuyết trình kéo dài."
+      }
+    ]
+  },
+  {
+    "id": "gram_clauses_6",
+    "topic_id": "gram_clauses",
+    "word": "Wish / If only (Câu ước)",
+    "ipa": "Ước hiện tại: S + wish + V2/ed (were) | Ước quá khứ: had + V3/ed",
+    "part_of_speech": "Cấu trúc ước",
+    "meaning_vi": "Diễn tả điều ước trái hiện tại, trái quá khứ hoặc phàn nàn tương lai",
+    "explanation_vi": "Ước tương lai/phàn nàn ai đó: wish + O + would + V0. Không dùng wish + V0 trực tiếp cho mệnh đề sau.",
+    "usage_notes": "If only (= Giá mà) nhấn mạnh cảm xúc mạnh hơn Wish.",
+    "examples": [
+      {
+        "en": "I wish I remembered idioms as effortlessly as song lyrics.",
+        "vi": "Ước gì tôi nhớ thành ngữ nhẹ nhàng như nhớ lời bài hát."
+      },
+      {
+        "en": "If only we had deployed the fix before the weekend!",
+        "vi": "Giá như chúng tôi đã đẩy bản sửa lỗi trước cuối tuần!"
+      }
+    ]
+  },
+  {
+    "id": "gram_clauses_7",
+    "topic_id": "gram_clauses",
+    "word": "Passive Voice - Basic Tenses (Câu bị động các thì)",
+    "ipa": "S + be (chia theo thì) + V3/ed (+ by O)",
+    "part_of_speech": "Câu bị động",
+    "meaning_vi": "Nhấn mạnh đối tượng chịu tác động thay vì người thực hiện hành động",
+    "explanation_vi": "Hiện tại đơn: am/is/are V3; Quá khứ đơn: was/were V3; Tiếp diễn: am/is/are/was/were + being + V3; Hoàn thành: have/has/had + been + V3; Modal: modal + be + V3.",
+    "usage_notes": "Bỏ by people/someone/they khi tác nhân không rõ hoặc không quan trọng.",
+    "examples": [
+      {
+        "en": "Passwords are hashed before being saved in the database.",
+        "vi": "Mật khẩu được băm trước khi lưu vào cơ sở dữ liệu."
+      },
+      {
+        "en": "The new Oxford chapter is being reviewed by editors.",
+        "vi": "Chương Oxford mới đang được đội ngũ biên tập rà soát."
+      }
+    ]
+  },
+  {
+    "id": "gram_clauses_8",
+    "topic_id": "gram_clauses",
+    "word": "Double / Reporting Passive (Bị động kép khách quan)",
+    "ipa": "It is said that... | S + is/are said + to V0 / to have V3",
+    "part_of_speech": "Câu bị động",
+    "meaning_vi": "Diễn đạt nhận định khách quan (người ta nói rằng / được cho là)",
+    "explanation_vi": "Nếu hành động ở cùng thời điểm -> dùng to V0. Nếu xảy ra trước thời điểm tường thuật -> dùng to have V3/ed.",
+    "usage_notes": "Hay gặp ở báo chí và IELTS Task 2 (is believed / expected / known).",
+    "examples": [
+      {
+        "en": "It is widely believed that spaced repetition doubles memory.",
+        "vi": "Người ta tin rộng rãi rằng lặp lại ngắt quãng giúp nhớ gấp đôi."
+      },
+      {
+        "en": "This fortress is thought to have been built in the 14th century.",
+        "vi": "Pháo đài này được cho là đã được xây từ thế kỷ 14."
+      }
+    ]
+  },
+  {
+    "id": "gram_clauses_9",
+    "topic_id": "gram_clauses",
+    "word": "Relative Clauses: Who / Whom / Which / That / Whose",
+    "ipa": "N(người) + who/whom/that | N(vật) + which/that | whose + N",
+    "part_of_speech": "Mệnh đề quan hệ",
+    "meaning_vi": "Bổ sung thông tin xác định danh từ đứng trước",
+    "explanation_vi": "who làm chủ ngữ/tân ngữ chỉ người; whom làm tân ngữ; which chỉ vật; whose + Danh từ chỉ sở hữu. Không dùng THAT sau dấu phẩy hoặc ngay sau giới từ!",
+    "usage_notes": "Nếu có giới từ đi trước -> giới từ + whom (người) / which (vật).",
+    "examples": [
+      {
+        "en": "The engineer who built this API ensured strict rate limiting.",
+        "vi": "Kỹ sư xây dựng API này đã đảm bảo giới hạn tần suất nghiêm ngặt."
+      },
+      {
+        "en": "We reviewed the topic whose vocabulary focuses on commerce.",
+        "vi": "Chúng tôi đã ôn chủ đề có phần từ vựng tập trung vào thương mại."
+      }
+    ]
+  },
+  {
+    "id": "gram_clauses_10",
+    "topic_id": "gram_clauses",
+    "word": "Non-defining Relative Clauses (MĐQH không xác định)",
+    "ipa": "S, which/who ..., V (Có dấu phẩy, không dùng that)",
+    "part_of_speech": "Mệnh đề quan hệ",
+    "meaning_vi": "Thêm thông tin phụ mang tính giải thích cho danh từ đã xác định rõ",
+    "explanation_vi": "Luôn ngăn cách bằng dấu phẩy. Đặc biệt: \", which + V\" có thể thay thế và nhận xét cho CẢ MỘT CÂU đứng trước.",
+    "usage_notes": "Tuyệt đối không dùng đại từ \"that\" và không được lược bỏ đại từ.",
+    "examples": [
+      {
+        "en": "Smart English caches data offline, which helps commuters study anywhere.",
+        "vi": "Smart English lưu dữ liệu ngoại tuyến, điều này giúp người đi làm học ở mọi nơi."
+      },
+      {
+        "en": "Ms. Lan, who teaches IELTS Writing, recommended this word bank.",
+        "vi": "Cô Lan, người dạy Viết IELTS, đã giới thiệu kho từ vựng này."
+      }
+    ]
+  },
+  {
+    "id": "gram_clauses_11",
+    "topic_id": "gram_clauses",
+    "word": "Reduced Relative Clauses (Rút gọn MĐQH)",
+    "ipa": "Chủ động -> V-ing | Bị động -> V3/ed | Số thứ tự (the first/last/only) -> to V0",
+    "part_of_speech": "Mệnh đề quan hệ",
+    "meaning_vi": "Viết gọn câu văn học thuật bằng cách bỏ đại từ quan hệ và trợ động từ",
+    "explanation_vi": "Nếu danh từ tự thực hiện hành động -> dùng V-ing. Nếu danh từ bị tác động -> V3/ed. Nếu đứng sau first, second, last, only, so sánh nhất -> dùng to V0 (hoặc to be V3).",
+    "usage_notes": "Cực kỳ hữu ích để viết câu gọn, ghi điểm ngữ pháp cao.",
+    "examples": [
+      {
+        "en": "Words marked with stars appear first in your notebook.",
+        "vi": "Các từ được đánh dấu sao sẽ xuất hiện đầu tiên trong sổ tay."
+      },
+      {
+        "en": "Neil Armstrong was the first person to walk on the moon.",
+        "vi": "Neil Armstrong là người đầu tiên đặt chân lên mặt trăng."
+      }
+    ]
+  },
+  {
+    "id": "gram_clauses_12",
+    "topic_id": "gram_clauses",
+    "word": "Where / When / Why in Relative Clauses",
+    "ipa": "N(nơi chốn) + where (= in/at which) | N(thời gian) + when | reason + why",
+    "part_of_speech": "Mệnh đề quan hệ",
+    "meaning_vi": "Trạng từ quan hệ thay cho giới từ + which chỉ nơi chốn, thời gian, lý do",
+    "explanation_vi": "Phân biệt which vs where: nếu mệnh đề sau thiếu chủ ngữ/tân ngữ của động từ -> dùng WHICH; nếu đã đủ S-V-O -> dùng WHERE.",
+    "usage_notes": "Ví dụ bẫy: The city which I visited (visit thiếu O) vs The city where I live.",
+    "examples": [
+      {
+        "en": "The café where we practice speaking every Sunday is cozy.",
+        "vi": "Quán cà phê nơi chúng tôi luyện nói mỗi Chủ nhật rất ấm cúng."
+      },
+      {
+        "en": "Tell me the reason why this transaction failed.",
+        "vi": "Hãy nói cho tôi lý do tại sao giao dịch này thất bại."
+      }
+    ]
+  },
+  {
+    "id": "gram_clauses_13",
+    "topic_id": "gram_clauses",
+    "word": "Reported Speech - Statements (Câu tường thuật)",
+    "ipa": "S + said (to sb) / told sb + (that) + S + V(lùi thì)",
+    "part_of_speech": "Câu tường thuật",
+    "meaning_vi": "Thuật lại lời nói của ai đó và lùi một bậc thì động từ",
+    "explanation_vi": "HTĐ -> QKĐ; HTTD -> QKTD; QKĐ/HTHT -> QKHT; will -> would; can -> could; must -> had to. Đổi ngôi và từ chỉ thời gian (today -> that day, now -> then).",
+    "usage_notes": "Không lùi thì nếu động từ tường thuật ở hiện tại (says) hoặc là chân lý.",
+    "examples": [
+      {
+        "en": "He told me that he had finished all Oxford exercises.",
+        "vi": "Anh ấy bảo tôi rằng mình đã làm xong toàn bộ bài tập Oxford."
+      },
+      {
+        "en": "The guide says the museum opens at nine sharp.",
+        "vi": "Hướng dẫn viên nói bảo tàng mở cửa đúng chín giờ."
+      }
+    ]
+  },
+  {
+    "id": "gram_clauses_14",
+    "topic_id": "gram_clauses",
+    "word": "Reported Questions (Tường thuật câu hỏi)",
+    "ipa": "S + asked (sb) + if/whether + S + V | + Wh-word + S + V",
+    "part_of_speech": "Câu tường thuật",
+    "meaning_vi": "Chuyển câu hỏi Yes/No hoặc Wh- thành câu trần thuật bình thường",
+    "explanation_vi": "Bắt buộc đảo lại thành trật tự S + V bình thường (KHÔNG đảo trợ động từ do/does/did và KHÔNG có dấu chấm hỏi ở cuối).",
+    "usage_notes": "Sai: She asked where did I live -> Đúng: She asked where I lived.",
+    "examples": [
+      {
+        "en": "They asked whether the app supported offline audio playback.",
+        "vi": "Họ hỏi liệu ứng dụng có hỗ trợ phát âm thanh ngoại tuyến không."
+      },
+      {
+        "en": "She asked me how many words I studied per day.",
+        "vi": "Cô ấy hỏi tôi mỗi ngày học bao nhiêu từ."
+      }
+    ]
+  },
+  {
+    "id": "gram_clauses_15",
+    "topic_id": "gram_clauses",
+    "word": "Reported Commands & Requests (Tường thuật mệnh lệnh/lời khuyên)",
+    "ipa": "asked / told / advised / reminded / warned + O + (not) to V0",
+    "part_of_speech": "Câu tường thuật",
+    "meaning_vi": "Thuật lại yêu cầu, lời khuyên, nhắc nhở bằng cụm động từ + to V0",
+    "explanation_vi": "Nhóm phổ biến: ask/tell/order/remind/warn/invite/encourage + O + (not) to V0; còn suggest/apologize/thank dùng V-ing.",
+    "usage_notes": "Không dùng say + O + to V0 (phải dùng tell/ask).",
+    "examples": [
+      {
+        "en": "The mentor advised us not to memorize isolated words without context.",
+        "vi": "Người hướng dẫn khuyên chúng tôi đừng học thuộc từ rời rạc thiếu ngữ cảnh."
+      },
+      {
+        "en": "He reminded everyone to protect their environment variables.",
+        "vi": "Anh ấy nhắc mọi người bảo vệ các biến môi trường của mình."
+      }
+    ]
+  },
+  {
+    "id": "gram_clauses_16",
+    "topic_id": "gram_clauses",
+    "word": "Noun Clauses (Mệnh đề danh từ)",
+    "ipa": "What / That / Whether + S + V đóng vai trò như một Danh từ (S hoặc O)",
+    "part_of_speech": "Mệnh đề",
+    "meaning_vi": "Cả một mệnh đề làm chủ ngữ hoặc tân ngữ cho động từ chính",
+    "explanation_vi": "Khi làm chủ ngữ: What + S + V luôn chia động từ số ít. Phân biệt What (cái mà) vs That (rằng/việc mà).",
+    "usage_notes": "Giúp câu văn mạch lạc khi giải thích lý do hoặc nhận xét.",
+    "examples": [
+      {
+        "en": "What matters most is staying consistent every single day.",
+        "vi": "Điều quan trọng nhất là duy trì đều đặn mỗi ngày."
+      },
+      {
+        "en": "Whether you choose monthly or lifetime depends on your study pace.",
+        "vi": "Việc bạn chọn gói tháng hay trọn đời tùy thuộc nhịp học của bạn."
+      }
+    ]
+  },
+  {
+    "id": "gram_clauses_17",
+    "topic_id": "gram_clauses",
+    "word": "Participle Clauses (Mệnh đề phân từ rút gọn)",
+    "ipa": "V-ing (chủ động) / V3-ed (bị động) / Having V3 (xảy ra trước), S + V",
+    "part_of_speech": "Mệnh đề nâng cao",
+    "meaning_vi": "Rút gọn mệnh đề cùng chủ ngữ để tăng tính học thuật (IELTS C1)",
+    "explanation_vi": "Điều kiện bắt buộc: Chủ ngữ ẩn ở vế rút gọn PHẢI trùng với chủ ngữ chính ở vế sau (tránh lỗi Dangling Participle).",
+    "usage_notes": "Having finished the quiz, she checked her mistakes (cùng là she).",
+    "examples": [
+      {
+        "en": "Having saved five new words, he turned on lock-screen review.",
+        "vi": "Sau khi lưu năm từ mới, anh ấy bật tính năng ôn trên màn hình khóa."
+      },
+      {
+        "en": "Built for commuters, the web app runs smoothly without Wi-Fi.",
+        "vi": "Được xây cho người đi làm, ứng dụng chạy mượt mà không cần Wi-Fi."
+      }
+    ]
+  },
+  {
+    "id": "gram_clauses_18",
+    "topic_id": "gram_clauses",
+    "word": "Adverbial Clauses of Concession (Nhượng bộ)",
+    "ipa": "Although/Even though + S + V | Despite/In spite of + N/V-ing",
+    "part_of_speech": "Mệnh đề",
+    "meaning_vi": "Diễn đạt hai vế trái ngược nhau (Mặc dù... nhưng...)",
+    "explanation_vi": "Tuyệt đối không dùng \"but\" ngay trong câu đã có although/though. Despite KHÔNG bao giờ đi với giới từ \"of\" (In spite mới có of).",
+    "usage_notes": "Cấu trúc thay thế: Adj/Adv + as/though + S + V.",
+    "examples": [
+      {
+        "en": "Although the UI looked busy at first, they simplified it quickly.",
+        "vi": "Mặc dù giao diện ban đầu hơi rối, họ đã tinh gọn lại nhanh chóng."
+      },
+      {
+        "en": "Despite having a busy job, she practices ten minutes nightly.",
+        "vi": "Dù công việc bận rộn, cô ấy vẫn luyện mười phút mỗi tối."
+      }
+    ]
+  },
+  {
+    "id": "gram_clauses_19",
+    "topic_id": "gram_clauses",
+    "word": "Adverbial Clauses of Reason (Chỉ nguyên nhân)",
+    "ipa": "Because / Since / As + S + V | Because of / Due to + N/V-ing",
+    "part_of_speech": "Mệnh đề",
+    "meaning_vi": "Diễn tả lý do hoặc nguyên nhân của sự việc",
+    "explanation_vi": "Because/Since/As cộng một mệnh đề đầy đủ S + V. Because of / Due to / Owing to cộng cụm danh từ hoặc V-ing.",
+    "usage_notes": "Không dùng so trong cùng câu đã có because!",
+    "examples": [
+      {
+        "en": "Because old cache remained active, the phone showed yesterday’s count.",
+        "vi": "Vì bộ nhớ đệm cũ còn hiệu lực nên điện thoại hiện số đếm hôm qua."
+      },
+      {
+        "en": "The flight was delayed due to heavy fog.",
+        "vi": "Chuyến bay bị hoãn do sương mù dày đặc."
+      }
+    ]
+  },
+  {
+    "id": "gram_clauses_20",
+    "topic_id": "gram_clauses",
+    "word": "Adverbial Clauses of Purpose (Chỉ mục đích)",
+    "ipa": "so that / in order that + S + modal + V0 | in order to / so as to + V0",
+    "part_of_speech": "Mệnh đề",
+    "meaning_vi": "Diễn đạt mục tiêu \"để mà\" làm gì",
+    "explanation_vi": "Nếu cùng chủ ngữ, dùng in order (not) to / so as (not) to + V0. Nếu khác chủ ngữ hoặc muốn có đầy đủ S+V, dùng so that + S + can/could/will/would + V0.",
+    "usage_notes": "Không dùng in order for + S + V (dùng for sb to V0).",
+    "examples": [
+      {
+        "en": "We write tests in order to catch regressions early.",
+        "vi": "Chúng tôi viết bài kiểm thử để phát hiện lỗi phát sinh từ sớm."
+      },
+      {
+        "en": "Speak slowly so that beginners can follow every syllable.",
+        "vi": "Hãy nói chậm để người mới học có thể theo kịp từng âm tiết."
+      }
+    ]
+  },
+  {
+    "id": "gram_clauses_21",
+    "topic_id": "gram_clauses",
+    "word": "Cleft Sentences (Câu chẻ nhấn mạnh)",
+    "ipa": "It is/was + [thành phần nhấn mạnh] + that/who + ...",
+    "part_of_speech": "Cấu trúc nhấn mạnh",
+    "meaning_vi": "Nhấn mạnh chính xác chủ thể, tân ngữ hoặc trạng ngữ trong câu",
+    "explanation_vi": "Cấu trúc luôn là It is/was (không dùng They are dù danh từ nhấn mạnh số nhiều). Quá khứ dùng It was, hiện tại dùng It is.",
+    "usage_notes": "Biến thể bị động: It was + O + that + be + V3.",
+    "examples": [
+      {
+        "en": "It is active recall that builds permanent memory.",
+        "vi": "Chính việc gợi nhớ chủ động mới xây dựng trí nhớ bền vững."
+      },
+      {
+        "en": "It was in 2024 that she passed her IELTS with band 8.0.",
+        "vi": "Chính vào năm 2024 cô ấy đã đạt IELTS 8.0."
+      }
+    ]
+  },
+  {
+    "id": "gram_clauses_22",
+    "topic_id": "gram_clauses",
+    "word": "Subject-Object Inversion in Clauses (What-cleft)",
+    "ipa": "What + S + V + is/was + ...",
+    "part_of_speech": "Cấu trúc nhấn mạnh",
+    "meaning_vi": "Nhấn mạnh nội dung hành động hoặc mong muốn bằng What",
+    "explanation_vi": "Tạo văn phong tự nhiên, thuyết phục cao trong Speaking và Writing.",
+    "usage_notes": "Ví dụ: What I love most is... (Điều tôi thích nhất là...).",
+    "examples": [
+      {
+        "en": "What learners need most is clear real-world examples.",
+        "vi": "Điều người học cần nhất là các ví dụ thực tế rõ ràng."
+      },
+      {
+        "en": "What surprised everyone was how fast offline mode loaded.",
+        "vi": "Điều làm mọi người bất ngờ là chế độ ngoại tuyến tải nhanh đến vậy."
+      }
+    ]
+  },
+  {
+    "id": "gram_clauses_23",
+    "topic_id": "gram_clauses",
+    "word": "Supposing / Imagine / What if (Giả định mở rộng)",
+    "ipa": "Supposing (that) + S + V | What if + S + V?",
+    "part_of_speech": "Câu điều kiện",
+    "meaning_vi": "Đặt giả thiết tương tự If trong hội thoại tự nhiên",
+    "explanation_vi": "Chia thì giống hệt câu điều kiện loại 1 hoặc loại 2 tùy khả năng xảy ra.",
+    "usage_notes": "Dùng rất hay khi thảo luận phương án trong họp nhóm.",
+    "examples": [
+      {
+        "en": "What if we display all daily words directly on the cover art?",
+        "vi": "Sẽ thế nào nếu ta hiển thị hết từ hôm nay thẳng lên ảnh bìa?"
+      },
+      {
+        "en": "Supposing the network drops, local cache still serves the quiz.",
+        "vi": "Giả sử mạng bị rớt, bộ nhớ đệm cục bộ vẫn chạy được bài trắc nghiệm."
+      }
+    ]
+  },
+  {
+    "id": "gram_clauses_24",
+    "topic_id": "gram_clauses",
+    "word": "Preposition + Relative Pronoun",
+    "ipa": "N + in/on/at/for/with + which/whom (KHÔNG dùng that)",
+    "part_of_speech": "Mệnh đề quan hệ",
+    "meaning_vi": "Đưa giới từ lên trước đại từ quan hệ để câu trang trọng, súc tích",
+    "explanation_vi": "Khi giới từ đứng trước đại từ quan hệ chỉ được dùng WHICH (vật) hoặc WHOM (người), tuyệt đối cấm THAT và WHO.",
+    "usage_notes": "Vẫn có thể để giới từ ở cuối câu nếu muốn văn phong thân mật.",
+    "examples": [
+      {
+        "en": "The platform on which we host this app is fast and reliable.",
+        "vi": "Nền tảng mà chúng tôi triển khai ứng dụng này rất nhanh và ổn định."
+      },
+      {
+        "en": "She is the colleague with whom I collaborated on the Oxford bank.",
+        "vi": "Cô ấy là đồng nghiệp mà tôi đã cùng xây dựng bộ từ Oxford."
+      }
+    ]
+  },
+  {
+    "id": "gram_clauses_25",
+    "topic_id": "gram_clauses",
+    "word": "Indefinite Relative Clauses (Whatever / Whoever / Wherever / Whenever)",
+    "ipa": "Whatever / Whoever / Whenever / Wherever + S + V",
+    "part_of_speech": "Mệnh đề nâng cao",
+    "meaning_vi": "Diễn đạt ý \"bất cứ thứ gì / bất kỳ ai / bất cứ khi nào / ở đâu\"",
+    "explanation_vi": "Có thể làm mệnh đề danh từ hoặc trạng ngữ nhượng bộ (= no matter what/who/when/where).",
+    "usage_notes": "Lưu ý: No matter + Wh- KHÔNG đứng làm chủ ngữ được, nhưng Whoever/Whatever thì được.",
+    "examples": [
+      {
+        "en": "Whenever you open the app, today’s pack updates automatically.",
+        "vi": "Bất cứ khi nào bạn mở app, gói từ hôm nay tự động cập nhật."
+      },
+      {
+        "en": "Whoever discovers a bug should report it with a screenshot.",
+        "vi": "Bất kỳ ai phát hiện lỗi nên báo lại kèm ảnh chụp màn hình."
+      }
+    ]
+  },
+  {
+    "id": "gram_clauses_26",
+    "topic_id": "gram_clauses",
+    "word": "Conjunctions of Result (So...that / Such...that)",
+    "ipa": "so + adj/adv + that | such + (a/an) + adj + N + that",
+    "part_of_speech": "Mệnh đề kết quả",
+    "meaning_vi": "Quá... đến nỗi mà dẫn tới một kết quả cụ thể",
+    "explanation_vi": "Phân biệt nhanh: tính từ đứng một mình dùng SO; có danh từ theo sau dùng SUCH. Ngoại lệ: so many/much/few/little + N.",
+    "usage_notes": "Có thể đảo ngữ với So/Such lên đầu câu để nhấn mạnh.",
+    "examples": [
+      {
+        "en": "The font was so tiny that mobile users squinted to read it.",
+        "vi": "Phông chữ nhỏ đến mức người dùng di động phải nheo mắt đọc."
+      },
+      {
+        "en": "It was such an intuitive layout that no tutorial was needed.",
+        "vi": "Bố cục trực quan đến nỗi không cần bất kỳ hướng dẫn nào."
+      }
+    ]
+  },
+  {
+    "id": "gram_clauses_27",
+    "topic_id": "gram_clauses",
+    "word": "Reduced Adverbial Clauses (Rút gọn MĐ trạng ngữ)",
+    "ipa": "While/When/Before/After + V-ing / V3-ed",
+    "part_of_speech": "Mệnh đề",
+    "meaning_vi": "Giữ lại liên từ chỉ thời gian rồi rút gọn chủ ngữ trùng nhau",
+    "explanation_vi": "Bắt buộc hai mệnh đề cùng chung chủ ngữ mới được rút gọn theo cách này.",
+    "usage_notes": "Rất phổ biến trong văn bản hướng dẫn và bài viết IELTS.",
+    "examples": [
+      {
+        "en": "Before deploying to production, verify every environment variable.",
+        "vi": "Trước khi triển khai lên bản chính thức, hãy kiểm tra mọi biến môi trường."
+      },
+      {
+        "en": "Once unlocked, VIP features remain active across all topics.",
+        "vi": "Một khi đã được mở khóa, các tính năng VIP hoạt động trên mọi chủ đề."
+      }
+    ]
+  },
+  {
+    "id": "gram_clauses_28",
+    "topic_id": "gram_clauses",
+    "word": "Negative Purpose (Lest / For fear that / So that...not)",
+    "ipa": "lest + S + (should) + V0 | for fear of + V-ing/N",
+    "part_of_speech": "Mệnh đề nâng cao",
+    "meaning_vi": "Phòng tránh điều xấu xảy ra (\"kẻo / vì sợ rằng\")",
+    "explanation_vi": "Sau lest mệnh đề chia khẳng định (vì bản thân lest đã mang nghĩa phủ định = kẻo mà) và dùng V0 nguyên mẫu.",
+    "usage_notes": "Từ vựng C1 giúp bài viết trang trọng và tinh tế hơn.",
+    "examples": [
+      {
+        "en": "Keep secret keys in server variables lest they leak online.",
+        "vi": "Giữ khóa bí mật trong biến máy chủ kẻo chúng bị rò rỉ lên mạng."
+      },
+      {
+        "en": "She set a daily reminder for fear of breaking her study streak.",
+        "vi": "Cô ấy đặt nhắc nhở mỗi ngày vì sợ làm đứt chuỗi học của mình."
+      }
+    ]
+  },
+  {
+    "id": "gram_structures_1",
+    "topic_id": "gram_structures",
+    "word": "Positive Comparison (So sánh bằng)",
+    "ipa": "S + V + as + adj/adv + as + N/pronoun | the same + N + as",
+    "part_of_speech": "So sánh",
+    "meaning_vi": "So sánh hai đối tượng có mức độ tương đương nhau",
+    "explanation_vi": "Phủ định dùng not as/so + adj/adv + as. Với danh từ dùng the same + N + as; khác biệt dùng different from.",
+    "usage_notes": "Nhân số lần: twice/three times as + adj + as.",
+    "examples": [
+      {
+        "en": "Audio playback works as smoothly offline as it does online.",
+        "vi": "Phát âm thanh khi ngoại tuyến hoạt động mượt ngang lúc có mạng."
+      },
+      {
+        "en": "This phone screen is half as wide as a tablet display.",
+        "vi": "Màn hình điện thoại này hẹp bằng một nửa màn hình máy tính bảng."
+      }
+    ]
+  },
+  {
+    "id": "gram_structures_2",
+    "topic_id": "gram_structures",
+    "word": "Comparative (So sánh hơn)",
+    "ipa": "adj ngắn + -er + than | more/less + adj dài + than",
+    "part_of_speech": "So sánh",
+    "meaning_vi": "So sánh sự vượt trội hoặc kém hơn giữa hai đối tượng",
+    "explanation_vi": "Tính từ 1 âm tiết và 2 âm tiết tận cùng -y/-er/-ow/-et thêm -er (happier, narrower). Trạng từ dài thêm more. Bất quy tắc: good->better, bad->worse, far->farther/further.",
+    "usage_notes": "Nhấn mạnh so sánh hơn dùng: much / far / a lot / slightly + comparative.",
+    "examples": [
+      {
+        "en": "Spaced review is far more effective than late-night cramming.",
+        "vi": "Ôn tập giãn cách hiệu quả hơn rất nhiều so với học nhồi đêm khuya."
+      },
+      {
+        "en": "Clean typography feels lighter and easier on the eyes.",
+        "vi": "Chữ trình bày thoáng đem lại cảm giác nhẹ nhàng và dễ nhìn hơn."
+      }
+    ]
+  },
+  {
+    "id": "gram_structures_3",
+    "topic_id": "gram_structures",
+    "word": "Superlative (So sánh nhất)",
+    "ipa": "the + adj ngắn + -est | the most/least + adj dài (+ in/of)",
+    "part_of_speech": "So sánh",
+    "meaning_vi": "So sánh nổi bật nhất trong một nhóm từ 3 đối tượng trở lên",
+    "explanation_vi": "Luôn có mạo từ THE trước dạng so sánh nhất (trừ khi có sở hữu cách như my best friend). Good->the best, bad->the worst.",
+    "usage_notes": "Dùng \"in\" cho nơi chốn/tập thể, \"of\" cho số lượng/thời gian.",
+    "examples": [
+      {
+        "en": "Consistency is the most reliable driver of language fluency.",
+        "vi": "Sự đều đặn là động lực đáng tin cậy nhất dẫn tới sự trôi chảy."
+      },
+      {
+        "en": "Today’s update delivers the cleanest mobile header yet.",
+        "vi": "Bản cập nhật hôm nay mang lại thanh tiêu đề di động gọn nhất từ trước tới nay."
+      }
+    ]
+  },
+  {
+    "id": "gram_structures_4",
+    "topic_id": "gram_structures",
+    "word": "Double Comparison (So sánh kép)",
+    "ipa": "The + comparative + S + V, the + comparative + S + V",
+    "part_of_speech": "So sánh",
+    "meaning_vi": "Diễn đạt quan hệ tỉ lệ thuận/nghịch: \"Càng... càng...\"",
+    "explanation_vi": "Hoặc so sánh tăng tiến cùng một tính từ: adj-er and adj-er / more and more + adj dài.",
+    "usage_notes": "Nhớ đưa cả cụm tính từ hoặc danh từ lên ngay sau The ở hai vế.",
+    "examples": [
+      {
+        "en": "The more you practice speaking aloud, the more confident you feel.",
+        "vi": "Bạn càng luyện nói thành tiếng nhiều, bạn càng thấy tự tin hơn."
+      },
+      {
+        "en": "Mobile web apps are becoming faster and faster every year.",
+        "vi": "Ứng dụng web di động đang ngày càng nhanh hơn qua từng năm."
+      }
+    ]
+  },
+  {
+    "id": "gram_structures_5",
+    "topic_id": "gram_structures",
+    "word": "Too...to vs Enough...to",
+    "ipa": "too + adj/adv + (for sb) + to V0 | adj/adv + enough + (for sb) + to V0",
+    "part_of_speech": "Cấu trúc câu",
+    "meaning_vi": "Quá đến mức không thể (too) và đủ để có thể làm gì (enough)",
+    "explanation_vi": "Vị trí quan trọng: enough đứng SAU tính từ/trạng từ (strong enough), nhưng đứng TRƯỚC danh từ (enough time).",
+    "usage_notes": "Không lặp lại tân ngữ ở cuối nếu trùng chủ ngữ (The tea is too hot to drink — KHÔNG thêm it).",
+    "examples": [
+      {
+        "en": "The error message was too vague to diagnose quickly.",
+        "vi": "Thông báo lỗi quá mơ hồ để chẩn đoán nhanh."
+      },
+      {
+        "en": "Five minutes a day is enough to maintain a steady habit.",
+        "vi": "Năm phút mỗi ngày là đủ để duy trì một thói quen đều đặn."
+      }
+    ]
+  },
+  {
+    "id": "gram_structures_6",
+    "topic_id": "gram_structures",
+    "word": "Tag Questions (Câu hỏi đuôi)",
+    "ipa": "Mệnh đề khẳng định, trợ V phủ định + S? (và ngược lại)",
+    "part_of_speech": "Câu hỏi",
+    "meaning_vi": "Hỏi lại cuối câu để xác nhận thông tin hoặc tìm sự đồng tình",
+    "explanation_vi": "Mệnh đề chứa never, seldom, hardly, rarely, little, nobody -> đuôi KHẲNG ĐỊNH. I am -> aren’t I? Let’s -> shall we? Mệnh đề lệnh -> will you?",
+    "usage_notes": "Chủ ngữ nothing/everything -> it; nobody/everyone -> they.",
+    "examples": [
+      {
+        "en": "You saved the API keys safely in Vercel, didn’t you?",
+        "vi": "Bạn đã lưu các khóa API an toàn trên Vercel rồi, phải không?"
+      },
+      {
+        "en": "Nobody wants cluttered borders on a mobile screen, do they?",
+        "vi": "Không ai muốn đường viền rườm rà trên màn hình điện thoại cả, đúng không?"
+      }
+    ]
+  },
+  {
+    "id": "gram_structures_7",
+    "topic_id": "gram_structures",
+    "word": "Negative Inversion (Đảo ngữ phủ định đầu câu)",
+    "ipa": "Never / Seldom / Rarely / Little / Hardly + trợ V + S + V",
+    "part_of_speech": "Đảo ngữ C1",
+    "meaning_vi": "Đưa trạng từ phủ định lên đầu câu và đảo trợ động từ để nhấn mạnh mạnh mẽ",
+    "explanation_vi": "Nếu không có trợ động từ sẵn -> mượn do/does/did. Đặc biệt: Hardly/Scarcely + had + S + V3 + when...; No sooner + had + S + V3 + than... (Vừa mới... thì...).",
+    "usage_notes": "Bẫy hay thi: No sooner đi với THAN; Hardly/Scarcely đi với WHEN.",
+    "examples": [
+      {
+        "en": "Never have I seen an offline deck load this fast.",
+        "vi": "Chưa bao giờ tôi thấy bộ thẻ ngoại tuyến nào tải nhanh đến thế."
+      },
+      {
+        "en": "No sooner had he scanned the QR than VIP activated.",
+        "vi": "Anh ấy vừa quét mã QR xong thì gói VIP đã kích hoạt ngay."
+      }
+    ]
+  },
+  {
+    "id": "gram_structures_8",
+    "topic_id": "gram_structures",
+    "word": "Not only...but also Inversion (Đảo ngữ với Not only)",
+    "ipa": "Not only + trợ V + S + V, but S also + V",
+    "part_of_speech": "Đảo ngữ C1",
+    "meaning_vi": "Nhấn mạnh \"Không những... mà còn...\" bằng cách đảo ngữ vế đầu",
+    "explanation_vi": "Chỉ đảo ngữ ở vế đứng ngay sau Not only; vế but...also giữ trật tự S + V bình thường.",
+    "usage_notes": "Rất ghi điểm khi dùng trong IELTS Writing Task 2.",
+    "examples": [
+      {
+        "en": "Not only does Oxford build vocabulary, but it also sharpens reading.",
+        "vi": "Bộ Oxford không chỉ xây dựng vốn từ mà còn rèn kỹ năng đọc."
+      },
+      {
+        "en": "Not only did we fix the payment link, we also added bank details.",
+        "vi": "Chúng tôi không chỉ sửa link thanh toán mà còn thêm chi tiết ngân hàng."
+      }
+    ]
+  },
+  {
+    "id": "gram_structures_9",
+    "topic_id": "gram_structures",
+    "word": "Only-phrases Inversion (Đảo ngữ với Only)",
+    "ipa": "Only after / Only when / Only by + [cụm/mệnh đề] + trợ V + S + V",
+    "part_of_speech": "Đảo ngữ C1",
+    "meaning_vi": "Nhấn mạnh điều kiện duy nhất (\"Chỉ sau khi / Chỉ bằng cách...\")",
+    "explanation_vi": "Lưu ý cực quan trọng: Đảo ngữ xảy ra ở MỆNH ĐỀ CHÍNH phía sau, KHÔNG đảo ở mệnh đề ngay sau Only when/Only after!",
+    "usage_notes": "Ví dụ: Only when I reloaded DID I see the new chapter.",
+    "examples": [
+      {
+        "en": "Only after clearing old cache did the new chapter appear.",
+        "vi": "Chỉ sau khi xóa bộ nhớ đệm cũ thì chương mới mới hiện ra."
+      },
+      {
+        "en": "Only by practicing daily can you turn passive words active.",
+        "vi": "Chỉ bằng cách luyện tập mỗi ngày bạn mới biến từ thụ động thành chủ động."
+      }
+    ]
+  },
+  {
+    "id": "gram_structures_10",
+    "topic_id": "gram_structures",
+    "word": "Conditional Inversion (Đảo ngữ câu điều kiện)",
+    "ipa": "Should + S + V0 (Loại 1) | Were + S (+ to V0) (Loại 2) | Had + S + V3 (Loại 3)",
+    "part_of_speech": "Đảo ngữ C1",
+    "meaning_vi": "Bỏ \"If\" và đảo Should / Were / Had lên đầu câu để tăng tính trang trọng",
+    "explanation_vi": "Trong phủ định đảo ngữ câu điều kiện, KHÔNG viết tắt shouldn’t/weren’t/hadn’t lên đầu -> phải đặt NOT sau chủ ngữ (Had he not helped...).",
+    "usage_notes": "Gặp rất nhiều trong hợp đồng, thông báo chính sách và đề TOEIC/IELTS.",
+    "examples": [
+      {
+        "en": "Should you need help with deployment, feel free to ask.",
+        "vi": "Nếu bạn cần hỗ trợ triển khai, đừng ngại hỏi nhé."
+      },
+      {
+        "en": "Had we spotted that typo earlier, payment would have worked immediately.",
+        "vi": "Nếu phát hiện lỗi gõ đó sớm hơn, thanh toán đã chạy ngay từ đầu."
+      }
+    ]
+  },
+  {
+    "id": "gram_structures_11",
+    "topic_id": "gram_structures",
+    "word": "So / Such Inversion (Đảo ngữ với So / Such)",
+    "ipa": "So + adj + be + S + that... | Such + be + N + that...",
+    "part_of_speech": "Đảo ngữ C1",
+    "meaning_vi": "Đưa So + tính từ hoặc Such lên đầu câu để nhấn mạnh mức độ dữ dội",
+    "explanation_vi": "Động từ to be được đảo lên trước chủ ngữ đứng sau So/Such.",
+    "usage_notes": "Dùng khi muốn tạo ấn tượng mạnh ở đoạn văn miêu tả.",
+    "examples": [
+      {
+        "en": "So clean was the new interface that users immediately noticed the difference.",
+        "vi": "Giao diện mới gọn đến mức người dùng nhận ra khác biệt ngay lập tức."
+      },
+      {
+        "en": "Such was his dedication that he studied through the whole holiday.",
+        "vi": "Sự tận tâm của anh ấy lớn tới độ anh học xuyên suốt cả kỳ nghỉ."
+      }
+    ]
+  },
+  {
+    "id": "gram_structures_12",
+    "topic_id": "gram_structures",
+    "word": "So do I / Neither do I (Đồng tình khẳng định & phủ định)",
+    "ipa": "So + trợ V + S (cũng thế) | Neither/Nor + trợ V + S (cũng không)",
+    "part_of_speech": "Cấu trúc câu",
+    "meaning_vi": "Bày tỏ sự đồng tình ngắn gọn với câu khẳng định hoặc phủ định trước đó",
+    "explanation_vi": "Hoặc đặt cuối câu: S + trợ V + too (khẳng định) / S + trợ V phủ định + either (phủ định).",
+    "usage_notes": "Động từ mượn phải khớp thì với câu người trước vừa nói.",
+    "examples": [
+      {
+        "en": "I study twenty minutes before bed. — So do I!",
+        "vi": "Tôi học hai mươi phút trước khi ngủ. — Tôi cũng vậy!"
+      },
+      {
+        "en": "She didn’t skip a single review day. — Neither did her brother.",
+        "vi": "Cô ấy không bỏ sót ngày ôn nào. — Em trai cô ấy cũng không."
+      }
+    ]
+  },
+  {
+    "id": "gram_structures_13",
+    "topic_id": "gram_structures",
+    "word": "It takes / Spend time (Tốn bao nhiêu thời gian)",
+    "ipa": "It takes (+ O) + thời gian + to V0 | S + spend + thời gian + V-ing",
+    "part_of_speech": "Cấu trúc câu",
+    "meaning_vi": "Nói mất bao lâu để làm việc gì đó",
+    "explanation_vi": "It takes dùng động từ TO V0. Spend + thời gian/tiền bạc dùng V-ING (hoặc ON + danh từ).",
+    "usage_notes": "Cặp cấu trúc tương đương đổi qua lại cực hay dùng trong viết lại câu.",
+    "examples": [
+      {
+        "en": "It takes only ten minutes to complete a daily word pack.",
+        "vi": "Chỉ mất mười phút để hoàn thành một gói từ vựng mỗi ngày."
+      },
+      {
+        "en": "He spends half an hour reviewing grammar notes every morning.",
+        "vi": "Anh ấy dành nửa tiếng ôn ghi chú ngữ pháp mỗi sáng."
+      }
+    ]
+  },
+  {
+    "id": "gram_structures_14",
+    "topic_id": "gram_structures",
+    "word": "Exclamations (Câu cảm thán)",
+    "ipa": "What + (a/an) + adj + N! | How + adj/adv + S + V!",
+    "part_of_speech": "Cấu trúc câu",
+    "meaning_vi": "Bộc lộ cảm xúc ngạc nhiên, khen ngợi hoặc chê trách",
+    "explanation_vi": "What đi với cụm danh từ (không có a/an nếu là danh từ số nhiều hoặc không đếm được). How đi trực tiếp với tính từ/trạng từ.",
+    "usage_notes": "Nhớ không nhầm lẫn a/an trước danh từ đếm được số ít.",
+    "examples": [
+      {
+        "en": "What a crisp and clean app icon!",
+        "vi": "Biểu tượng ứng dụng thật sắc nét và tinh tế làm sao!"
+      },
+      {
+        "en": "How quickly the flashcards sync across devices!",
+        "vi": "Những thẻ từ đồng bộ giữa các thiết bị nhanh thật đấy!"
+      }
+    ]
+  },
+  {
+    "id": "gram_structures_15",
+    "topic_id": "gram_structures",
+    "word": "Emphatic Do / Does / Did (Trợ động từ nhấn mạnh)",
+    "ipa": "S + do/does/did + V0 (trong câu khẳng định)",
+    "part_of_speech": "Cấu trúc nhấn mạnh",
+    "meaning_vi": "Thêm do/does/did trước động từ thường để nhấn mạnh \"thực sự có...\"",
+    "explanation_vi": "Động từ chính phía sau trả về nguyên mẫu V0.",
+    "usage_notes": "Thường dùng để phản bác nhẹ hoặc khẳng định chắc chắn.",
+    "examples": [
+      {
+        "en": "Daily short sessions do make a noticeable difference over three months.",
+        "vi": "Các buổi học ngắn mỗi ngày thực sự tạo ra khác biệt rõ rệt sau ba tháng."
+      },
+      {
+        "en": "I did check the environment variables before redeploying.",
+        "vi": "Tôi thực sự đã kiểm tra các biến môi trường trước khi deploy lại rồi."
+      }
+    ]
+  },
+  {
+    "id": "gram_structures_16",
+    "topic_id": "gram_structures",
+    "word": "Parallel Structure (Cấu trúc song song)",
+    "ipa": "A, B, and C phải cùng từ loại / cùng dạng động từ",
+    "part_of_speech": "Quy tắc viết chuẩn",
+    "meaning_vi": "Giữ ngữ pháp nhất quán giữa các vế liệt kê hoặc so sánh",
+    "explanation_vi": "Ví dụ: V-ing với V-ing, to-V với to-V, danh từ với danh từ. Đặc biệt chú ý với both...and, not only...but also.",
+    "usage_notes": "Lỗi thiếu song song làm câu viết mất điểm mạch lạc ngay lập tức.",
+    "examples": [
+      {
+        "en": "The app helps you listen clearly, remember longer, and write accurately.",
+        "vi": "Ứng dụng giúp bạn nghe rõ, nhớ lâu hơn và viết chính xác."
+      },
+      {
+        "en": "Clean layouts value clarity, balance, and simplicity.",
+        "vi": "Bố cục gọn gàng đề cao sự rõ ràng, cân đối và tối giản."
+      }
+    ]
+  },
+  {
+    "id": "gram_structures_17",
+    "topic_id": "gram_structures",
+    "word": "Subject-Auxiliary Inversion after Here / There / Place",
+    "ipa": "Here/There + V + S (nếu S là danh từ) | Here/There + S + V (nếu S là đại từ)",
+    "part_of_speech": "Đảo ngữ",
+    "meaning_vi": "Đưa cụm chỉ nơi chốn hoặc Here/There lên đầu câu sinh động",
+    "explanation_vi": "Nếu chủ ngữ là danh từ thì đảo động từ lên trước (Here comes the bus); nếu chủ ngữ là đại từ (it/he/they) thì KHÔNG đảo (Here it is).",
+    "usage_notes": "Hay gặp trong văn kể chuyện và thuyết trình.",
+    "examples": [
+      {
+        "en": "Here is your personalized review list for today.",
+        "vi": "Đây là danh sách ôn tập cá nhân hóa cho hôm nay của bạn."
+      },
+      {
+        "en": "Look over there — here they come now!",
+        "vi": "Nhìn đằng kia kìa — họ đang tới rồi!"
+      }
+    ]
+  },
+  {
+    "id": "gram_structures_18",
+    "topic_id": "gram_structures",
+    "word": "Would you mind / Do you mind (Yêu cầu lịch sự)",
+    "ipa": "Do/Would you mind + V-ing? | Do you mind if I + HTĐ? | Would you mind if I + QKĐ?",
+    "part_of_speech": "Giao tiếp lịch sự",
+    "meaning_vi": "Hỏi xin phép hoặc nhờ vả một cách lịch sự chuẩn mực",
+    "explanation_vi": "Nhớ câu trả lời: Nếu ĐỒNG Ý giúp/cho phép thì trả lời \"No, not at all / No, go ahead\" (Không phiền đâu!).",
+    "usage_notes": "Cẩn thận thì sau if: Do you mind -> V hiện tại; Would you mind -> V2/ed.",
+    "examples": [
+      {
+        "en": "Would you mind turning up the speaker volume slightly?",
+        "vi": "Bạn có phiền tăng âm lượng loa lên một chút không?"
+      },
+      {
+        "en": "Do you mind if I borrow your charger for ten minutes?",
+        "vi": "Bạn có phiền nếu tôi mượn sạc của bạn mười phút không?"
+      }
+    ]
+  },
+  {
+    "id": "gram_structures_19",
+    "topic_id": "gram_structures",
+    "word": "Make / Keep / Find + O + Adj (Tân ngữ + Tính từ)",
+    "ipa": "find / make / keep / consider + it/O + adj (+ to V0)",
+    "part_of_speech": "Cấu trúc câu",
+    "meaning_vi": "Nhận xét hoặc giữ cho ai/vật ở một trạng thái nhất định",
+    "explanation_vi": "Cấu trúc nâng cao cực phổ biến: find it + adj + to V0 (thấy việc làm gì thế nào đó).",
+    "usage_notes": "Không dùng trạng từ ở vị trí bổ ngữ của make/find/keep (find it easy, KHÔNG phải easily).",
+    "examples": [
+      {
+        "en": "Less clutter makes the interface much calmer to browse.",
+        "vi": "Ít chi tiết rối hơn giúp giao diện dễ chịu hơn nhiều khi lướt."
+      },
+      {
+        "en": "I find it convenient to review five words on the train.",
+        "vi": "Tôi thấy việc ôn năm từ trên tàu điện thật thuận tiện."
+      }
+    ]
+  },
+  {
+    "id": "gram_structures_20",
+    "topic_id": "gram_structures",
+    "word": "It is high time / It is about time",
+    "ipa": "It is (high/about) time + S + V2/ed | + for sb + to V0",
+    "part_of_speech": "Cấu trúc câu",
+    "meaning_vi": "Đã đến lúc phải làm gì đó ngay (hơi muộn rồi)",
+    "explanation_vi": "Dù nói về việc cần làm ngay ở hiện tại nhưng động từ chia ở Quá khứ đơn V2/ed để nhấn mạnh tính cấp bách.",
+    "usage_notes": "Nếu dùng to V0 thì phải là for sb to V0.",
+    "examples": [
+      {
+        "en": "It is high time we simplified the home dashboard.",
+        "vi": "Đã đến lúc chúng ta tinh giản lại bảng điều khiển trang chủ rồi."
+      },
+      {
+        "en": "It’s about time for students to start building an Oxford deck.",
+        "vi": "Đã tới lúc học viên bắt đầu xây dựng bộ từ Oxford rồi."
+      }
+    ]
+  },
+  {
+    "id": "gram_structures_21",
+    "topic_id": "gram_structures",
+    "word": "No matter + Wh- (Dù thế nào đi nữa)",
+    "ipa": "No matter how + adj/adv + S + V | No matter what/who + S + V",
+    "part_of_speech": "Cấu trúc nhượng bộ",
+    "meaning_vi": "Nhấn mạnh kết quả không đổi dù hoàn cảnh thế nào",
+    "explanation_vi": "Chú ý thứ tự: No matter HOW + TÍNH TỪ/TRẠNG TỪ + S + V (No matter how hard it is...).",
+    "usage_notes": "Không dùng \"but\" nối giữa hai vế.",
+    "examples": [
+      {
+        "en": "No matter how busy your day is, five words take just two minutes.",
+        "vi": "Dù ngày của bạn bận rộn tới đâu, năm từ chỉ tốn hai phút."
+      },
+      {
+        "en": "No matter what device you use, your progress stays synced.",
+        "vi": "Dù bạn dùng thiết bị nào, tiến độ học của bạn vẫn được đồng bộ."
+      }
+    ]
+  },
+  {
+    "id": "gram_structures_22",
+    "topic_id": "gram_structures",
+    "word": "As if / As though (Như thể là)",
+    "ipa": "S + V + as if / as though + S + V2/ed (trái hiện tại) / had V3 (trái quá khứ)",
+    "part_of_speech": "Cấu trúc so sánh",
+    "meaning_vi": "Miêu tả hành động hoặc trạng thái giả định \"như thể là\"",
+    "explanation_vi": "Nếu điều ví von là thật hoặc có vẻ đúng -> dùng thì bình thường. Nếu mang tính giả định không thật -> lùi thì như câu điều kiện.",
+    "usage_notes": "Động từ to be giả định cũng ưu tiên dùng were.",
+    "examples": [
+      {
+        "en": "The cached app runs as if it were installed natively.",
+        "vi": "Ứng dụng cache chạy mượt như thể được cài đặt gốc vậy."
+      },
+      {
+        "en": "He talked about the codebase as though he had written every line.",
+        "vi": "Anh ta nói về mã nguồn như thể tự mình viết từng dòng."
+      }
+    ]
+  },
+  {
+    "id": "gram_structures_23",
+    "topic_id": "gram_structures",
+    "word": "Whether...or not / Whether to V0",
+    "ipa": "whether + S + V + or not | whether + to V0",
+    "part_of_speech": "Cấu trúc câu",
+    "meaning_vi": "Diễn đạt hai khả năng lựa chọn \"liệu... hay không\"",
+    "explanation_vi": "Khi có \"or not\" đứng ngay sau hoặc khi đi trước \"to V0\", bắt buộc dùng WHETHER (không dùng If!).",
+    "usage_notes": "Cũng dùng whether sau giới từ (depends on whether...).",
+    "examples": [
+      {
+        "en": "Decide whether to focus on Oxford verbs or grammar first.",
+        "vi": "Hãy quyết định xem nên tập trung vào động từ Oxford hay ngữ pháp trước."
+      },
+      {
+        "en": "Your streak grows whether you practice in the morning or at night.",
+        "vi": "Chuỗi ngày học tăng đều dù bạn luyện buổi sáng hay buổi tối."
+      }
+    ]
+  },
+  {
+    "id": "gram_structures_24",
+    "topic_id": "gram_structures",
+    "word": "There is no point (in) + V-ing / It’s no use + V-ing",
+    "ipa": "There is no point (in) + V-ing | It is no good/use + V-ing",
+    "part_of_speech": "Thành ngữ câu",
+    "meaning_vi": "Vô ích, không đáng mất công làm việc gì đó",
+    "explanation_vi": "Luôn dùng V-ing phía sau (không dùng to V0).",
+    "usage_notes": "Đồng nghĩa giao tiếp: What is the point of + V-ing?",
+    "examples": [
+      {
+        "en": "There is no point in memorizing rare words before mastering core verbs.",
+        "vi": "Vô ích khi cố nhớ từ hiếm trước khi thành thạo các động từ cốt lõi."
+      },
+      {
+        "en": "It’s no use worrying about mistakes — review them instead!",
+        "vi": "Lo lắng về lỗi sai chẳng ích gì — hãy ôn lại chúng thì hơn!"
+      }
+    ]
+  },
+  {
+    "id": "gram_structures_25",
+    "topic_id": "gram_structures",
+    "word": "Contrast with While / Whereas",
+    "ipa": "S1 + V1, while/whereas + S2 + V2",
+    "part_of_speech": "Cấu trúc đối chiếu",
+    "meaning_vi": "Đặt hai sự thật đối lập nhau cạnh nhau để so sánh rõ nét",
+    "explanation_vi": "Dùng rất phổ biến trong IELTS Writing Task 1 & 2 để phân tích số liệu hoặc hai quan điểm.",
+    "usage_notes": "Phân biệt while (trong khi: vừa chỉ thời gian vừa chỉ đối lập) và whereas (chỉ dùng đối lập).",
+    "examples": [
+      {
+        "en": "Free users view the first topic, whereas VIP members unlock every chapter.",
+        "vi": "Người dùng miễn phí xem chủ đề đầu, trong khi thành viên VIP mở khóa mọi chương."
+      },
+      {
+        "en": "Daily habits build lasting fluency, while cramming fades within days.",
+        "vi": "Thói quen hằng ngày tạo sự trôi chảy bền vững, còn học nhồi sẽ quên trong vài ngày."
+      }
+    ]
+  },
+  {
+    "id": "gram_structures_26",
+    "topic_id": "gram_structures",
+    "word": "Inversion with May (Lời chúc / Nhượng bộ)",
+    "ipa": "May + S + V0! (Chúc cho...) | Adj + though it may be",
+    "part_of_speech": "Đảo ngữ",
+    "meaning_vi": "Đưa May lên đầu câu để bày tỏ lời chúc trang trọng",
+    "explanation_vi": "Thường gặp ở lời chúc thành công, sức khỏe hoặc văn viết nghi lễ.",
+    "usage_notes": "Cấu trúc không chia ngôi thứ 3 ở động từ chính phía sau.",
+    "examples": [
+      {
+        "en": "May your English journey bring new opportunities this year!",
+        "vi": "Chúc hành trình tiếng Anh của bạn mang lại nhiều cơ hội mới năm nay!"
+      },
+      {
+        "en": "Difficult though it may seem at first, English grammar follows clear patterns.",
+        "vi": "Dù thoạt nhìn có vẻ khó, ngữ pháp tiếng Anh vẫn tuân theo các quy luật rõ ràng."
+      }
+    ]
+  },
+  {
+    "id": "gram_words_prep_1",
+    "topic_id": "gram_words_prep",
+    "word": "Articles: A / An / The / Zero Article (Mạo từ)",
+    "ipa": "a/an (không xác định số ít) | the (đã xác định/duy nhất) | Ø (chung chung)",
+    "part_of_speech": "Mạo từ",
+    "meaning_vi": "Quy tắc chọn đúng mạo từ trước danh từ tiếng Anh",
+    "explanation_vi": "a + phụ âm phát âm (/ə jʊ... -> a university!); an + nguyên âm phát âm (an hour!). the dùng khi đã nhắc trước, so sánh nhất, duy nhất (the sun), nhạc cụ (play the piano). Bỏ mạo từ trước danh từ số nhiều/không đếm được nói chung.",
+    "usage_notes": "Cẩn thận bẫy phát âm âm câm như an honest person, a useful tool.",
+    "examples": [
+      {
+        "en": "Wait for an hour before retrying the verification link.",
+        "vi": "Hãy đợi một giờ trước khi thử lại liên kết xác minh."
+      },
+      {
+        "en": "The interface looks much cleaner after removing redundant badges.",
+        "vi": "Giao diện trông gọn hơn nhiều sau khi bỏ bớt các huy hiệu thừa."
+      }
+    ]
+  },
+  {
+    "id": "gram_words_prep_2",
+    "topic_id": "gram_words_prep",
+    "word": "Countable vs Uncountable Nouns (Danh từ đếm & không đếm được)",
+    "ipa": "furniture, information, advice, equipment, knowledge, feedback -> KHÔNG thêm -s",
+    "part_of_speech": "Danh từ",
+    "meaning_vi": "Nhận biết các danh từ không đếm được hay bị thêm -s nhầm trong tiếng Anh",
+    "explanation_vi": "Những danh từ như advice, information, news, feedback, progress, equipment, luggage, research luôn chia động từ SỐ ÍT và không đi với a/an hay many.",
+    "usage_notes": "Muốn đếm hãy dùng: a piece of advice / two pieces of information.",
+    "examples": [
+      {
+        "en": "The team received helpful feedback on mobile spacing.",
+        "vi": "Nhóm đã nhận được nhiều góp ý hữu ích về khoảng cách di động."
+      },
+      {
+        "en": "Check the news section for the latest exam guidelines.",
+        "vi": "Hãy kiểm tra mục tin tức để xem hướng dẫn thi mới nhất."
+      }
+    ]
+  },
+  {
+    "id": "gram_words_prep_3",
+    "topic_id": "gram_words_prep",
+    "word": "Quantifiers: Much / Many / Few / Little / A lot of",
+    "ipa": "many/few/a few + N đếm số nhiều | much/little/a little + N không đếm được",
+    "part_of_speech": "Lượng từ",
+    "meaning_vi": "Phân biệt lượng từ đi với danh từ đếm được hay không đếm được và sắc thái đủ/thiếu",
+    "explanation_vi": "a few / a little = có một ít (tích cực, đủ dùng). few / little = rất ít, hầu như không đủ (tiêu cực). a lot of / lots of / plenty of dùng được cho cả hai.",
+    "usage_notes": "Several và both chỉ đi với danh từ đếm được số nhiều.",
+    "examples": [
+      {
+        "en": "Just a few minutes each morning keeps your memory sharp.",
+        "vi": "Chỉ vài phút mỗi sáng cũng giúp trí nhớ của bạn sắc bén."
+      },
+      {
+        "en": "There is little room for cluttered icons on a small header.",
+        "vi": "Có rất ít chỗ cho các biểu tượng rườm rà trên một tiêu đề nhỏ."
+      }
+    ]
+  },
+  {
+    "id": "gram_words_prep_4",
+    "topic_id": "gram_words_prep",
+    "word": "Some vs Any / Each vs Every",
+    "ipa": "some (khẳng định, mời/đề nghị) | any (phủ định, nghi vấn, bất kỳ)",
+    "part_of_speech": "Lượng từ",
+    "meaning_vi": "Dùng đúng some/any và phân biệt each (từng cá thể) với every (toàn bộ)",
+    "explanation_vi": "Trong lời mời hoặc yêu cầu lịch sự vẫn dùng SOME (\"Would you like some tea?\"). Any trong câu khẳng định mang nghĩa \"bất kỳ cái nào cũng được\". Each dùng được cho nhóm 2 vật và dùng được \"each of\"; Every chỉ từ 3 vật trở lên và KHÔNG dùng \"every of\".",
+    "usage_notes": "Both Some và Any đều đi với danh từ số nhiều hoặc không đếm được.",
+    "examples": [
+      {
+        "en": "Would you like some grammar examples to practice right now?",
+        "vi": "Bạn có muốn xem một vài ví dụ ngữ pháp để luyện ngay không?"
+      },
+      {
+        "en": "Each chapter gives free users up to one hundred starter words.",
+        "vi": "Mỗi chương đều tặng người dùng miễn phí tối đa một trăm từ khởi đầu."
+      }
+    ]
+  },
+  {
+    "id": "gram_words_prep_5",
+    "topic_id": "gram_words_prep",
+    "word": "Prepositions of Time: At / On / In",
+    "ipa": "AT (giờ cụ thể) | ON (ngày, thứ) | IN (tháng, năm, mùa, buổi)",
+    "part_of_speech": "Giới từ",
+    "meaning_vi": "Cách dùng bộ ba giới từ thời gian cơ bản nhất",
+    "explanation_vi": "AT: at 7 AM, at noon, at midnight, at the moment, at weekend (Anh-Anh). ON: on Monday, on May 12th, on Friday evening. IN: in 2026, in summer, in the morning, in ten minutes (sau 10 phút nữa).",
+    "usage_notes": "Không dùng at/on/in trước this, next, last, every.",
+    "examples": [
+      {
+        "en": "The scheduled job runs on Monday at 8:00 AM sharp.",
+        "vi": "Tác vụ tự động chạy vào thứ Hai lúc đúng 8:00 sáng."
+      },
+      {
+        "en": "You can finish this short lesson in five minutes.",
+        "vi": "Bạn có thể hoàn thành bài học ngắn này trong vòng năm phút."
+      }
+    ]
+  },
+  {
+    "id": "gram_words_prep_6",
+    "topic_id": "gram_words_prep",
+    "word": "For vs Since vs During (Khoảng & Mốc thời gian)",
+    "ipa": "for + khoảng thời gian | since + mốc quá khứ | during + danh từ sự kiện",
+    "part_of_speech": "Giới từ",
+    "meaning_vi": "Phân biệt chính xác for, since và during khi chỉ thời lượng",
+    "explanation_vi": "for 3 days (khoảng 3 ngày); since 2022 / since I moved here (kể từ mốc); during the meeting / during the holiday (trong suốt khoảng diễn ra sự kiện — sau during KHÔNG bao giờ là con số giờ/ngày!).",
+    "usage_notes": "Sai: during two hours -> Đúng: for two hours.",
+    "examples": [
+      {
+        "en": "We have tested offline caching for several weeks.",
+        "vi": "Chúng tôi đã kiểm thử bộ nhớ đệm ngoại tuyến suốt vài tuần."
+      },
+      {
+        "en": "Notifications stay muted during focused study sessions.",
+        "vi": "Thông báo được tắt tiếng trong suốt các buổi học tập trung."
+      }
+    ]
+  },
+  {
+    "id": "gram_words_prep_7",
+    "topic_id": "gram_words_prep",
+    "word": "By vs Until (Trước hạn vs Kéo dài tới khi)",
+    "ipa": "by + mốc (hoàn tất trước lúc đó) | until + mốc (kéo dài liên tục tới lúc đó)",
+    "part_of_speech": "Giới từ",
+    "meaning_vi": "Phân biệt thời hạn hoàn thành (by) và hành động kéo dài liên tục (until)",
+    "explanation_vi": "Submit the form by Friday = nộp trước hoặc chậm nhất thứ Sáu. Wait until Friday = tiếp tục chờ suốt cho tới thứ Sáu mới dừng.",
+    "usage_notes": "Rất hay xuất hiện trong email công việc và bài thi TOEIC.",
+    "examples": [
+      {
+        "en": "Please submit your feedback by 5 PM tomorrow.",
+        "vi": "Vui lòng gửi góp ý của bạn chậm nhất trước 5 giờ chiều mai."
+      },
+      {
+        "en": "Free chapters stay accessible until you decide to unlock VIP.",
+        "vi": "Các mục miễn phí vẫn truy cập được cho tới khi bạn quyết định mở VIP."
+      }
+    ]
+  },
+  {
+    "id": "gram_words_prep_8",
+    "topic_id": "gram_words_prep",
+    "word": "Prepositions of Place: At / On / In",
+    "ipa": "AT (điểm cụ thể) | ON (bề mặt, tầng, đường) | IN (không gian khép kín, thành phố, nước)",
+    "part_of_speech": "Giới từ",
+    "meaning_vi": "Chọn giới từ vị trí chuẩn xác theo không gian",
+    "explanation_vi": "AT: at the bus stop, at the entrance, at home/work. ON: on the screen, on page 5, on the second floor. IN: in Vietnam, in a folder, in the corner of a room (nhưng on the corner of the street).",
+    "usage_notes": "Chú ý: arrive IN (thành phố/quốc gia) vs arrive AT (địa điểm nhỏ như sân bay, nhà ga).",
+    "examples": [
+      {
+        "en": "Tap the word card on your lock screen to see full details.",
+        "vi": "Chạm vào thẻ từ trên màn hình khóa để xem đầy đủ chi tiết."
+      },
+      {
+        "en": "All study notes are saved safely in your browser storage.",
+        "vi": "Mọi ghi chú học tập được lưu an toàn trong bộ nhớ trình duyệt."
+      }
+    ]
+  },
+  {
+    "id": "gram_words_prep_9",
+    "topic_id": "gram_words_prep",
+    "word": "Between vs Among",
+    "ipa": "between + 2 đối tượng (hoặc các mốc tách biệt) | among + nhóm >= 3 đối tượng",
+    "part_of_speech": "Giới từ",
+    "meaning_vi": "Phân biệt vị trí hoặc sự chia sẻ giữa hai bên với nhiều bên",
+    "explanation_vi": "Between dùng cho hai người/vật hoặc danh sách nêu rõ từng tên riêng (between Vietnam, Thailand, and Laos). Among dùng cho đám đông hoặc nhóm chung số nhiều từ 3 trở lên.",
+    "usage_notes": "Dùng \"between A and B\", KHÔNG dùng \"between A to B\"!",
+    "examples": [
+      {
+        "en": "Choose between monthly flexibility and a lifetime one-time plan.",
+        "vi": "Chọn giữa gói tháng linh hoạt hoặc gói trọn đời trả một lần."
+      },
+      {
+        "en": "This Oxford guide is popular among university students.",
+        "vi": "Tài liệu Oxford này rất phổ biến trong giới sinh viên đại học."
+      }
+    ]
+  },
+  {
+    "id": "gram_words_prep_10",
+    "topic_id": "gram_words_prep",
+    "word": "Adjectives Ending in -ed vs -ing",
+    "ipa": "-ed (cảm xúc của người) | -ing (tính chất gây ra cảm giác đó)",
+    "part_of_speech": "Tính từ",
+    "meaning_vi": "Phân biệt cặp tính từ đuôi -ed và -ing như bored/boring, interested/interesting",
+    "explanation_vi": "Tính từ -ed mô tả tâm trạng con người/động vật bị tác động (I feel motivated). Tính từ -ing mô tả bản chất sự vật/con người tạo ra cảm giác cho người khác (a motivating lesson).",
+    "usage_notes": "Sai phổ biến: \"I am boring\" (Tôi nhàm chán) thay vì \"I am bored\" (Tôi thấy chán).",
+    "examples": [
+      {
+        "en": "Learners feel encouraged when they see clear daily progress.",
+        "vi": "Người học cảm thấy có động lực khi thấy tiến bộ rõ rệt mỗi ngày."
+      },
+      {
+        "en": "This interactive quiz is surprisingly engaging.",
+        "vi": "Bài trắc nghiệm tương tác này cuốn hút một cách bất ngờ."
+      }
+    ]
+  },
+  {
+    "id": "gram_words_prep_11",
+    "topic_id": "gram_words_prep",
+    "word": "Order of Adjectives (Trật tự tính từ OSASCOMP)",
+    "ipa": "Opinion - Size - Age - Shape - Color - Origin - Material - Purpose + N",
+    "part_of_speech": "Tính từ",
+    "meaning_vi": "Sắp xếp nhiều tính từ đứng trước danh từ theo đúng chuẩn tự nhiên",
+    "explanation_vi": "Quy tắc nhớ nhanh O-S-A-S-C-O-M-P: Quan điểm -> Kích thước -> Tuổi tác -> Hình dáng -> Màu sắc -> Nguồn gốc -> Chất liệu -> Mục đích.",
+    "usage_notes": "Ví dụ: a sleek small modern aqua app icon (Opinion -> Size -> Age -> Color).",
+    "examples": [
+      {
+        "en": "We designed a sleek minimal dark aqua app icon.",
+        "vi": "Chúng tôi đã thiết kế biểu tượng ứng dụng tối giản màu xanh aqua đậm."
+      },
+      {
+        "en": "She bought a sturdy small German leather notebook.",
+        "vi": "Cô ấy mua một cuốn sổ tay da nhỏ bền đẹp của Đức."
+      }
+    ]
+  },
+  {
+    "id": "gram_words_prep_12",
+    "topic_id": "gram_words_prep",
+    "word": "Adjectives vs Adverbs (Tính từ và Trạng từ)",
+    "ipa": "Linking verbs (be, seem, look, feel, become) + Adj | Action verbs + Adv",
+    "part_of_speech": "Từ loại",
+    "meaning_vi": "Dùng đúng tính từ sau động từ nối và trạng từ bổ nghĩa cho động từ thường",
+    "explanation_vi": "Các động từ nối cảm giác look, sound, smell, taste, feel, seem, appear, remain đi trực tiếp với TÍNH TỪ (The layout looks clean — không dùng cleanly).",
+    "usage_notes": "Một số trạng từ đặc biệt giữ nguyên hình thức với tính từ: fast, hard, late, early. Hardly = hầu như không (khác nghĩa với hard = chăm chỉ)!",
+    "examples": [
+      {
+        "en": "The updated header feels calm and looks clean on mobile.",
+        "vi": "Phần đầu trang mới mang lại cảm giác dịu mắt và gọn trên di động."
+      },
+      {
+        "en": "She studied hard and spoke confidently during the interview.",
+        "vi": "Cô ấy học chăm chỉ và trả lời tự tin suốt buổi phỏng vấn."
+      }
+    ]
+  },
+  {
+    "id": "gram_words_prep_13",
+    "topic_id": "gram_words_prep",
+    "word": "Good vs Well",
+    "ipa": "good (tính từ: giỏi, tốt) | well (trạng từ: tốt, giỏi; tính từ: khỏe mạnh)",
+    "part_of_speech": "Từ loại",
+    "meaning_vi": "Phân biệt cặp từ dễ nhầm nhất good (adj) và well (adv/adj)",
+    "explanation_vi": "Đứng trước danh từ hoặc sau be/look/taste để khen chất lượng -> dùng GOOD. Bổ nghĩa cho động từ thường (work, speak, sleep, perform) -> dùng WELL. Khi hỏi sức khỏe (\"I am well\") -> well là tính từ nghĩa là khỏe.",
+    "usage_notes": "Nâng cao: well-known, well-designed là tính từ ghép với well.",
+    "examples": [
+      {
+        "en": "Consistency is a good habit for retaining grammar rules.",
+        "vi": "Kiên trì là một thói quen tốt để ghi nhớ quy tắc ngữ pháp."
+      },
+      {
+        "en": "Everything works well after deploying the environment keys.",
+        "vi": "Mọi thứ vận hành trơn tru sau khi cấu hình các biến môi trường."
+      }
+    ]
+  },
+  {
+    "id": "gram_words_prep_14",
+    "topic_id": "gram_words_prep",
+    "word": "Coordinating Conjunctions (FANBOYS)",
+    "ipa": "For, And, Nor, But, Or, Yet, So nối 2 mệnh đề độc lập",
+    "part_of_speech": "Liên từ",
+    "meaning_vi": "Bộ 7 liên từ kết hợp nối các từ, cụm từ hoặc hai mệnh đề ngang hàng",
+    "explanation_vi": "Khi nối hai mệnh đề hoàn chỉnh S + V, luôn đặt dấu phẩy TRƯỚC FANBOYS (..., but ... / ..., so ...).",
+    "usage_notes": "Yet (= nhưng vậy mà) mang sắc thái bất ngờ hơn But.",
+    "examples": [
+      {
+        "en": "The design is minimal, yet it includes every essential tool.",
+        "vi": "Thiết kế tối giản, vậy mà vẫn chứa đầy đủ mọi công cụ thiết yếu."
+      },
+      {
+        "en": "Free users hit the chapter cap, so they can preview before upgrading.",
+        "vi": "Người dùng miễn phí chạm giới hạn chương, vì vậy họ có thể học thử trước khi nâng cấp."
+      }
+    ]
+  },
+  {
+    "id": "gram_words_prep_15",
+    "topic_id": "gram_words_prep",
+    "word": "Subordinating Conjunctions vs Conjunctive Adverbs",
+    "ipa": "Although/Because (nối thẳng 2 vế) vs However/Therefore (thường sau chấm hoặc chấm phẩy)",
+    "part_of_speech": "Liên từ",
+    "meaning_vi": "Tránh lỗi nối sai hai câu bằng dấu phẩy với However/Therefore (Comma Splice)",
+    "explanation_vi": "HOWEVER, THEREFORE, MOREOVER, NEVERTHELESS là trạng từ liên kết — bắt buộc đứng sau dấu chấm (.) hoặc chấm phẩy (;) và có dấu phẩy (,) theo sau: \"; however, ...\".",
+    "usage_notes": "Không viết \"It rained, therefore we stayed\" -> phải dùng \"; therefore, \" hoặc \", so \".",
+    "examples": [
+      {
+        "en": "Tests check syntax; however, real device testing reveals visual spacing.",
+        "vi": "Bài test kiểm tra cú pháp; tuy nhiên test trên máy thật mới lộ lỗi khoảng cách."
+      },
+      {
+        "en": "Therefore, we removed crowded badges from the top bar.",
+        "vi": "Do đó, chúng tôi đã gỡ bỏ các huy hiệu dày đặc khỏi thanh trên cùng."
+      }
+    ]
+  },
+  {
+    "id": "gram_words_prep_16",
+    "topic_id": "gram_words_prep",
+    "word": "Correlative Conjunctions (Cặp liên từ tương quan)",
+    "ipa": "both...and | either...or | neither...nor | not only...but also",
+    "part_of_speech": "Liên từ",
+    "meaning_vi": "Các cặp từ nối luôn đi kèm cố định và đòi hỏi cấu trúc song song",
+    "explanation_vi": "Chú ý hai vế sau mỗi từ trong cặp phải cùng loại ngữ pháp (cùng N, cùng Adj, hoặc cùng V).",
+    "usage_notes": "Không trộn lẫn cặp (ví dụ sai: neither A or B -> đúng: neither A nor B).",
+    "examples": [
+      {
+        "en": "You can study both core vocabulary and practical grammar here.",
+        "vi": "Bạn có thể học cả từ vựng cốt lõi lẫn ngữ pháp thực dụng tại đây."
+      },
+      {
+        "en": "The card shows not only the English term but also its IPA.",
+        "vi": "Thẻ từ hiển thị không chỉ từ tiếng Anh mà còn cả phiên âm IPA."
+      }
+    ]
+  },
+  {
+    "id": "gram_words_prep_17",
+    "topic_id": "gram_words_prep",
+    "word": "Common Prepositional Collocations (Tính từ + Giới từ)",
+    "ipa": "interested IN, good AT, aware OF, responsible FOR, famous FOR, similar TO",
+    "part_of_speech": "Giới từ",
+    "meaning_vi": "Nhóm cụm tính từ đi kèm giới từ cố định bắt buộc phải nhớ",
+    "explanation_vi": "Một số cụm hay thi: dependent ON, proud OF, worried ABOUT, keen ON, tired OF (chán), capable OF, eligible FOR, compatible WITH.",
+    "usage_notes": "Sau tất cả giới từ này nếu là động từ đều chia V-ing!",
+    "examples": [
+      {
+        "en": "Keep your app compatible with offline mobile browsers.",
+        "vi": "Giữ cho ứng dụng của bạn tương thích với trình duyệt di động ngoại tuyến."
+      },
+      {
+        "en": "Are you aware of how spaced repetition schedules your reviews?",
+        "vi": "Bạn có biết cách lặp lại ngắt quãng lên lịch ôn tập cho bạn không?"
+      }
+    ]
+  },
+  {
+    "id": "gram_words_prep_18",
+    "topic_id": "gram_words_prep",
+    "word": "Make vs Do (Cụm động từ cố định)",
+    "ipa": "DO (công việc, hành động chung: do homework/research) | MAKE (tạo ra, quyết định: make a mistake/plan/effort)",
+    "part_of_speech": "Collocations",
+    "meaning_vi": "Phân biệt nhóm cụm từ cố định đi với DO và MAKE",
+    "explanation_vi": "DO: do business, do your best, do exercise, do a favor, do research. MAKE: make progress, make a decision, make a choice, make sense, make sure, make an effort.",
+    "usage_notes": "Không dịch từng chữ từ tiếng Việt sang (\"làm lỗi\" là make a mistake, không dùng do!).",
+    "examples": [
+      {
+        "en": "Making mistakes is normal as long as you review them.",
+        "vi": "Mắc lỗi là bình thường miễn là bạn ôn tập lại chúng."
+      },
+      {
+        "en": "She always does her best to keep a daily streak.",
+        "vi": "Cô ấy luôn cố gắng hết sức để duy trì chuỗi học mỗi ngày."
+      }
+    ]
+  },
+  {
+    "id": "gram_words_prep_19",
+    "topic_id": "gram_words_prep",
+    "word": "Phrasal Verbs: Look / Turn / Take / Put",
+    "ipa": "look up (tra cứu), look forward to (mong đợi), turn on/off, take off, put off (hoãn)",
+    "part_of_speech": "Cụm động từ",
+    "meaning_vi": "Các cụm động từ thông dụng nhất trong Oxford 3000 & giao tiếp",
+    "explanation_vi": "Lưu ý cụm động từ có thể tách tân ngữ (turn it off — đại từ bắt buộc đặt GIỮA!) hoặc không tách (look after someone).",
+    "usage_notes": "Look forward to + V-ing (to ở đây là giới từ!).",
+    "examples": [
+      {
+        "en": "Look up unfamiliar words instantly with the online search bar.",
+        "vi": "Tra cứu từ lạ ngay lập tức bằng thanh tìm kiếm trực tuyến."
+      },
+      {
+        "en": "Do not put off your five-minute review until midnight.",
+        "vi": "Đừng trì hoãn năm phút ôn tập của bạn tới tận nửa đêm."
+      }
+    ]
+  },
+  {
+    "id": "gram_words_prep_20",
+    "topic_id": "gram_words_prep",
+    "word": "Another / Other / Others / The other",
+    "ipa": "another + N ít | other + N nhiều/kđ | others (đại từ số nhiều) | the other(s) (phần còn lại)",
+    "part_of_speech": "Từ chỉ định",
+    "meaning_vi": "Phân biệt chính xác bộ tứ hay nhầm nhất trong đề trắc nghiệm ngữ pháp",
+    "explanation_vi": "another = một cái nữa (chưa xác định, số ít). other + N nhiều = những cái khác. others = other + N nhiều (đứng một mình). the other = cái cuối cùng còn lại trong 2 cái; the others = toàn bộ số còn lại đã xác định.",
+    "usage_notes": "Tuyệt đối không viết \"others students\" -> phải là \"other students\"!",
+    "examples": [
+      {
+        "en": "Practice one grammar rule now and try another topic tomorrow.",
+        "vi": "Luyện một quy tắc ngữ pháp ngay bây giờ và thử chủ đề khác vào ngày mai."
+      },
+      {
+        "en": "Two themes are unlocked, while the other chapters require VIP.",
+        "vi": "Hai chủ đề đang được mở, trong khi các chương còn lại cần tài khoản VIP."
+      }
+    ]
+  },
+  {
+    "id": "gram_words_prep_21",
+    "topic_id": "gram_words_prep",
+    "word": "Word Formation (Cấu tạo từ: Danh - Động - Tính - Trạng)",
+    "ipa": "-tion/-ment/-ness (N) | -ize/-ify/-en (V) | -able/-ive/-al/-ful (Adj) | -ly (Adv)",
+    "part_of_speech": "Từ loại",
+    "meaning_vi": "Nhận diện từ loại qua hậu tố để điền đúng vị trí trong câu TOEIC/IELTS",
+    "explanation_vi": "Vị trí: Trước N là Adj; giữa trợ V và V chính là Adv; sau mạo từ/sở hữu cách là Cụm danh từ; sau be/become là Adj hoặc N.",
+    "usage_notes": "Chú ý ngoại lệ đuôi -ly nhưng là TÍNH TỪ: friendly, lovely, daily, costly, likely.",
+    "examples": [
+      {
+        "en": "Choose a reliable (adj) resource to learn consistently (adv).",
+        "vi": "Chọn một nguồn tài liệu đáng tin cậy để học đều đặn."
+      },
+      {
+        "en": "Regular repetition builds long-term fluency (n).",
+        "vi": "Lặp lại thường xuyên xây dựng sự trôi chảy lâu dài."
+      }
+    ]
+  },
+  {
+    "id": "gram_words_prep_22",
+    "topic_id": "gram_words_prep",
+    "word": "So vs Too / Very vs Too",
+    "ipa": "very + adj (rất, mức trung tính) | too + adj (quá mức gây bất tiện)",
+    "part_of_speech": "Trạng từ",
+    "meaning_vi": "Phân biệt very (khen/tả mức cao) với too (tiêu cực: quá mức chịu đựng)",
+    "explanation_vi": "Người học Việt hay nhầm \"too good\" thành \"rất tốt\" — trong chuẩn ngữ pháp, \"too\" thường mang nghĩa tiêu cực vượt ngưỡng (\"quá... đến mức hỏng/không thể\").",
+    "usage_notes": "Muốn khen \"rất đẹp\" dùng very clean / really crisp thay vì too!",
+    "examples": [
+      {
+        "en": "The mobile screen is very clear today.",
+        "vi": "Màn hình điện thoại hôm nay rất rõ nét."
+      },
+      {
+        "en": "Wait — that button label was too long for one line.",
+        "vi": "Khoan — nhãn nút bấm đó quá dài so với một dòng."
+      }
+    ]
+  },
+  {
+    "id": "gram_words_prep_23",
+    "topic_id": "gram_words_prep",
+    "word": "Almost vs Most vs Mostly",
+    "ipa": "almost + adj/all/every/never (gần như) | most + N (đa số) | mostly (chủ yếu là)",
+    "part_of_speech": "Từ dễ nhầm",
+    "meaning_vi": "Phân biệt bộ ba trạng từ/từ hạn định hay sai trong bài viết",
+    "explanation_vi": "Không viết \"almost people\" -> phải dùng \"most people\" hoặc \"almost all people\". Mostly trả lời cho câu hỏi \"chủ yếu ở đâu/cái gì\".",
+    "usage_notes": "Mẹo: almost = nearly (trạng từ bổ cho con số/từ tuyệt đối).",
+    "examples": [
+      {
+        "en": "Most learners prefer short sessions over long lectures.",
+        "vi": "Đa số người học thích các buổi ngắn hơn bài giảng dài dòng."
+      },
+      {
+        "en": "These examples are mostly drawn from workplace situations.",
+        "vi": "Các ví dụ này chủ yếu được rút ra từ tình huống công sở."
+      }
+    ]
+  },
+  {
+    "id": "gram_words_prep_24",
+    "topic_id": "gram_words_prep",
+    "word": "Raise vs Rise / Lay vs Lie",
+    "ipa": "raise/lay + O (ngoại động từ có tân ngữ) | rise/lie (nội động từ tự xảy ra)",
+    "part_of_speech": "Động từ dễ nhầm",
+    "meaning_vi": "Phân biệt cặp động từ có tân ngữ và không có tân ngữ",
+    "explanation_vi": "You raise your hand (tác động lên O); The sun rises (tự mọc, không có O). Lay - laid - laid (đặt để + O); Lie - lay - lain (nằm, tự diễn ra); Lie - lied - lied (nói dối).",
+    "usage_notes": "Rất hay gặp trong câu trắc nghiệm từ vựng - ngữ pháp TOEIC.",
+    "examples": [
+      {
+        "en": "Clear visuals raise user engagement immediately.",
+        "vi": "Hình ảnh rõ ràng nâng mức độ tương tác người dùng ngay lập tức."
+      },
+      {
+        "en": "Vocabulary retention rises when you review words in context.",
+        "vi": "Khả năng nhớ từ tăng lên khi bạn ôn từ theo ngữ cảnh."
+      }
+    ]
+  },
+  {
+    "id": "gram_words_prep_25",
+    "topic_id": "gram_words_prep",
+    "word": "Prepositions after Verbs (Động từ + Giới từ cố định)",
+    "ipa": "depend ON, focus ON, consist OF, rely ON, apply FOR, participate IN, apologize FOR",
+    "part_of_speech": "Giới từ",
+    "meaning_vi": "Nhớ nhanh nhóm động từ luôn đòi hỏi giới từ cố định đi kèm",
+    "explanation_vi": "Cẩn thận các động từ KHÔNG cần giới từ trong tiếng Anh dù tiếng Việt có chữ \"với/về\": discuss (thảo luận về), enter (vào), marry (cưới với), emphasize (nhấn mạnh vào), approach (tiếp cận).",
+    "usage_notes": "Sai phổ biến: discuss about -> Đúng: discuss + topic.",
+    "examples": [
+      {
+        "en": "Success depends on steady daily effort rather than luck.",
+        "vi": "Thành công phụ thuộc vào nỗ lực đều đặn mỗi ngày hơn là may mắn."
+      },
+      {
+        "en": "Let’s discuss the grammar layout right now.",
+        "vi": "Hãy cùng thảo luận về bố cục ngữ pháp ngay bây giờ."
+      }
+    ]
+  },
+  {
+    "id": "gram_words_prep_26",
+    "topic_id": "gram_words_prep",
+    "word": "Zero vs Plural Verb with Collective & Special Nouns",
+    "ipa": "news/physics/mathematics/economics -> số ít | police/people/cattle -> số nhiều",
+    "part_of_speech": "Quy tắc danh từ",
+    "meaning_vi": "Nhận diện danh từ tận cùng -s nhưng chia số ít và ngược lại",
+    "explanation_vi": "Môn học và tên bệnh đuôi -s (physics, economics, news) dùng động từ SỐ ÍT. Còn police, people, cattle tuy không có -s vẫn luôn chia SỐ NHIỀU.",
+    "usage_notes": "Còn team/family/staff có thể ít (xem như một đơn vị) hoặc nhiều (nhấn mạnh từng thành viên).",
+    "examples": [
+      {
+        "en": "The news about the Oxford update is exciting.",
+        "vi": "Tin tức về bản cập nhật Oxford thật phấn khích."
+      },
+      {
+        "en": "The local police are directing traffic near the station.",
+        "vi": "Cảnh sát địa phương đang điều phối giao thông gần nhà ga."
+      }
+    ]
   }
 ]

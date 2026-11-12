@@ -90,7 +90,6 @@ class AppController {
   async init() {
     this.registerServiceWorker();
     this.bindPWAInstall();
-    this.bindNetworkStatus();
     await this.loadData();
     this.bindNavigation();
     this.bindApiLookup();
@@ -122,6 +121,13 @@ class AppController {
   }
 
   registerServiceWorker() {
+    if (typeof window !== 'undefined' && 'caches' in window) {
+      caches.keys().then(keys => {
+        keys
+          .filter(k => k.startsWith('english-pwa-cache-') && k !== 'english-pwa-cache-v20')
+          .forEach(oldKey => caches.delete(oldKey));
+      }).catch(() => {});
+    }
     if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
       let refreshing = false;
       navigator.serviceWorker.addEventListener('controllerchange', () => {
@@ -147,24 +153,7 @@ class AppController {
   }
 
   bindNetworkStatus() {
-    const updateBadge = () => {
-      const badge = document.getElementById('network-status-badge');
-      if (!badge) return;
-      const online = VocabApiService.isOnline();
-      if (online) {
-        badge.textContent = '● On';
-        badge.title = 'Trực tuyến (Online)';
-        badge.className = 'px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap shrink-0';
-      } else {
-        badge.textContent = '● Off';
-        badge.title = 'Ngoại tuyến (Offline)';
-        badge.className = 'px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200 whitespace-nowrap shrink-0';
-      }
-    };
-
-    updateBadge();
-    window.addEventListener('online', updateBadge);
-    window.addEventListener('offline', updateBadge);
+    // Kept as no-op hook for backward compatibility
   }
 
   bindPWAInstall() {
@@ -198,8 +187,8 @@ class AppController {
   async loadData() {
     try {
       const [topicsRes, vocabRes] = await Promise.all([
-        fetch('./data/topics.json'),
-        fetch('./data/vocabularies.json')
+        fetch('./data/topics.json', { cache: 'no-cache' }),
+        fetch('./data/vocabularies.json', { cache: 'no-cache' })
       ]);
       this.topics = await topicsRes.json();
       this.vocabularies = await vocabRes.json();
@@ -328,11 +317,11 @@ class AppController {
 
     const totalWordsBadge = document.getElementById('total-words-badge');
     if (totalWordsBadge) {
-      totalWordsBadge.textContent = `${this.vocabularies.length.toLocaleString('vi-VN')} từ vựng`;
+      totalWordsBadge.textContent = `${this.vocabularies.length.toLocaleString('vi-VN')} mục`;
     }
     const vipDescEl = document.getElementById('home-vip-desc');
     if (vipDescEl) {
-      vipDescEl.textContent = `${this.vocabularies.length.toLocaleString('vi-VN')} từ Oxford, TOEIC, IELTS & Màn hình khóa`;
+      vipDescEl.textContent = `${this.vocabularies.length.toLocaleString('vi-VN')} từ Oxford, TOEIC, IELTS, Ngữ pháp & Màn hình khóa`;
     }
 
     const notesCountBadge = document.getElementById('home-notes-count');
@@ -373,7 +362,7 @@ class AppController {
 
     if (sectionTitle) {
       sectionTitle.textContent = parentTopic
-        ? `${parentTopic.icon} ${parentTopic.title_vi} (${visibleTopics.length} chủ đề)`
+        ? `${parentTopic.title_vi} (${visibleTopics.length})`
         : `${visibleTopics.length} Chủ đề & Lộ trình`;
     }
 
@@ -402,55 +391,51 @@ class AppController {
         ? 'col-span-2 '
         : '';
       const groupHighlightClass = topic.is_group
-        ? 'bg-gradient-to-br from-white to-brand-50/60 border-brand-200 hover:border-brand-400'
-        : 'bg-white border-slate-100 hover:border-slate-200';
-      card.className = `${spanClass}${groupHighlightClass} rounded-2xl p-3.5 border shadow-xs hover:shadow-md active:scale-98 transition cursor-pointer flex flex-col justify-between`;
+        ? 'bg-slate-50/90 hover:bg-slate-100/80'
+        : 'bg-white hover:bg-slate-50/80';
+      card.className = `${spanClass}${groupHighlightClass} rounded-2xl p-3.5 shadow-xs active:scale-98 transition cursor-pointer flex flex-col justify-between`;
 
       const badgeText = topic.is_group
-        ? `${childTopics.length} chủ đề • ${totalInTopic} từ`
-        : `${totalInTopic} từ`;
+        ? `${childTopics.length} phần • ${totalInTopic.toLocaleString('vi-VN')}`
+        : `${totalInTopic}`;
       const badgeClass = topic.is_group
-        ? 'bg-brand-100 text-brand-700'
+        ? 'bg-slate-200/70 text-slate-700'
         : 'bg-slate-100 text-slate-600';
 
-      // LUẬT FREEMIUM BẢO MẬT:
-      // Miễn phí: Chỉ mở 1 chủ đề đầu tiên của mỗi chương, mỗi chương tối đa 100 từ
       let isTopicLocked = false;
-      let limitNotice = '';
-
-      if (!this.isVipUser()) {
-        if (!topic.is_group) {
-          // Tìm xem đây có phải là chủ đề con đầu tiên trong nhóm cha không
-          const siblings = this.topics.filter(t => t.parent_id === topic.parent_id && !t.is_group);
-          const isFirstSibling = siblings.length > 0 && siblings[0].id === topic.id;
-          if (!isFirstSibling) {
-            isTopicLocked = true;
-          }
+      if (!this.isVipUser() && !topic.is_group) {
+        const siblings = this.topics.filter(t => t.parent_id === topic.parent_id && !t.is_group);
+        const isFirstSibling = siblings.length > 0 && siblings[0].id === topic.id;
+        if (!isFirstSibling) {
+          isTopicLocked = true;
         }
       }
 
-      const lockBadge = isTopicLocked 
-        ? '<span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">🔒 VIP</span>' 
+      const lockBadge = isTopicLocked
+        ? '<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-600">VIP</span>'
         : '';
+      const categoryTag = topic.is_group
+        ? (topic.id === 'oxford' ? 'OXFORD' : topic.id === 'grammar' ? 'NGỮ PHÁP' : topic.id === 'common' ? 'PHỔ THÔNG' : topic.id.toUpperCase())
+        : (topic.title_en || 'TOPIC').split(/[\s,&]+/)[0].toUpperCase();
 
       card.innerHTML = `
         <div class="space-y-1.5">
           <div class="flex items-center justify-between gap-1">
-            <span class="text-2xl">${topic.icon}</span>
+            <span class="text-[10px] font-bold tracking-wide text-brand-600 uppercase">${categoryTag}</span>
             <div class="flex items-center gap-1">
               ${lockBadge}
-              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md ${badgeClass} text-right">${badgeText}</span>
+              <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md ${badgeClass}">${badgeText}</span>
             </div>
           </div>
           <h4 class="text-xs font-bold text-slate-900 leading-snug">${topic.title_vi}</h4>
           <p class="text-[10px] text-slate-400 line-clamp-1">${topic.title_en}</p>
         </div>
-        <div class="mt-3 pt-2 border-t border-slate-50">
-          <div class="flex items-center justify-between text-[10px] font-semibold text-slate-500 mb-1">
-            <span>${topic.is_group ? 'Mở từng chủ đề →' : 'Tiến độ'}</span>
+        <div class="mt-3 pt-2 border-t border-slate-100/80">
+          <div class="flex items-center justify-between text-[10px] font-medium text-slate-500 mb-1">
+            <span>${topic.is_group ? 'Mở danh sách →' : 'Tiến độ'}</span>
             <span>${pct}%</span>
           </div>
-          <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+          <div class="w-full h-1 bg-slate-200/70 rounded-full overflow-hidden">
             <div class="h-full bg-brand-600 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
           </div>
         </div>
@@ -538,8 +523,8 @@ class AppController {
       const allOpt = document.createElement('option');
       allOpt.value = 'all';
       allOpt.textContent = this.isVipUser()
-        ? `🌐 Tất cả chủ đề (${accessibleAll.length} từ)`
-        : `🌐 Tất cả Free (${accessibleAll.length} từ — 100 từ/chương)`;
+        ? `Tất cả chủ đề (${accessibleAll.length})`
+        : `Tất cả Free (${accessibleAll.length} — 100/chương)`;
       topicSelect.appendChild(allOpt);
 
       const groups = this.topics.filter(t => t.is_group);
@@ -550,8 +535,8 @@ class AppController {
         const gOpt = document.createElement('option');
         gOpt.value = g.id;
         gOpt.textContent = this.isVipUser()
-          ? `${g.icon} Chương ${g.title_vi} (Tất cả ${gCount} từ)`
-          : `${g.icon} Chương ${g.title_vi} (Free ${gCount} từ)`;
+          ? `${g.title_vi} (${gCount})`
+          : `${g.title_vi} (Free ${gCount})`;
         topicSelect.appendChild(gOpt);
 
         children.forEach(c => {
@@ -561,8 +546,8 @@ class AppController {
           const cOpt = document.createElement('option');
           cOpt.value = c.id;
           cOpt.textContent = unlocked
-            ? `   └ ${c.icon} ${c.title_vi} (${freeCount})`
-            : `   └ 🔒 ${c.icon} ${c.title_vi} (${rawCount} • VIP)`;
+            ? `  └ ${c.title_vi} (${freeCount})`
+            : `  └ ${c.title_vi} (${rawCount} • VIP)`;
           topicSelect.appendChild(cOpt);
         });
       });
@@ -646,7 +631,7 @@ class AppController {
     }
 
     if (lockAudioBtn) {
-      lockAudioBtn.textContent = this.dailyLockScreenPlaying ? '⏹️ Tắt màn hình khóa' : '📺 Màn hình khóa';
+      lockAudioBtn.textContent = this.dailyLockScreenPlaying ? 'Tắt màn hình khóa' : 'Màn hình khóa';
       lockAudioBtn.onclick = () => this.toggleDailyLockScreenAudio(dailyWords, topicLabel);
     }
   }
@@ -912,7 +897,7 @@ class AppController {
       } catch (err) {}
     }
     const lockAudioBtn = document.getElementById('btn-daily-lockscreen-audio');
-    if (lockAudioBtn) lockAudioBtn.textContent = '📺 Màn hình khóa';
+    if (lockAudioBtn) lockAudioBtn.textContent = 'Màn hình khóa';
     document.getElementById('daily-lockscreen-status')?.classList.add('hidden');
   }
 
@@ -957,7 +942,7 @@ class AppController {
     this.dailyLockScreenPlaying = true;
 
     const lockAudioBtn = document.getElementById('btn-daily-lockscreen-audio');
-    if (lockAudioBtn) lockAudioBtn.textContent = '⏹️ Tắt màn hình khóa';
+    if (lockAudioBtn) lockAudioBtn.textContent = 'Tắt màn hình khóa';
 
     const statusCard = document.getElementById('daily-lockscreen-status');
     statusCard?.classList.remove('hidden');

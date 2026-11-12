@@ -322,5 +322,50 @@
     "icon": "🌐",
     "color": "emerald",
     "description": "Từ vựng trọng tâm Oxford 3000–5000 chủ đề nghề nghiệp, tài chính & cộng đồng"
+  },
+  {
+    "id": "grammar",
+    "title_vi": "Ngữ pháp Tiếng Anh",
+    "title_en": "Complete English Grammar",
+    "icon": "G",
+    "color": "slate",
+    "description": "Hệ thống công thức, cách dùng và ví dụ ngữ pháp từ cơ bản đến nâng cao (A1–C1)",
+    "is_group": true
+  },
+  {
+    "id": "gram_tenses",
+    "parent_id": "grammar",
+    "title_vi": "12 Thì & Dạng động từ",
+    "title_en": "Tenses & Verb Patterns",
+    "icon": "T",
+    "color": "slate",
+    "description": "12 thì tiếng Anh, Gerund/To-V, động từ khuyết thiếu và hòa hợp chủ vị"
+  },
+  {
+    "id": "gram_clauses",
+    "parent_id": "grammar",
+    "title_vi": "Điều kiện, Bị động & Mệnh đề",
+    "title_en": "Conditionals, Passive & Clauses",
+    "icon": "C",
+    "color": "slate",
+    "description": "Câu điều kiện, câu bị động, mệnh đề quan hệ và câu tường thuật"
+  },
+  {
+    "id": "gram_structures",
+    "parent_id": "grammar",
+    "title_vi": "Cấu trúc câu, So sánh & Đảo ngữ",
+    "title_en": "Comparisons, Structures & Inversion",
+    "icon": "S",
+    "color": "slate",
+    "description": "So sánh, cấu trúc nhấn mạnh, đảo ngữ nâng cao và câu hỏi đuôi"
+  },
+  {
+    "id": "gram_words_prep",
+    "parent_id": "grammar",
+    "title_vi": "Từ loại, Giới từ & Liên từ",
+    "title_en": "Parts of Speech, Prepositions & Linkers",
+    "icon": "P",
+    "color": "slate",
+    "description": "Mạo từ, lượng từ, giới từ, liên từ và trật tự tính từ chuẩn"
   }
 ]
