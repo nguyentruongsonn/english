@@ -9,6 +9,7 @@ import { NotificationManager } from './notifications.js';
 import { generateQuizQuestions, generateFillQuestions, normalizeFillAnswer } from './quiz-engine.js';
 import { TTLCache, formatRemainingTTL } from './cache.js';
 import { VocabApiService } from './api-vocab.js';
+import { AuthService } from './auth.js';
 
 export function paginateList(items = [], requestedPage = 1, pageSize = 25) {
   const safeSize = Math.max(1, Number(pageSize) || 25);
@@ -79,6 +80,11 @@ class AppController {
     this.dailyLockScreenTopicLabel = 'Tất cả chủ đề';
     this.lockScreenAudio = null;
     this.lockScreenAudioUrl = null;
+
+    // User & VIP State
+    this.currentUser = null;
+    this.currentProfile = null;
+    this.paymentCheckTimer = null;
   }
 
   async init() {
@@ -92,6 +98,9 @@ class AppController {
     this.bindCustomWordModal();
     this.bindQuizEvents();
     this.bindSettingsEvents();
+    this.bindAuthEvents();
+    this.bindVipPaymentEvents();
+    await this.initAuth();
     this.updateHeaderStreak();
     this.renderHome();
 
@@ -391,11 +400,17 @@ class AppController {
         ? 'bg-brand-100 text-brand-700'
         : 'bg-slate-100 text-slate-600';
 
+      const isTopicLocked = !this.isVipUser() && topic.id !== 'daily_life' && topic.parent_id !== 'common';
+      const lockBadge = isTopicLocked ? '<span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">🔒 VIP</span>' : '';
+
       card.innerHTML = `
         <div class="space-y-1.5">
           <div class="flex items-center justify-between gap-1">
             <span class="text-2xl">${topic.icon}</span>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md ${badgeClass} text-right">${badgeText}</span>
+            <div class="flex items-center gap-1">
+              ${lockBadge}
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md ${badgeClass} text-right">${badgeText}</span>
+            </div>
           </div>
           <h4 class="text-xs font-bold text-slate-900 leading-snug">${topic.title_vi}</h4>
           <p class="text-[10px] text-slate-400 line-clamp-1">${topic.title_en}</p>
@@ -412,6 +427,10 @@ class AppController {
       `;
 
       card.addEventListener('click', () => {
+        if (isTopicLocked) {
+          this.openVipModal();
+          return;
+        }
         if (topic.is_group) {
           this.activeParentTopicId = topic.id;
           this.renderHome();
@@ -2320,6 +2339,290 @@ class AppController {
     if (this.vocabularies.length === 0) return null;
     const randomIndex = Math.floor(Math.random() * this.vocabularies.length);
     return this.vocabularies[randomIndex];
+  }
+
+  isVipUser() {
+    return Boolean(this.currentProfile?.is_vip);
+  }
+
+  async initAuth() {
+    try {
+      const session = await AuthService.getCurrentSession();
+      if (session?.user) {
+        this.currentUser = session.user;
+        this.currentProfile = await AuthService.getCurrentProfile();
+      } else {
+        this.currentUser = null;
+        this.currentProfile = null;
+      }
+      this.updateAuthUI();
+
+      AuthService.onAuthStateChange(async (event, session) => {
+        if (session?.user) {
+          this.currentUser = session.user;
+          this.currentProfile = await AuthService.getCurrentProfile();
+        } else {
+          this.currentUser = null;
+          this.currentProfile = null;
+        }
+        this.updateAuthUI();
+        this.renderHome();
+      });
+    } catch (e) {
+      console.warn('Lỗi initAuth:', e);
+    }
+  }
+
+  updateAuthUI() {
+    const label = document.getElementById('auth-header-label');
+    const vipBadge = document.getElementById('vip-status-badge');
+    const vipBanner = document.getElementById('home-vip-banner');
+
+    if (this.currentUser) {
+      const email = this.currentUser.email || '';
+      const shortName = email.split('@')[0] || 'Tài khoản';
+      if (label) label.textContent = shortName;
+
+      if (this.isVipUser()) {
+        vipBadge?.classList.remove('hidden');
+        vipBanner?.classList.add('hidden');
+      } else {
+        vipBadge?.classList.add('hidden');
+        vipBanner?.classList.remove('hidden');
+      }
+    } else {
+      if (label) label.textContent = 'Đăng nhập';
+      vipBadge?.classList.add('hidden');
+      vipBanner?.classList.remove('hidden');
+    }
+  }
+
+  openAuthModal() {
+    const modal = document.getElementById('modal-auth');
+    if (!modal) return;
+    modal.classList.remove('hidden');
+
+    const loggedInView = document.getElementById('auth-logged-in-view');
+    const formAuth = document.getElementById('form-auth');
+    const userEmailEl = document.getElementById('auth-user-email');
+    const userVipEl = document.getElementById('auth-user-vip-status');
+
+    if (this.currentUser) {
+      formAuth?.classList.add('hidden');
+      loggedInView?.classList.remove('hidden');
+      if (userEmailEl) userEmailEl.textContent = this.currentUser.email;
+      if (userVipEl) {
+        userVipEl.textContent = this.isVipUser()
+          ? '👑 Thành viên VIP (Đã mở khóa toàn bộ)'
+          : '⚡ Gói Miễn Phí (Free)';
+      }
+    } else {
+      formAuth?.classList.remove('hidden');
+      loggedInView?.classList.add('hidden');
+    }
+  }
+
+  closeAuthModal() {
+    document.getElementById('modal-auth')?.classList.add('hidden');
+  }
+
+  openVipModal() {
+    if (!this.currentUser) {
+      this.openAuthModal();
+      alert('Vui lòng đăng nhập hoặc tạo tài khoản trước khi nâng cấp gói VIP!');
+      return;
+    }
+    const modal = document.getElementById('modal-vip');
+    modal?.classList.remove('hidden');
+  }
+
+  closeVipModal() {
+    if (this.paymentCheckTimer) {
+      clearInterval(this.paymentCheckTimer);
+      this.paymentCheckTimer = null;
+    }
+    document.getElementById('modal-vip')?.classList.add('hidden');
+  }
+
+  bindAuthEvents() {
+    document.getElementById('btn-auth-header')?.addEventListener('click', () => {
+      this.openAuthModal();
+    });
+
+    document.getElementById('btn-close-auth-modal')?.addEventListener('click', () => {
+      this.closeAuthModal();
+    });
+
+    let authMode = 'login'; // 'login' | 'signup'
+    const tabLogin = document.getElementById('tab-auth-login');
+    const tabSignup = document.getElementById('tab-auth-signup');
+    const nameField = document.getElementById('auth-name-field');
+    const submitBtn = document.getElementById('btn-auth-submit');
+    const titleEl = document.getElementById('auth-modal-title');
+    const errorEl = document.getElementById('auth-error-msg');
+    const successEl = document.getElementById('auth-success-msg');
+
+    tabLogin?.addEventListener('click', () => {
+      authMode = 'login';
+      tabLogin.className = 'py-1.5 rounded-lg bg-white text-slate-900 shadow-xs transition';
+      tabSignup.className = 'py-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition';
+      nameField?.classList.add('hidden');
+      if (submitBtn) submitBtn.textContent = 'Đăng nhập ngay';
+      if (titleEl) titleEl.textContent = 'Đăng nhập tài khoản';
+      errorEl?.classList.add('hidden');
+      successEl?.classList.add('hidden');
+    });
+
+    tabSignup?.addEventListener('click', () => {
+      authMode = 'signup';
+      tabSignup.className = 'py-1.5 rounded-lg bg-white text-slate-900 shadow-xs transition';
+      tabLogin.className = 'py-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition';
+      nameField?.classList.remove('hidden');
+      if (submitBtn) submitBtn.textContent = 'Tạo tài khoản mới';
+      if (titleEl) titleEl.textContent = 'Đăng ký tài khoản';
+      errorEl?.classList.add('hidden');
+      successEl?.classList.add('hidden');
+    });
+
+    document.getElementById('form-auth')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('input-auth-email')?.value.trim();
+      const password = document.getElementById('input-auth-password')?.value;
+      const fullName = document.getElementById('input-auth-name')?.value.trim();
+
+      errorEl?.classList.add('hidden');
+      successEl?.classList.add('hidden');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Đang xử lý...';
+      }
+
+      try {
+        if (authMode === 'signup') {
+          await AuthService.signUp(email, password, fullName);
+          if (successEl) {
+            successEl.textContent = 'Đăng ký thành công! Bạn có thể đăng nhập ngay.';
+            successEl.classList.remove('hidden');
+          }
+          tabLogin?.click();
+        } else {
+          await AuthService.signIn(email, password);
+          this.closeAuthModal();
+        }
+      } catch (err) {
+        if (errorEl) {
+          errorEl.textContent = err.message || 'Lỗi xác thực tài khoản';
+          errorEl.classList.remove('hidden');
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = authMode === 'signup' ? 'Tạo tài khoản mới' : 'Đăng nhập ngay';
+        }
+      }
+    });
+
+    document.getElementById('btn-auth-logout')?.addEventListener('click', async () => {
+      await AuthService.signOut();
+      this.closeAuthModal();
+    });
+  }
+
+  bindVipPaymentEvents() {
+    document.getElementById('btn-open-vip-modal')?.addEventListener('click', () => {
+      this.openVipModal();
+    });
+
+    document.getElementById('btn-close-vip-modal')?.addEventListener('click', () => {
+      this.closeVipModal();
+    });
+
+    const createQrBtn = document.getElementById('btn-payos-create-qr');
+    const qrSection = document.getElementById('payos-qr-section');
+    const qrImg = document.getElementById('payos-qr-image');
+    const qrAmount = document.getElementById('payos-qr-amount');
+    const qrCodeEl = document.getElementById('payos-qr-code');
+    const checkoutLink = document.getElementById('payos-checkout-link');
+
+    createQrBtn?.addEventListener('click', async () => {
+      if (!this.currentUser) {
+        this.openAuthModal();
+        return;
+      }
+
+      const planChoice = document.querySelector('input[name="vip_plan_choice"]:checked')?.value || 'lifetime_vip';
+      const session = await AuthService.getCurrentSession();
+      const token = session?.access_token;
+
+      if (!token) {
+        alert('Phiên đăng nhập hết hạn. Vui lòng đăng nhập lại!');
+        this.openAuthModal();
+        return;
+      }
+
+      createQrBtn.disabled = true;
+      createQrBtn.textContent = 'Đang tạo mã VietQR...';
+
+      try {
+        const res = await fetch('/api/create-payment', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify({ plan_type: planChoice })
+        });
+
+        const json = await res.json();
+        if (!json.success) {
+          throw new Error(json.message || 'Không thể tạo mã thanh toán');
+        }
+
+        const { orderCode, amount, checkoutUrl, qrCode } = json.data;
+
+        if (qrImg) qrImg.src = qrCode;
+        if (qrAmount) qrAmount.textContent = `${amount.toLocaleString('vi-VN')}đ`;
+        if (qrCodeEl) qrCodeEl.textContent = String(orderCode);
+        if (checkoutLink) checkoutLink.href = checkoutUrl;
+
+        qrSection?.classList.remove('hidden');
+        createQrBtn.classList.add('hidden');
+
+        // Bắt đầu kiểm tra trạng thái thanh toán tự động (polling an toàn)
+        this.startPaymentPolling(orderCode, token);
+
+      } catch (err) {
+        alert(err.message || 'Lỗi kết nối tạo thanh toán');
+      } finally {
+        createQrBtn.disabled = false;
+        createQrBtn.textContent = 'Quét mã VietQR (PayOS)';
+      }
+    });
+  }
+
+  startPaymentPolling(orderCode, token) {
+    if (this.paymentCheckTimer) clearInterval(this.paymentCheckTimer);
+
+    this.paymentCheckTimer = setInterval(async () => {
+      try {
+        const res = await fetch(`/api/check-payment?orderCode=${orderCode}`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const json = await res.json();
+        if (json.success && json.data?.status === 'PAID') {
+          clearInterval(this.paymentCheckTimer);
+          this.paymentCheckTimer = null;
+          this.closeVipModal();
+
+          alert('🎉 Chúc mừng! Bạn đã nâng cấp gói VIP thành công. Toàn bộ 7.618 từ vựng và tính năng nâng cao đã được mở khóa!');
+          this.currentProfile = await AuthService.getCurrentProfile();
+          this.updateAuthUI();
+          this.renderHome();
+        }
+      } catch (err) {
+        console.warn('Lỗi kiểm tra thanh toán:', err);
+      }
+    }, 3000);
   }
 }
 
