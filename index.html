@@ -6,17 +6,17 @@
   <title>Học Từ Vựng Tiếng Anh - Smart English</title>
   
   <!-- PWA & Mobile Meta Tags -->
-  <link rel="manifest" href="manifest.webmanifest?v=21">
+  <link rel="manifest" href="manifest.webmanifest?v=22">
   <meta name="theme-color" content="#061529">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Smart English">
-  <link rel="apple-touch-icon" href="icons/icon-192.png?v=21">
-  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg?v=21">
+  <link rel="apple-touch-icon" href="icons/icon-192.png?v=22">
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg?v=22">
 
   <!-- Standalone Offline CSS & Local Compiled Tailwind CSS (100% Offline Ready) -->
-  <link rel="stylesheet" href="css/tailwind.min.css?v=21">
-  <link rel="stylesheet" href="css/style.css?v=21">
+  <link rel="stylesheet" href="css/tailwind.min.css?v=22">
+  <link rel="stylesheet" href="css/style.css?v=22">
 </head>
 <body class="app-viewport-shell bg-slate-50 text-slate-800 font-sans antialiased select-none flex flex-col justify-between">
 
@@ -66,7 +66,7 @@
         <div id="home-vip-banner" class="rounded-2xl p-3.5 bg-[#061529] text-white shadow-sm flex items-center justify-between gap-3">
           <div class="min-w-0">
             <h4 class="text-xs font-black truncate">Nâng cấp VIP Trọn Đời</h4>
-            <p id="home-vip-desc" class="text-[10px] text-slate-300">8.293 từ Oxford, TOEIC, IELTS, Ngữ pháp & Màn hình khóa</p>
+            <p id="home-vip-desc" class="text-[10px] text-slate-300">8.384 mục Oxford, TOEIC, IELTS, Ngữ pháp & Màn hình khóa</p>
           </div>
           <button id="btn-open-vip-modal" type="button" class="px-3 py-1.5 rounded-xl bg-brand-600 text-white font-bold text-xs hover:bg-brand-700 active:scale-95 transition shrink-0">
             Nâng cấp 99k
@@ -75,32 +75,32 @@
 
         <!-- Quick Actions: Personal Notes & Add Custom Word -->
         <div class="grid grid-cols-2 gap-2.5">
-          <button id="btn-open-notes" class="rounded-2xl p-3 bg-slate-50 text-left hover:bg-slate-100 active:scale-98 transition">
+          <button id="btn-open-notes" class="rounded-2xl p-3 bg-slate-200/75 text-left hover:bg-slate-200 active:scale-98 transition">
             <div class="flex items-center justify-between gap-1">
               <p class="text-xs font-bold text-slate-900">Sổ tay ghi nhớ</p>
-              <span id="home-notes-count" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white text-slate-600">0 đã lưu</span>
+              <span id="home-notes-count" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white text-slate-700 shadow-xs">0 đã lưu</span>
             </div>
-            <p class="text-[10px] text-slate-500 mt-1">Từ đánh dấu & ghi chú</p>
+            <p class="text-[10px] text-slate-600 mt-1">Từ đánh dấu & ghi chú</p>
           </button>
 
-          <button id="btn-open-add-word" class="rounded-2xl p-3 bg-slate-50 text-left hover:bg-slate-100 active:scale-98 transition">
+          <button id="btn-open-add-word" class="rounded-2xl p-3 bg-slate-200/75 text-left hover:bg-slate-200 active:scale-98 transition">
             <div class="flex items-center justify-between gap-1">
               <p class="text-xs font-bold text-slate-900">Thêm từ mới</p>
-              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white text-slate-600">Tùy chỉnh</span>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white text-slate-700 shadow-xs">Tùy chỉnh</span>
             </div>
-            <p class="text-[10px] text-slate-500 mt-1">Tạo từ vựng riêng</p>
+            <p class="text-[10px] text-slate-600 mt-1">Tạo từ vựng riêng</p>
           </button>
         </div>
 
         <!-- Daily Words Pack -->
-        <div id="daily-word-card" class="rounded-2xl p-3.5 bg-slate-50/80 space-y-2.5">
+        <div id="daily-word-card" class="rounded-2xl p-3.5 bg-slate-200/75 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <div class="min-w-0">
               <h3 class="text-xs font-bold text-slate-900">Hôm nay</h3>
-              <p id="daily-word-date" class="text-[10px] text-slate-400">5 từ gợi ý mỗi ngày</p>
+              <p id="daily-word-date" class="text-[10px] text-slate-600">5 từ gợi ý mỗi ngày</p>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <select id="daily-word-count-select" aria-label="Số lượng từ mỗi ngày" class="px-2 py-1 rounded-xl bg-white text-[11px] font-semibold text-slate-700 outline-none">
+              <select id="daily-word-count-select" aria-label="Số lượng từ mỗi ngày" class="px-2 py-1 rounded-xl bg-white shadow-xs text-[11px] font-semibold text-slate-700 outline-none">
                 <option value="5">5 từ/ngày</option>
                 <option value="10">10 từ/ngày</option>
                 <option value="15">15 từ/ngày</option>
@@ -113,7 +113,7 @@
             </div>
           </div>
 
-          <select id="daily-word-topic-select" aria-label="Chọn chủ đề từ vựng hôm nay" class="w-full px-2.5 py-1.5 rounded-xl bg-white text-[11px] font-semibold text-slate-700 outline-none">
+          <select id="daily-word-topic-select" aria-label="Chọn chủ đề từ vựng hôm nay" class="w-full px-2.5 py-1.5 rounded-xl bg-white shadow-xs text-[11px] font-semibold text-slate-700 outline-none">
             <option value="all">Tất cả chủ đề</option>
           </select>
 
@@ -125,7 +125,7 @@
             <button id="btn-daily-lockscreen-audio" type="button" class="px-2 py-2.5 rounded-xl bg-[#061529] text-white hover:bg-slate-800 font-semibold text-[11px] transition active:scale-98 flex items-center justify-center whitespace-nowrap">
               Màn hình khóa
             </button>
-            <button id="btn-daily-notify" type="button" class="px-2 py-2.5 rounded-xl bg-white text-slate-700 hover:bg-slate-100 font-semibold text-[11px] transition flex items-center justify-center whitespace-nowrap">
+            <button id="btn-daily-notify" type="button" class="px-2 py-2.5 rounded-xl bg-white shadow-xs text-slate-700 hover:bg-slate-50 font-semibold text-[11px] transition flex items-center justify-center whitespace-nowrap">
               Thông báo ngay
             </button>
           </div>
@@ -165,18 +165,18 @@
         </div>
 
         <!-- Hybrid Online Lookup + TTL Cache -->
-        <div id="home-online-lookup" class="bg-slate-50/80 rounded-2xl p-3.5 space-y-2.5">
+        <div id="home-online-lookup" class="bg-slate-200/75 rounded-2xl p-3.5 space-y-2.5">
           <div class="flex items-center justify-between">
             <h3 class="text-xs font-bold text-slate-900">Tra từ nhanh</h3>
           </div>
           <form id="form-api-lookup" class="flex items-center gap-2">
-            <input id="input-api-lookup" type="text" placeholder="Nhập từ tiếng Anh (vd: procrastinate)..." class="flex-1 px-3 py-2 rounded-xl bg-white text-xs text-slate-800 outline-none focus:ring-2 focus:ring-brand-500">
+            <input id="input-api-lookup" type="text" placeholder="Nhập từ tiếng Anh (vd: procrastinate)..." class="flex-1 px-3 py-2 rounded-xl bg-white shadow-xs text-xs text-slate-800 outline-none focus:ring-2 focus:ring-brand-500">
             <button id="btn-api-lookup" type="submit" class="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs active:scale-95 transition shrink-0">
               Tra từ
             </button>
           </form>
-          <div id="api-lookup-status" class="hidden text-[11px] text-slate-500"></div>
-          <div id="api-lookup-result" class="hidden rounded-xl p-3 bg-white space-y-2 text-xs"></div>
+          <div id="api-lookup-status" class="hidden text-[11px] text-slate-600"></div>
+          <div id="api-lookup-result" class="hidden rounded-xl p-3 bg-white shadow-xs space-y-2 text-xs"></div>
         </div>
 
         <!-- PWA Install Prompt Banner (Visible on mobile browser) -->
@@ -265,23 +265,23 @@
           </div>
 
           <!-- Chapter / Sub-topic Scope & Shuffle Controls -->
-          <div class="bg-slate-50/80 rounded-2xl p-2.5 space-y-2">
+          <div class="bg-slate-200/75 rounded-2xl p-2.5 space-y-2">
             <div class="grid grid-cols-2 gap-2">
-              <select id="practice-chapter-select" aria-label="Chọn chương luyện tập" class="px-2.5 py-1.5 rounded-xl bg-white text-[11px] font-bold text-slate-700 outline-none">
+              <select id="practice-chapter-select" aria-label="Chọn chương luyện tập" class="px-2.5 py-1.5 rounded-xl bg-white shadow-xs text-[11px] font-bold text-slate-700 outline-none">
                 <option value="all">Tất cả chương</option>
               </select>
-              <select id="practice-topic-select" aria-label="Chọn chủ đề luyện tập" class="px-2.5 py-1.5 rounded-xl bg-white text-[11px] font-bold text-slate-700 outline-none">
+              <select id="practice-topic-select" aria-label="Chọn chủ đề luyện tập" class="px-2.5 py-1.5 rounded-xl bg-white shadow-xs text-[11px] font-bold text-slate-700 outline-none">
                 <option value="all">Tất cả chủ đề</option>
               </select>
             </div>
             <div class="flex items-center gap-2">
-              <select id="practice-count-select" aria-label="Số câu luyện tập" class="flex-1 px-2.5 py-1.5 rounded-xl bg-white text-[11px] font-bold text-slate-700 outline-none">
+              <select id="practice-count-select" aria-label="Số câu luyện tập" class="flex-1 px-2.5 py-1.5 rounded-xl bg-white shadow-xs text-[11px] font-bold text-slate-700 outline-none">
                 <option value="10" selected>10 câu (xáo trộn)</option>
                 <option value="20">20 câu (xáo trộn)</option>
                 <option value="50">50 câu (xáo trộn)</option>
                 <option value="all">Tất cả từ (xáo trộn)</option>
               </select>
-              <button id="btn-practice-mistakes" type="button" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 font-bold text-[11px] transition shrink-0">
+              <button id="btn-practice-mistakes" type="button" class="px-2.5 py-1.5 rounded-xl bg-white shadow-xs hover:bg-slate-50 text-slate-700 font-bold text-[11px] transition shrink-0">
                 Từ sai (<span id="practice-mistakes-count">0</span>)
               </button>
               <button id="btn-practice-shuffle" type="button" class="px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-[11px] active:scale-95 transition shrink-0">
@@ -296,18 +296,18 @@
           <!-- Stage Meta: Swipe hint & Bookmark button for current word -->
           <div id="practice-stage-bar" class="flex items-center justify-between gap-2 px-1 shrink-0">
             <span class="text-[10px] text-slate-400 font-medium">Lướt trái: chuyển từ • Lướt phải: quay lại</span>
-            <button id="btn-practice-bookmark" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 text-[11px] font-bold transition active:scale-95">
+            <button id="btn-practice-bookmark" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-200/80 text-slate-700 hover:bg-slate-200 text-[11px] font-bold transition active:scale-95">
               <span>Đánh dấu học sau</span>
             </button>
           </div>
 
           <!-- Quiz Question Card (Multiple Choice) -->
-          <div id="quiz-card" class="bg-slate-50/80 rounded-3xl p-5 flex-1 flex flex-col justify-between">
+          <div id="quiz-card" class="bg-slate-200/75 rounded-3xl p-5 flex-1 flex flex-col justify-between">
             <div class="text-center my-auto space-y-2">
-              <span id="quiz-word-pos" class="px-2.5 py-0.5 rounded-full bg-white text-slate-500 text-[10px] font-bold uppercase">noun</span>
+              <span id="quiz-word-pos" class="px-2.5 py-0.5 rounded-full bg-white shadow-xs text-slate-600 text-[10px] font-bold uppercase">noun</span>
               <h3 id="quiz-word-target" class="text-2xl font-black text-slate-900">reservation</h3>
-              <p id="quiz-word-ipa" class="text-xs text-slate-400">/ˌrez.ɚˈveɪ.ʃən/</p>
-              <button id="btn-quiz-audio" type="button" class="mt-1 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold hover:bg-brand-100 transition">
+              <p id="quiz-word-ipa" class="text-xs text-slate-500">/ˌrez.ɚˈveɪ.ʃən/</p>
+              <button id="btn-quiz-audio" type="button" class="mt-1 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white shadow-xs text-brand-700 text-xs font-bold hover:bg-brand-50 transition">
                 <span>Phát âm</span>
               </button>
             </div>
@@ -319,22 +319,22 @@
           </div>
 
           <!-- Fill-in-the-Blank Card -->
-          <div id="fill-card" class="hidden bg-slate-50/80 rounded-3xl p-5 flex-1 flex flex-col justify-between space-y-3">
+          <div id="fill-card" class="hidden bg-slate-200/75 rounded-3xl p-5 flex-1 flex flex-col justify-between space-y-3">
             <div class="space-y-2.5 my-auto">
               <div class="flex items-center justify-between gap-2">
-                <span id="fill-word-pos" class="px-2.5 py-0.5 rounded-full bg-white text-slate-500 text-[10px] font-bold uppercase">noun</span>
-                <button id="btn-fill-audio" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold hover:bg-brand-100 transition">
+                <span id="fill-word-pos" class="px-2.5 py-0.5 rounded-full bg-white shadow-xs text-slate-600 text-[10px] font-bold uppercase">noun</span>
+                <button id="btn-fill-audio" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white shadow-xs text-brand-700 text-xs font-bold hover:bg-brand-50 transition">
                   <span>Nghe phát âm</span>
                 </button>
               </div>
 
               <div class="text-center space-y-1 py-1">
-                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Nghĩa tiếng Việt</p>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Nghĩa tiếng Việt</p>
                 <h3 id="fill-meaning-vi" class="text-xl font-black text-slate-900 leading-snug">sự đặt chỗ trước</h3>
-                <p id="fill-word-ipa" class="text-xs text-slate-400">/ˌrez.ɚˈveɪ.ʃən/</p>
+                <p id="fill-word-ipa" class="text-xs text-slate-500">/ˌrez.ɚˈveɪ.ʃən/</p>
               </div>
 
-              <div id="fill-sentence-box" class="rounded-2xl bg-white p-3 space-y-1">
+              <div id="fill-sentence-box" class="rounded-2xl bg-white shadow-xs p-3 space-y-1">
                 <p id="fill-sentence-en" class="text-xs font-semibold text-slate-800 leading-relaxed"></p>
                 <p id="fill-sentence-vi" class="text-[11px] text-slate-500"></p>
               </div>
@@ -344,9 +344,9 @@
 
             <div class="space-y-2 pt-2">
               <form id="fill-answer-form" class="space-y-2">
-                <input id="fill-answer-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ từ tiếng Anh tương ứng..." class="w-full px-3.5 py-2.5 rounded-2xl bg-white text-sm font-bold text-slate-900 text-center outline-none focus:ring-2 focus:ring-brand-500">
+                <input id="fill-answer-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ từ tiếng Anh tương ứng..." class="w-full px-3.5 py-2.5 rounded-2xl bg-white shadow-xs text-sm font-bold text-slate-900 text-center outline-none focus:ring-2 focus:ring-brand-500">
                 <div class="flex gap-2">
-                  <button id="btn-fill-hint" type="button" class="px-3.5 py-2.5 rounded-xl bg-white text-slate-700 hover:bg-slate-100 font-bold text-xs transition shrink-0">
+                  <button id="btn-fill-hint" type="button" class="px-3.5 py-2.5 rounded-xl bg-white shadow-xs text-slate-700 hover:bg-slate-50 font-bold text-xs transition shrink-0">
                     Gợi ý
                   </button>
                   <button id="btn-fill-submit" type="submit" class="flex-1 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs active:scale-95 transition">
@@ -363,7 +363,7 @@
         </div>
 
         <!-- Quiz Result Screen (Hidden by default) -->
-        <div id="quiz-result-card" class="hidden bg-slate-50/80 rounded-3xl p-6 text-center space-y-4 my-auto">
+        <div id="quiz-result-card" class="hidden bg-slate-200/75 rounded-3xl p-6 text-center space-y-4 my-auto">
           <p class="text-xs font-bold uppercase tracking-wider text-brand-600">Kết quả</p>
           <h3 class="text-xl font-black text-slate-900">Hoàn thành bài luyện tập!</h3>
           <p id="quiz-final-score-text" class="text-sm text-slate-600">Bạn đã trả lời đúng 4/5 câu hỏi.</p>
@@ -388,35 +388,35 @@
         <h3 class="text-base font-bold text-slate-900">Cài đặt & Tiện ích</h3>
 
         <!-- Smart Reminders Settings -->
-        <div class="bg-slate-50/80 rounded-2xl p-4 space-y-3">
+        <div class="bg-slate-200/75 rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between">
             <div>
               <h4 class="text-xs font-bold text-slate-900">Nhắc nhở học tập hàng ngày</h4>
-              <p class="text-[11px] text-slate-500">Gửi thông báo kèm từ vựng ngẫu nhiên</p>
+              <p class="text-[11px] text-slate-600">Gửi thông báo kèm từ vựng ngẫu nhiên</p>
             </div>
             <label class="relative inline-flex items-center cursor-pointer">
               <input type="checkbox" id="setting-reminder-toggle" class="sr-only peer">
-              <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-600"></div>
+              <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-600"></div>
             </label>
           </div>
 
-          <div id="reminder-time-box" class="pt-2 border-t border-slate-200/70 flex items-center justify-between text-xs">
-            <span class="text-slate-600">Thời gian nhắc nhở:</span>
-            <input type="time" id="setting-reminder-time" value="20:00" class="bg-white rounded-lg px-2 py-1 font-bold text-slate-700 outline-none">
+          <div id="reminder-time-box" class="pt-2 border-t border-slate-300/60 flex items-center justify-between text-xs">
+            <span class="text-slate-700 font-medium">Thời gian nhắc nhở:</span>
+            <input type="time" id="setting-reminder-time" value="20:00" class="bg-white shadow-xs rounded-lg px-2 py-1 font-bold text-slate-700 outline-none">
           </div>
         </div>
 
         <!-- Audio Settings -->
-        <div class="bg-slate-50/80 rounded-2xl p-4 space-y-3">
+        <div class="bg-slate-200/75 rounded-2xl p-4 space-y-3">
           <div>
             <h4 class="text-xs font-bold text-slate-900">Giọng đọc & Phát âm</h4>
-            <p class="text-[11px] text-slate-500">Web Speech API tích hợp sẵn</p>
+            <p class="text-[11px] text-slate-600">Web Speech API tích hợp sẵn</p>
           </div>
 
           <div class="space-y-2 pt-1 text-xs">
             <div class="flex items-center justify-between">
-              <span class="text-slate-600">Tốc độ phát âm:</span>
-              <select id="setting-speech-rate" class="bg-white rounded-lg px-2 py-1 text-xs font-bold text-slate-700 outline-none">
+              <span class="text-slate-700 font-medium">Tốc độ phát âm:</span>
+              <select id="setting-speech-rate" class="bg-white shadow-xs rounded-lg px-2 py-1 text-xs font-bold text-slate-700 outline-none">
                 <option value="0.8">0.8x (Chậm - Dễ nghe)</option>
                 <option value="1.0" selected>1.0x (Chuẩn bản xứ)</option>
                 <option value="1.2">1.2x (Nhanh)</option>
@@ -426,27 +426,27 @@
         </div>
 
         <!-- PWA / App Installation -->
-        <div class="bg-slate-50/80 rounded-2xl p-4 space-y-2.5">
+        <div class="bg-slate-200/75 rounded-2xl p-4 space-y-2.5">
           <div>
             <h4 class="text-xs font-bold text-slate-900">Cài đặt ứng dụng vào điện thoại</h4>
-            <p class="text-[11px] text-slate-500">Học toàn màn hình & offline 100%</p>
+            <p class="text-[11px] text-slate-600">Học toàn màn hình & offline 100%</p>
           </div>
-          <button id="btn-install-manual" class="w-full py-2.5 rounded-xl bg-brand-50 text-brand-700 hover:bg-brand-100 font-bold text-xs transition flex items-center justify-center gap-1.5">
+          <button id="btn-install-manual" class="w-full py-2.5 rounded-xl bg-brand-600 text-white hover:bg-brand-700 font-bold text-xs transition flex items-center justify-center gap-1.5">
             <span>Cài đặt ứng dụng ngay</span>
           </button>
         </div>
 
         <!-- Data Import / Export -->
-        <div class="bg-slate-50/80 rounded-2xl p-4 space-y-2.5">
+        <div class="bg-slate-200/75 rounded-2xl p-4 space-y-2.5">
           <div>
             <h4 class="text-xs font-bold text-slate-900">Dữ liệu & Mở rộng từ vựng</h4>
-            <p class="text-[11px] text-slate-500">Sao lưu tiến độ hoặc nhập thêm từ mới</p>
+            <p class="text-[11px] text-slate-600">Sao lưu tiến độ hoặc nhập thêm từ mới</p>
           </div>
           <div class="grid grid-cols-2 gap-2 text-xs">
-            <button id="btn-export-data" class="py-2 rounded-xl bg-white hover:bg-slate-100 font-bold text-slate-700 transition">
+            <button id="btn-export-data" class="py-2 rounded-xl bg-white shadow-xs hover:bg-slate-50 font-bold text-slate-700 transition">
               Xuất dữ liệu 
             </button>
-            <label class="py-2 rounded-xl bg-white hover:bg-slate-100 font-bold text-slate-700 transition text-center cursor-pointer">
+            <label class="py-2 rounded-xl bg-white shadow-xs hover:bg-slate-50 font-bold text-slate-700 transition text-center cursor-pointer">
               Nhập từ mới 
               <input type="file" id="file-import-vocab" accept=".json" class="hidden">
             </label>
@@ -454,30 +454,30 @@
         </div>
 
         <!-- TTL Cache Management -->
-        <div class="bg-slate-50/80 rounded-2xl p-4 space-y-3">
+        <div class="bg-slate-200/75 rounded-2xl p-4 space-y-3">
           <div>
             <h4 class="text-xs font-bold text-slate-900">Bộ nhớ đệm API & TTL</h4>
-            <p class="text-[11px] text-slate-500">Lưu tạm từ vựng tải online để dùng cả khi offline</p>
+            <p class="text-[11px] text-slate-600">Lưu tạm từ vựng tải online để dùng cả khi offline</p>
           </div>
 
           <div class="flex items-center justify-between text-xs pt-1">
-            <span class="text-slate-600">Thời gian giữ cache (TTL):</span>
-            <select id="setting-cache-ttl" class="bg-white rounded-lg px-2 py-1 text-xs font-bold text-slate-700 outline-none">
+            <span class="text-slate-700 font-medium">Thời gian giữ cache (TTL):</span>
+            <select id="setting-cache-ttl" class="bg-white shadow-xs rounded-lg px-2 py-1 text-xs font-bold text-slate-700 outline-none">
               <option value="1">1 giờ</option>
               <option value="24" selected>24 giờ</option>
               <option value="168">7 ngày</option>
             </select>
           </div>
 
-          <p id="cache-stats-text" class="text-[11px] text-slate-500 bg-white px-2.5 py-1.5 rounded-lg">
+          <p id="cache-stats-text" class="text-[11px] text-slate-600 bg-white shadow-xs px-2.5 py-1.5 rounded-lg">
             Đang lưu 0 mục trong bộ nhớ đệm TTL.
           </p>
 
           <div class="grid grid-cols-2 gap-2 text-xs">
-            <button id="btn-prune-cache" class="py-2 rounded-xl bg-white hover:bg-slate-100 font-bold text-slate-700 transition">
+            <button id="btn-prune-cache" class="py-2 rounded-xl bg-white shadow-xs hover:bg-slate-50 font-bold text-slate-700 transition">
               Dọn mục hết hạn
             </button>
-            <button id="btn-clear-cache" class="py-2 rounded-xl bg-white hover:bg-slate-100 font-bold text-slate-700 transition">
+            <button id="btn-clear-cache" class="py-2 rounded-xl bg-white shadow-xs hover:bg-slate-50 font-bold text-slate-700 transition">
               Xóa cache API
             </button>
           </div>
@@ -713,8 +713,8 @@
           </div>
         </div>
 
-        <div class="text-xs text-slate-600 space-y-1.5 p-3 rounded-2xl bg-slate-50 border border-slate-100">
-          <p class="flex items-center gap-1.5">✓ Mở khóa toàn bộ 36 chủ đề (8.293 từ & ngữ pháp)</p>
+        <div class="text-xs text-slate-600 space-y-1.5 p-3 rounded-2xl bg-slate-100">
+          <p class="flex items-center gap-1.5">✓ Mở khóa toàn bộ 42 chủ đề (8.384 từ & ngữ pháp)</p>
           <p class="flex items-center gap-1.5">✓ Khung thẻ từ vựng Màn hình khóa toàn màn hình</p>
           <p class="flex items-center gap-1.5">✓ Tự động kích hoạt ngay sau khi quét mã VietQR</p>
         </div>
@@ -765,7 +765,7 @@
   </div>
 
   <!-- Register PWA Service Worker & Load Main App Module -->
-  <script src="js/supabase-cdn.js?v=21"></script>
-  <script type="module" src="js/app.js?v=21"></script>
+  <script src="js/supabase-cdn.js?v=22"></script>
+  <script type="module" src="js/app.js?v=22"></script>
 </body>
 </html>

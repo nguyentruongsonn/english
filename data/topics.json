@@ -326,46 +326,100 @@
   {
     "id": "grammar",
     "title_vi": "Ngữ pháp Tiếng Anh",
-    "title_en": "Complete English Grammar",
-    "icon": "G",
-    "color": "slate",
-    "description": "Hệ thống công thức, cách dùng và ví dụ ngữ pháp từ cơ bản đến nâng cao (A1–C1)",
+    "title_en": "English Grammar & Structures",
+    "icon": "📐",
+    "color": "cyan",
+    "description": "Hệ thống toàn diện 10 chủ đề ngữ pháp từ cơ bản đến nâng cao với công thức và ví dụ chi tiết",
     "is_group": true
   },
   {
-    "id": "gram_tenses",
+    "id": "gram_nouns",
     "parent_id": "grammar",
-    "title_vi": "12 Thì & Dạng động từ",
-    "title_en": "Tenses & Verb Patterns",
-    "icon": "T",
-    "color": "slate",
-    "description": "12 thì tiếng Anh, Gerund/To-V, động từ khuyết thiếu và hòa hợp chủ vị"
+    "title_vi": "Danh từ & Đại từ",
+    "title_en": "Nouns, Pronouns & Noun Phrases",
+    "icon": "📦",
+    "color": "cyan",
+    "description": "Danh từ là gì, danh từ ghép, đại từ, each other/another/other/others/the other/the others, either/neither & cụm danh từ"
+  },
+  {
+    "id": "gram_verbs",
+    "parent_id": "grammar",
+    "title_vi": "Động từ & Dạng động từ",
+    "title_en": "Verbs, Participles & Modals",
+    "icon": "⚡",
+    "color": "cyan",
+    "description": "Trợ động từ, cụm động từ nguyên mẫu, cụm phân từ, cấu trúc tuyệt đối, động từ khuyết thiếu & bảng bất quy tắc"
+  },
+  {
+    "id": "gram_adjectives",
+    "parent_id": "grammar",
+    "title_vi": "Tính từ & Trật tự tính từ",
+    "title_en": "Adjectives & Word Order",
+    "icon": "🎨",
+    "color": "cyan",
+    "description": "Định nghĩa & phân loại adj, tính từ ghép, vị trí & thứ tự của tính từ (OSASCOMP)"
+  },
+  {
+    "id": "gram_adverbs",
+    "parent_id": "grammar",
+    "title_vi": "Trạng từ & Phân loại",
+    "title_en": "Adverbs, Position & Signs",
+    "icon": "🧭",
+    "color": "cyan",
+    "description": "Định nghĩa, vị trí của trạng từ, dấu hiệu nhận biết adv & phân loại trạng từ"
+  },
+  {
+    "id": "gram_simple_sentences",
+    "parent_id": "grammar",
+    "title_vi": "Các loại Câu đơn",
+    "title_en": "Simple Sentences & Voice",
+    "icon": "📝",
+    "color": "cyan",
+    "description": "Câu mệnh lệnh, khẳng định, nghi vấn, yêu cầu/gợi ý/đề nghị, phủ định, bị động, cầu khiến, cảm thán & câu hỏi đuôi"
+  },
+  {
+    "id": "gram_complex_sentences",
+    "parent_id": "grammar",
+    "title_vi": "Câu phức & Cấu trúc đặc biệt",
+    "title_en": "Complex Sentences & Inversion",
+    "icon": "🧩",
+    "color": "cyan",
+    "description": "Câu điều kiện, giả định, câu ghép, wish, if only, as if/though/would rather/high time, tường thuật, so sánh, đảo ngữ & chủ ngữ giả"
   },
   {
     "id": "gram_clauses",
     "parent_id": "grammar",
-    "title_vi": "Điều kiện, Bị động & Mệnh đề",
-    "title_en": "Conditionals, Passive & Clauses",
-    "icon": "C",
-    "color": "slate",
-    "description": "Câu điều kiện, câu bị động, mệnh đề quan hệ và câu tường thuật"
+    "title_vi": "Mệnh đề & Rút gọn",
+    "title_en": "Clauses & Reduced Clauses",
+    "icon": "🔗",
+    "color": "cyan",
+    "description": "Mệnh đề quan hệ, mệnh đề trạng ngữ, mệnh đề danh ngữ & rút gọn các loại mệnh đề"
   },
   {
-    "id": "gram_structures",
+    "id": "gram_present_tenses",
     "parent_id": "grammar",
-    "title_vi": "Cấu trúc câu, So sánh & Đảo ngữ",
-    "title_en": "Comparisons, Structures & Inversion",
-    "icon": "S",
-    "color": "slate",
-    "description": "So sánh, cấu trúc nhấn mạnh, đảo ngữ nâng cao và câu hỏi đuôi"
+    "title_vi": "Thì hiện tại",
+    "title_en": "Present Tenses",
+    "icon": "⏳",
+    "color": "cyan",
+    "description": "Hiện tại đơn, hiện tại tiếp diễn, hiện tại hoàn thành & hiện tại hoàn thành tiếp diễn"
   },
   {
-    "id": "gram_words_prep",
+    "id": "gram_past_tenses",
     "parent_id": "grammar",
-    "title_vi": "Từ loại, Giới từ & Liên từ",
-    "title_en": "Parts of Speech, Prepositions & Linkers",
-    "icon": "P",
-    "color": "slate",
-    "description": "Mạo từ, lượng từ, giới từ, liên từ và trật tự tính từ chuẩn"
+    "title_vi": "Thì quá khứ",
+    "title_en": "Past Tenses",
+    "icon": "🕰️",
+    "color": "cyan",
+    "description": "Quá khứ đơn, quá khứ tiếp diễn, quá khứ hoàn thành & quá khứ hoàn thành tiếp diễn"
+  },
+  {
+    "id": "gram_future_tenses",
+    "parent_id": "grammar",
+    "title_vi": "Thì tương lai",
+    "title_en": "Future Tenses",
+    "icon": "🚀",
+    "color": "cyan",
+    "description": "Tương lai đơn, tương lai gần, tương lai tiếp diễn, tương lai hoàn thành & tương lai hoàn thành tiếp diễn"
   }
 ]

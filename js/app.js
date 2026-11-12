@@ -116,8 +116,8 @@ class AppController {
   }
 
   registerServiceWorker() {
-    const CACHE_VER = 'english-pwa-cache-v21';
-    const BUILD_TAG = 'v21';
+    const CACHE_VER = 'english-pwa-cache-v22';
+    const BUILD_TAG = 'v22';
 
     if (typeof window !== 'undefined' && 'caches' in window) {
       caches.keys().then(keys => {
@@ -147,7 +147,7 @@ class AppController {
       });
 
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=21', { updateViaCache: 'none' })
+        navigator.serviceWorker.register('./sw.js?v=22', { updateViaCache: 'none' })
           .then(reg => {
             console.log('ServiceWorker registered:', reg.scope);
             reg.update?.().catch(() => {});
@@ -206,8 +206,8 @@ class AppController {
 
     try {
       const [topicsData, vocabData] = await Promise.all([
-        fetchJsonNoStore('./data/topics.json?v=21', './data/topics.json'),
-        fetchJsonNoStore('./data/vocabularies.json?v=21', './data/vocabularies.json')
+        fetchJsonNoStore('./data/topics.json?v=22', './data/topics.json'),
+        fetchJsonNoStore('./data/vocabularies.json?v=22', './data/vocabularies.json')
       ]);
       this.topics = Array.isArray(topicsData) ? topicsData : [];
       this.vocabularies = Array.isArray(vocabData) ? vocabData : [];
@@ -340,7 +340,7 @@ class AppController {
     }
     const vipDescEl = document.getElementById('home-vip-desc');
     if (vipDescEl) {
-      vipDescEl.textContent = `${this.vocabularies.length.toLocaleString('vi-VN')} từ Oxford, TOEIC, IELTS, Ngữ pháp & Màn hình khóa`;
+      vipDescEl.textContent = `${this.vocabularies.length.toLocaleString('vi-VN')} mục Oxford, TOEIC, IELTS, 10 chuyên đề Ngữ pháp & Màn hình khóa`;
     }
 
     const notesCountBadge = document.getElementById('home-notes-count');
@@ -410,16 +410,16 @@ class AppController {
         ? 'col-span-2 '
         : '';
       const groupHighlightClass = topic.is_group
-        ? 'bg-slate-50/90 hover:bg-slate-100/80'
-        : 'bg-white hover:bg-slate-50/80';
+        ? 'bg-slate-200/85 hover:bg-slate-200'
+        : 'bg-slate-100 hover:bg-slate-200/70';
       card.className = `${spanClass}${groupHighlightClass} rounded-2xl p-3.5 shadow-xs active:scale-98 transition cursor-pointer flex flex-col justify-between`;
 
       const badgeText = topic.is_group
         ? `${childTopics.length} phần • ${totalInTopic.toLocaleString('vi-VN')}`
         : `${totalInTopic}`;
       const badgeClass = topic.is_group
-        ? 'bg-slate-200/70 text-slate-700'
-        : 'bg-slate-100 text-slate-600';
+        ? 'bg-white shadow-xs text-slate-800'
+        : 'bg-white shadow-xs text-slate-700';
 
       let isTopicLocked = false;
       if (!this.isVipUser() && !topic.is_group) {
@@ -1280,8 +1280,169 @@ class AppController {
         ? word.collocations.join(', ')
         : '';
 
+      const isGrammar = String(word.topic_id || '').startsWith('gram_') || (this.currentStudyTopic && String(this.currentStudyTopic.id || '').startsWith('gram_'));
+
+      if (isGrammar) {
+        const item = document.createElement('div');
+        item.className = 'bg-slate-200/75 rounded-2xl p-4 space-y-3 shadow-xs';
+
+        // 1. Top bar: Rule Name & Type Badge + Audio/Bookmark Buttons
+        const topRow = document.createElement('div');
+        topRow.className = 'flex items-start justify-between gap-2';
+
+        const titleCol = document.createElement('div');
+        titleCol.className = 'min-w-0 flex-1 space-y-1';
+
+        const badgeRow = document.createElement('div');
+        badgeRow.className = 'flex items-center flex-wrap gap-1.5';
+
+        const typeBadge = document.createElement('span');
+        typeBadge.className = 'px-2 py-0.5 rounded-md bg-white shadow-xs text-brand-700 text-[10px] font-black uppercase tracking-wider';
+        typeBadge.textContent = word.part_of_speech || 'Ngữ pháp';
+        badgeRow.appendChild(typeBadge);
+
+        const ruleHeading = document.createElement('h4');
+        ruleHeading.className = 'text-base font-black text-slate-900 leading-snug';
+        ruleHeading.textContent = word.word;
+
+        titleCol.appendChild(badgeRow);
+        titleCol.appendChild(ruleHeading);
+
+        const actionsCol = document.createElement('div');
+        actionsCol.className = 'flex items-center space-x-1.5 shrink-0';
+
+        const speakBtn = document.createElement('button');
+        speakBtn.type = 'button';
+        speakBtn.className = 'w-9 h-9 rounded-full bg-white shadow-xs text-brand-600 hover:bg-brand-50 flex items-center justify-center transition active:scale-90';
+        speakBtn.title = 'Nghe phát âm câu ví dụ';
+        speakBtn.setAttribute('aria-label', `Nghe ví dụ ${word.word}`);
+        speakBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" /></svg>`;
+        speakBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (ex && ex.en) {
+            AudioPlayer.speak(ex.en, 'en-US', getSpeechRate());
+          } else {
+            AudioPlayer.speak(word.word, 'en-US', getSpeechRate());
+          }
+        });
+
+        const noteToggleBtn = document.createElement('button');
+        noteToggleBtn.type = 'button';
+        const applyBookmarkStyle = () => {
+          noteToggleBtn.title = isBookmarked ? 'Đã lưu công thức' : 'Lưu công thức ngữ pháp';
+          noteToggleBtn.className = `w-9 h-9 rounded-full flex items-center justify-center transition active:scale-90 ${
+            isBookmarked ? 'bg-brand-600 text-white' : 'bg-white shadow-xs text-slate-400 hover:bg-slate-100'
+          }`;
+          noteToggleBtn.innerHTML = `<svg class="w-4 h-4" fill="${isBookmarked ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" /></svg>`;
+        };
+        applyBookmarkStyle();
+        noteToggleBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          isBookmarked = Storage.toggleWordBookmark(word.id);
+          applyBookmarkStyle();
+          if (this.listFilter === 'noted' && !isBookmarked && !existingNote.trim()) {
+            this.renderTopicWordsList();
+          }
+        });
+
+        actionsCol.appendChild(speakBtn);
+        actionsCol.appendChild(noteToggleBtn);
+
+        topRow.appendChild(titleCol);
+        topRow.appendChild(actionsCol);
+        item.appendChild(topRow);
+
+        // 2. High-contrast Formula Box
+        if (word.ipa) {
+          const formulaBox = document.createElement('div');
+          formulaBox.className = 'bg-[#061529] text-cyan-300 rounded-xl p-3 shadow-xs space-y-1';
+          formulaBox.innerHTML = `
+            <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-400">
+              <span>📐 CÔNG THỨC / CẤU TRÚC</span>
+            </div>
+            <p class="text-xs font-mono font-bold text-cyan-300 leading-relaxed select-text break-words">${word.ipa}</p>
+          `;
+          item.appendChild(formulaBox);
+        }
+
+        // 3. Meaning & Usage
+        const contentBox = document.createElement('div');
+        contentBox.className = 'bg-white shadow-xs rounded-xl p-3 space-y-1.5';
+        contentBox.innerHTML = `
+          <p class="text-xs font-bold text-slate-900 leading-snug">${word.meaning_vi || ''}</p>
+          ${word.explanation_vi ? `<p class="text-[11px] text-slate-600 leading-relaxed pt-1.5 border-t border-slate-100 whitespace-pre-line">${word.explanation_vi}</p>` : ''}
+        `;
+        item.appendChild(contentBox);
+
+        // 4. Signal words / Usage notes badge
+        if (word.usage_notes) {
+          const usageBox = document.createElement('div');
+          usageBox.className = 'bg-brand-50 rounded-xl p-2.5 text-[11px] text-brand-900 leading-relaxed font-medium';
+          usageBox.textContent = `📌 ${word.usage_notes}`;
+          item.appendChild(usageBox);
+        }
+
+        // 5. Bilingual Examples
+        if (word.examples && word.examples.length > 0) {
+          const exBox = document.createElement('div');
+          exBox.className = 'bg-white shadow-xs rounded-xl p-3 space-y-2';
+          const exLabel = document.createElement('p');
+          exLabel.className = 'text-[10px] font-bold uppercase tracking-wider text-slate-400';
+          exLabel.textContent = 'Ví dụ minh họa:';
+          exBox.appendChild(exLabel);
+
+          word.examples.forEach(itemEx => {
+            const row = document.createElement('div');
+            row.className = 'flex items-start justify-between gap-2 text-xs';
+            const textWrap = document.createElement('div');
+            textWrap.className = 'min-w-0 flex-1 space-y-0.5';
+            textWrap.innerHTML = `
+              <p class="font-bold text-slate-900 italic">"${itemEx.en}"</p>
+              <p class="text-[11px] text-slate-500">${itemEx.vi}</p>
+            `;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'text-[10px] font-bold text-brand-600 shrink-0 hover:underline pt-0.5';
+            btn.textContent = '🔊 Nghe';
+            btn.addEventListener('click', () => AudioPlayer.speak(itemEx.en, 'en-US', getSpeechRate()));
+
+            row.appendChild(textWrap);
+            row.appendChild(btn);
+            exBox.appendChild(row);
+          });
+          item.appendChild(exBox);
+        }
+
+        // 6. Action Drawer (Mark Understood + Note)
+        const footerRow = document.createElement('div');
+        footerRow.className = 'flex items-center justify-between gap-2 pt-1';
+
+        const markLearnedBtn = document.createElement('button');
+        markLearnedBtn.type = 'button';
+        const wordProg = Storage.getWordProgress(word.id);
+        const isLearned = wordProg && wordProg.level >= 2;
+        markLearnedBtn.className = `px-3 py-1.5 rounded-xl text-xs font-bold transition shadow-xs ${
+          isLearned
+            ? 'bg-brand-600 text-white'
+            : 'bg-white shadow-xs text-slate-700 hover:bg-slate-50'
+        }`;
+        markLearnedBtn.textContent = isLearned ? '✓ Đã thuộc quy tắc' : 'Đánh dấu đã hiểu';
+        markLearnedBtn.addEventListener('click', () => {
+          Storage.saveWordRating(word.id, 'easy');
+          this.updateHeaderStreak();
+          markLearnedBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-brand-600 text-white shadow-xs';
+          markLearnedBtn.textContent = '✓ Đã thuộc quy tắc';
+        });
+
+        footerRow.appendChild(markLearnedBtn);
+        item.appendChild(footerRow);
+
+        container.appendChild(item);
+        return;
+      }
+
       const item = document.createElement('div');
-      item.className = 'bg-slate-50/80 rounded-2xl p-3.5 space-y-2';
+      item.className = 'bg-slate-200/75 rounded-2xl p-3.5 space-y-2';
 
       // Compact Main Row: Từ vựng + IPA + Từ loại (POS) + Dịch | Button Sound + Icon Đánh dấu học lại
       // Ấn vào từ để xem chi tiết
