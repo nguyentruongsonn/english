@@ -1,0 +1,6 @@
+tests/
+scripts/
+server.js
+*.zip
+node_modules/
+.git/

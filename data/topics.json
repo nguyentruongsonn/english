@@ -1,0 +1,263 @@
+[
+  {
+    "id": "common",
+    "title_vi": "Từ vựng Thông dụng",
+    "title_en": "Common & Everyday Topics",
+    "icon": "📖",
+    "color": "sky",
+    "description": "Kho từ vựng giao tiếp & đời sống hàng ngày chia theo 14 chủ đề thực tế",
+    "is_group": true
+  },
+  {
+    "id": "toeic",
+    "title_vi": "Luyện thi TOEIC",
+    "title_en": "TOEIC Business & Workplace",
+    "icon": "🎯",
+    "color": "indigo",
+    "description": "Bộ từ vựng TOEIC thực chiến chia theo 6 chủ đề công sở, hợp đồng, tài chính & vận chuyển",
+    "is_group": true
+  },
+  {
+    "id": "toeic_office",
+    "parent_id": "toeic",
+    "title_vi": "Văn phòng & Hợp đồng",
+    "title_en": "Office, Contracts & HR",
+    "icon": "🏢",
+    "color": "blue",
+    "description": "Hợp đồng, tuyển dụng, nhân sự, quy định hành chính & đàm phán nơi làm việc"
+  },
+  {
+    "id": "toeic_business",
+    "parent_id": "toeic",
+    "title_vi": "Kinh doanh & Marketing",
+    "title_en": "Marketing, Sales & Strategy",
+    "icon": "📈",
+    "color": "purple",
+    "description": "Chiến lược kinh doanh, quảng bá thương hiệu, doanh số & đối thủ cạnh tranh"
+  },
+  {
+    "id": "toeic_finance",
+    "parent_id": "toeic",
+    "title_vi": "Tài chính & Ngân hàng",
+    "title_en": "Finance, Banking & Accounting",
+    "icon": "💳",
+    "color": "emerald",
+    "description": "Ngân sách, kiểm toán, hóa đơn, đầu tư, thuế & giao dịch ngân hàng"
+  },
+  {
+    "id": "toeic_travel",
+    "parent_id": "toeic",
+    "title_vi": "Công tác, Khách sạn & Ẩm thực",
+    "title_en": "Business Travel, Hotel & Dining",
+    "icon": "✈️",
+    "color": "sky",
+    "description": "Đặt phòng, lịch trình công tác, hàng không, tiếp khách & nhà hàng"
+  },
+  {
+    "id": "toeic_logistics",
+    "parent_id": "toeic",
+    "title_vi": "Mua sắm, Sản xuất & Vận chuyển",
+    "title_en": "Purchasing, Manufacturing & Shipping",
+    "icon": "🚚",
+    "color": "amber",
+    "description": "Kho bãi, đơn hàng, chuỗi cung ứng, bảo hành & kiểm định chất lượng"
+  },
+  {
+    "id": "toeic_tech",
+    "parent_id": "toeic",
+    "title_vi": "Công nghệ & Hội nghị",
+    "title_en": "IT, Office Tech & Conferences",
+    "icon": "💻",
+    "color": "cyan",
+    "description": "Hội thảo, thuyết trình, phần mềm văn phòng, bảo trì & truyền thông nội bộ"
+  },
+  {
+    "id": "ielts",
+    "title_vi": "Luyện thi IELTS",
+    "title_en": "IELTS Academic & Topics",
+    "icon": "🎓",
+    "color": "emerald",
+    "description": "Từ vựng IELTS Academic (AWL/NAWL) & 5 chủ đề trọng tâm Writing, Reading, Speaking",
+    "is_group": true
+  },
+  {
+    "id": "ielts_academic",
+    "parent_id": "ielts",
+    "title_vi": "Học thuật Cốt lõi (AWL)",
+    "title_en": "Academic Word List Core",
+    "icon": "🏛️",
+    "color": "indigo",
+    "description": "Từ vựng học thuật AWL & NAWL thiết yếu cho IELTS Reading và Writing Task 1 & 2"
+  },
+  {
+    "id": "ielts_environment",
+    "parent_id": "ielts",
+    "title_vi": "Môi trường & Năng lượng",
+    "title_en": "Environment, Climate & Energy",
+    "icon": "🌍",
+    "color": "green",
+    "description": "Biến đổi khí hậu, phát thải, năng lượng tái tạo, sinh thái & bảo tồn"
+  },
+  {
+    "id": "ielts_education",
+    "parent_id": "ielts",
+    "title_vi": "Giáo dục & Nghiên cứu",
+    "title_en": "Education, Learning & Research",
+    "icon": "📚",
+    "color": "blue",
+    "description": "Chương trình học, phương pháp sư phạm, đánh giá & nghiên cứu khoa học"
+  },
+  {
+    "id": "ielts_society",
+    "parent_id": "ielts",
+    "title_vi": "Xã hội, Đô thị & Pháp luật",
+    "title_en": "Society, Urbanization & Law",
+    "icon": "🏙️",
+    "color": "slate",
+    "description": "Đô thị hóa, nhân khẩu học, phúc lợi xã hội, bình đẳng & pháp luật"
+  },
+  {
+    "id": "ielts_health",
+    "parent_id": "ielts",
+    "title_vi": "Y tế & Sức khỏe Cộng đồng",
+    "title_en": "Health, Medicine & Lifestyle",
+    "icon": "🩺",
+    "color": "rose",
+    "description": "Phòng bệnh, dinh dưỡng, lối sống, y tế công cộng & tuổi thọ"
+  },
+  {
+    "id": "ielts_economy",
+    "parent_id": "ielts",
+    "title_vi": "Kinh tế & Toàn cầu hóa",
+    "title_en": "Economy, Trade & Globalization",
+    "icon": "📊",
+    "color": "orange",
+    "description": "Thương mại quốc tế, tăng trưởng kinh tế, năng suất & thị trường lao động"
+  },
+  {
+    "id": "daily_life",
+    "parent_id": "common",
+    "title_vi": "Nhà cửa & Sinh hoạt",
+    "title_en": "Home & Daily Routine",
+    "icon": "🏠",
+    "color": "#3B82F6",
+    "description": "Đồ dùng gia đình, phòng ốc, thói quen và công việc thường nhật."
+  },
+  {
+    "id": "travel",
+    "parent_id": "common",
+    "title_vi": "Du lịch & Giao thông",
+    "title_en": "Travel & Transport",
+    "icon": "✈️",
+    "color": "#10B981",
+    "description": "Sân bay, khách sạn, phương tiện, bản đồ và tham quan."
+  },
+  {
+    "id": "work",
+    "parent_id": "common",
+    "title_vi": "Công việc & Văn phòng",
+    "title_en": "Work & Office",
+    "icon": "💼",
+    "color": "#8B5CF6",
+    "description": "Nghề nghiệp, họp hành, dự án, kỹ năng và môi trường công sở."
+  },
+  {
+    "id": "business_finance",
+    "parent_id": "common",
+    "title_vi": "Kinh doanh & Tài chính",
+    "title_en": "Business & Finance",
+    "icon": "💰",
+    "color": "#EAB308",
+    "description": "Tiền bạc, ngân hàng, đầu tư, thị trường và kinh tế."
+  },
+  {
+    "id": "food",
+    "parent_id": "common",
+    "title_vi": "Ẩm thực & Nấu ăn",
+    "title_en": "Food & Cooking",
+    "icon": "🍔",
+    "color": "#F59E0B",
+    "description": "Món ăn, đồ uống, nhà hàng, hương vị và chế biến."
+  },
+  {
+    "id": "technology",
+    "parent_id": "common",
+    "title_vi": "Công nghệ & Khoa học",
+    "title_en": "Technology & Science",
+    "icon": "📱",
+    "color": "#06B6D4",
+    "description": "Máy tính, internet, phần mềm, kỹ thuật và khoa học."
+  },
+  {
+    "id": "hobbies_arts",
+    "parent_id": "common",
+    "title_vi": "Sở thích, Nghệ thuật & Thể thao",
+    "title_en": "Hobbies, Arts & Sports",
+    "icon": "🎨",
+    "color": "#EC4899",
+    "description": "Âm nhạc, phim ảnh, hội họa, thể thao và hoạt động giải trí."
+  },
+  {
+    "id": "shopping_fashion",
+    "parent_id": "common",
+    "title_vi": "Mua sắm & Thời trang",
+    "title_en": "Shopping & Fashion",
+    "icon": "🛍️",
+    "color": "#D946EF",
+    "description": "Quần áo, phụ kiện, giá cả, cửa hàng và mua bán."
+  },
+  {
+    "id": "health_body",
+    "parent_id": "common",
+    "title_vi": "Sức khỏe & Cơ thể",
+    "title_en": "Health & Body",
+    "icon": "🏥",
+    "color": "#EF4444",
+    "description": "Y tế, bệnh viện, triệu chứng, thể chất và bộ phận cơ thể."
+  },
+  {
+    "id": "education",
+    "parent_id": "common",
+    "title_vi": "Giáo dục & Học tập",
+    "title_en": "Education & Study",
+    "icon": "🎓",
+    "color": "#6366F1",
+    "description": "Trường học, đại học, bài thi, sách vở và nghiên cứu."
+  },
+  {
+    "id": "nature_weather",
+    "parent_id": "common",
+    "title_vi": "Thiên nhiên, Thời tiết & Môi trường",
+    "title_en": "Nature, Weather & Environment",
+    "icon": "🌿",
+    "color": "#22C55E",
+    "description": "Động thực vật, khí hậu, địa lý và bảo vệ môi trường."
+  },
+  {
+    "id": "family_society",
+    "parent_id": "common",
+    "title_vi": "Gia đình, Con người & Xã hội",
+    "title_en": "Family, People & Society",
+    "icon": "👨‍👩‍👧",
+    "color": "#0EA5E9",
+    "description": "Quan hệ gia đình, bạn bè, cộng đồng, pháp luật và chính trị."
+  },
+  {
+    "id": "emotions",
+    "parent_id": "common",
+    "title_vi": "Cảm xúc, Tính cách & Thái độ",
+    "title_en": "Emotions & Personality",
+    "icon": "😊",
+    "color": "#F43F5E",
+    "description": "Tâm trạng, biểu cảm, tình cảm và đặc điểm tính cách."
+  },
+  {
+    "id": "general_core",
+    "parent_id": "common",
+    "title_vi": "Giao tiếp & Diễn đạt cốt lõi",
+    "title_en": "Core Communication & Concepts",
+    "icon": "💬",
+    "color": "#64748B",
+    "description": "Động từ, tính từ, liên từ và khái niệm cốt lõi dùng trong mọi tình huống."
+  }
+]
