@@ -4,7 +4,7 @@
  * tự động fallback về CacheStorage khi offline hoàn toàn.
  */
 
-const CACHE_NAME = 'english-pwa-cache-v20';
+const CACHE_NAME = 'english-pwa-cache-v21';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -30,7 +30,13 @@ const ASSETS_TO_CACHE = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(ASSETS_TO_CACHE))
+      .then((cache) => Promise.all(
+        ASSETS_TO_CACHE.map((url) =>
+          fetch(url, { cache: 'no-store' })
+            .then((res) => (res && res.ok ? cache.put(url, res) : null))
+            .catch(() => null)
+        )
+      ))
       .then(() => self.skipWaiting())
   );
 });

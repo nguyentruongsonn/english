@@ -113,21 +113,31 @@ class AppController {
     if (settings && settings.reminder_enabled) {
       NotificationManager.scheduleDailyReminder(settings.reminder_time, () => this.getRandomWord());
     }
-
-    // Quick audio test button in header
-    document.getElementById('btn-quick-audio')?.addEventListener('click', () => {
-      AudioPlayer.speak('Welcome to Smart English Learning!');
-    });
   }
 
   registerServiceWorker() {
+    const CACHE_VER = 'english-pwa-cache-v21';
+    const BUILD_TAG = 'v21';
+
     if (typeof window !== 'undefined' && 'caches' in window) {
       caches.keys().then(keys => {
         keys
-          .filter(k => k.startsWith('english-pwa-cache-') && k !== 'english-pwa-cache-v20')
+          .filter(k => k.startsWith('english-pwa-cache') && k !== CACHE_VER)
           .forEach(oldKey => caches.delete(oldKey));
       }).catch(() => {});
     }
+
+    try {
+      if (typeof window !== 'undefined' && window.localStorage && window.localStorage.getItem('se_build_v') !== BUILD_TAG) {
+        window.localStorage.setItem('se_build_v', BUILD_TAG);
+        if ('caches' in window) {
+          caches.keys().then(keys => keys.forEach(k => {
+            if (k !== CACHE_VER) caches.delete(k);
+          })).catch(() => {});
+        }
+      }
+    } catch (e) {}
+
     if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
       let refreshing = false;
       navigator.serviceWorker.addEventListener('controllerchange', () => {
@@ -137,7 +147,7 @@ class AppController {
       });
 
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+        navigator.serviceWorker.register('./sw.js?v=21', { updateViaCache: 'none' })
           .then(reg => {
             console.log('ServiceWorker registered:', reg.scope);
             reg.update?.().catch(() => {});
@@ -185,13 +195,22 @@ class AppController {
   }
 
   async loadData() {
+    const fetchJsonNoStore = async (url, fallbackUrl) => {
+      try {
+        const res = await fetch(url, { cache: 'no-store' });
+        if (res && res.ok) return await res.json();
+      } catch (err) {}
+      const fallbackRes = await fetch(fallbackUrl);
+      return await fallbackRes.json();
+    };
+
     try {
-      const [topicsRes, vocabRes] = await Promise.all([
-        fetch('./data/topics.json', { cache: 'no-cache' }),
-        fetch('./data/vocabularies.json', { cache: 'no-cache' })
+      const [topicsData, vocabData] = await Promise.all([
+        fetchJsonNoStore('./data/topics.json?v=21', './data/topics.json'),
+        fetchJsonNoStore('./data/vocabularies.json?v=21', './data/vocabularies.json')
       ]);
-      this.topics = await topicsRes.json();
-      this.vocabularies = await vocabRes.json();
+      this.topics = Array.isArray(topicsData) ? topicsData : [];
+      this.vocabularies = Array.isArray(vocabData) ? vocabData : [];
 
       // Merge any cached online topic packs (TTL Cache) so offline sessions keep fetched words
       const cachedTopicWords = VocabApiService.getCachedTopicWords(this.topics.map(t => t.id));
@@ -598,7 +617,7 @@ class AppController {
     dailyWords.forEach(w => {
       const chip = document.createElement('button');
       chip.type = 'button';
-      chip.className = 'px-2.5 py-1 rounded-xl bg-slate-50 hover:bg-brand-50 border border-slate-200 hover:border-brand-200 text-left transition';
+      chip.className = 'px-2.5 py-1 rounded-xl bg-white hover:bg-brand-50 text-left transition';
       const wordSpan = document.createElement('span');
       wordSpan.className = 'text-[11px] font-bold text-slate-900';
       wordSpan.textContent = w.word || '';
@@ -675,25 +694,20 @@ class AppController {
 
   buildLockScreenArtwork(w, idx, total, topicLabel = '', allWords = []) {
     try {
-      const size = 512;
+      const size = 1024;
       const canvas = document.createElement('canvas');
       canvas.width = size;
       canvas.height = size;
       const ctx = canvas.getContext('2d');
       if (!ctx) return null;
 
-      // Deep ocean midnight gradient matching new Aqua S brand
+      // Deep ocean midnight gradient matching unified Aqua S palette
       const grad = ctx.createLinearGradient(0, 0, size, size);
       grad.addColorStop(0, '#061529');
       grad.addColorStop(0.55, '#0B2540');
       grad.addColorStop(1, '#041020');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, size, size);
-
-      // Subtle Aqua border
-      ctx.strokeStyle = 'rgba(0, 240, 254, 0.45)';
-      ctx.lineWidth = 5;
-      ctx.strokeRect(2.5, 2.5, size - 5, size - 5);
 
       const fontSans = '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
       const trimToWidth = (txt, maxW) => {
@@ -706,77 +720,94 @@ class AppController {
       };
 
       // Top Header Pill
-      ctx.fillStyle = 'rgba(0, 240, 254, 0.14)';
+      ctx.fillStyle = 'rgba(6, 182, 212, 0.16)';
       ctx.beginPath();
-      ctx.roundRect(20, 18, size - 40, 38, 19);
+      ctx.roundRect(40, 36, size - 80, 68, 34);
       ctx.fill();
 
-      ctx.fillStyle = '#67E8F9';
-      ctx.font = `bold 18px ${fontSans}`;
-      ctx.fillText(`SMART ENGLISH • HÔM NAY (${idx + 1}/${total})`, 34, 43);
+      ctx.fillStyle = '#06B6D4';
+      ctx.font = `bold 32px ${fontSans}`;
+      ctx.fillText(`SMART ENGLISH • HÔM NAY (${idx + 1}/${total})`, 70, 81);
 
       // Active Spotlight Card
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
       ctx.beginPath();
-      ctx.roundRect(20, 68, size - 40, 126, 18);
+      ctx.roundRect(40, 124, size - 80, 218, 32);
       ctx.fill();
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.5)';
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(6, 182, 212, 0.45)';
+      ctx.lineWidth = 3;
       ctx.stroke();
 
       // Word + IPA on active spotlight card
       ctx.fillStyle = '#FFFFFF';
-      let wordSize = 36;
+      let wordSize = 68;
       ctx.font = `bold ${wordSize}px ${fontSans}`;
       const wordStr = String(w.word || '');
-      while (wordSize > 22 && ctx.measureText(wordStr).width > size - 72) {
-        wordSize -= 2;
+      while (wordSize > 38 && ctx.measureText(wordStr).width > size - 140) {
+        wordSize -= 4;
         ctx.font = `bold ${wordSize}px ${fontSans}`;
       }
-      ctx.fillText(wordStr, 36, 112);
+      ctx.fillText(wordStr, 72, 206);
 
-      ctx.fillStyle = '#38BDF8';
-      ctx.font = `600 19px ${fontSans}`;
+      ctx.fillStyle = '#06B6D4';
+      ctx.font = `600 34px ${fontSans}`;
       const ipaPos = [w.ipa, w.part_of_speech ? `(${w.part_of_speech})` : ''].filter(Boolean).join(' ');
-      ctx.fillText(trimToWidth(ipaPos, size - 72), 36, 140);
+      ctx.fillText(trimToWidth(ipaPos, size - 140), 72, 256);
 
       ctx.fillStyle = '#F8FAFC';
-      ctx.font = `bold 22px ${fontSans}`;
-      ctx.fillText(trimToWidth(w.meaning_vi || '', size - 72), 36, 174);
+      ctx.font = `bold 38px ${fontSans}`;
+      ctx.fillText(trimToWidth(w.meaning_vi || '', size - 140), 72, 310);
 
-      // Daily Words Full List (shows up to 7 words per slide so 5-word daily pack renders 100% visible)
+      // Show ALL words of today on this single full-screen canvas (1 col up to 10, 2 cols up to 30)
       const listWords = Array.isArray(allWords) && allWords.length > 0 ? allWords : [w];
-      const perPage = 7;
-      const pageIdx = Math.floor(idx / perPage);
-      const start = pageIdx * perPage;
-      const visibleWords = listWords.slice(start, start + perPage);
-      const totalPages = Math.max(1, Math.ceil(listWords.length / perPage));
+      ctx.fillStyle = '#06B6D4';
+      ctx.font = `bold 26px ${fontSans}`;
+      ctx.fillText(`TOÀN BỘ TỪ VỰNG HÔM NAY (${listWords.length} TỪ)`, 44, 386);
 
-      ctx.fillStyle = '#7DD3FC';
-      ctx.font = `bold 15px ${fontSans}`;
-      const listHeader = totalPages > 1
-        ? `DANH SÁCH HÔM NAY (${listWords.length} TỪ • TRANG ${pageIdx + 1}/${totalPages})`
-        : `TẤT CẢ TỪ VỰNG HÔM NAY (${listWords.length} TỪ)`;
-      ctx.fillText(listHeader, 24, 220);
+      const useTwoCols = listWords.length > 10;
+      const startY = 406;
+      const availH = size - startY - 32;
 
-      visibleWords.forEach((item, offset) => {
-        const realIdx = start + offset;
-        const yTop = 232 + offset * 37;
-        const isActive = realIdx === idx;
-
-        if (isActive) {
-          ctx.fillStyle = 'rgba(0, 240, 254, 0.22)';
-          ctx.beginPath();
-          ctx.roundRect(20, yTop, size - 40, 32, 10);
-          ctx.fill();
-        }
-
-        ctx.fillStyle = isActive ? '#67E8F9' : '#CBD5E1';
-        ctx.font = `${isActive ? 'bold' : '600'} 19px ${fontSans}`;
-        const rowPrefix = isActive ? `▶ ${realIdx + 1}. ` : `${realIdx + 1}. `;
-        const rowText = `${rowPrefix}${item.word} — ${item.meaning_vi || ''}`;
-        ctx.fillText(trimToWidth(rowText, size - 60), 30, yTop + 23);
-      });
+      if (!useTwoCols) {
+        const rowH = Math.min(58, Math.floor(availH / Math.max(1, listWords.length)));
+        const fontPx = listWords.length <= 5 ? 36 : listWords.length <= 8 ? 30 : 26;
+        listWords.forEach((item, realIdx) => {
+          const yTop = startY + realIdx * rowH;
+          const isActive = realIdx === idx;
+          if (isActive) {
+            ctx.fillStyle = 'rgba(6, 182, 212, 0.24)';
+            ctx.beginPath();
+            ctx.roundRect(40, yTop, size - 80, rowH - 6, 14);
+            ctx.fill();
+          }
+          ctx.fillStyle = isActive ? '#67E8F9' : '#E2E8F0';
+          ctx.font = `${isActive ? 'bold' : '600'} ${fontPx}px ${fontSans}`;
+          const prefix = isActive ? `▶ ${realIdx + 1}. ` : `${realIdx + 1}. `;
+          ctx.fillText(trimToWidth(`${prefix}${item.word} — ${item.meaning_vi || ''}`, size - 110), 60, yTop + Math.round(rowH * 0.68));
+        });
+      } else {
+        const colW = (size - 100) / 2;
+        const rowsPerCol = Math.ceil(listWords.length / 2);
+        const rowH = Math.max(30, Math.min(44, Math.floor(availH / Math.max(1, rowsPerCol))));
+        const fontPx = rowsPerCol <= 10 ? 24 : 20;
+        listWords.forEach((item, realIdx) => {
+          const col = realIdx < rowsPerCol ? 0 : 1;
+          const row = col === 0 ? realIdx : realIdx - rowsPerCol;
+          const xLeft = 40 + col * (colW + 20);
+          const yTop = startY + row * rowH;
+          const isActive = realIdx === idx;
+          if (isActive) {
+            ctx.fillStyle = 'rgba(6, 182, 212, 0.24)';
+            ctx.beginPath();
+            ctx.roundRect(xLeft, yTop, colW, rowH - 4, 10);
+            ctx.fill();
+          }
+          ctx.fillStyle = isActive ? '#67E8F9' : '#E2E8F0';
+          ctx.font = `${isActive ? 'bold' : '600'} ${fontPx}px ${fontSans}`;
+          const prefix = `${realIdx + 1}. `;
+          ctx.fillText(trimToWidth(`${prefix}${item.word} — ${item.meaning_vi || ''}`, colW - 24), xLeft + 12, yTop + Math.round(rowH * 0.68));
+        });
+      }
 
       // Return Blob Object URL cleanly (revoke old one to prevent memory leaks)
       return new Promise((resolve) => {
@@ -795,6 +826,16 @@ class AppController {
     }
   }
 
+  openLockScreenFullscreen() {
+    const modal = document.getElementById('lockscreen-fullscreen-modal');
+    if (modal) modal.classList.remove('hidden');
+  }
+
+  closeLockScreenFullscreen() {
+    const modal = document.getElementById('lockscreen-fullscreen-modal');
+    if (modal) modal.classList.add('hidden');
+  }
+
   async updateDailyLockScreenCard(speakWord = true) {
     if (!this.dailyLockScreenWords || this.dailyLockScreenWords.length === 0) return;
     const total = this.dailyLockScreenWords.length;
@@ -807,6 +848,43 @@ class AppController {
     if (wordEl) wordEl.textContent = `${idx + 1}/${total} • ${w.word} ${w.ipa || ''}`.trim();
     if (meaningEl) meaningEl.textContent = w.meaning_vi || '';
 
+    // Update Full-Screen Lock Screen Board elements
+    const fsSub = document.getElementById('lockscreen-fs-subtitle');
+    const fsCounter = document.getElementById('lockscreen-fs-counter');
+    const fsWord = document.getElementById('lockscreen-fs-word');
+    const fsIpa = document.getElementById('lockscreen-fs-ipa');
+    const fsMeaning = document.getElementById('lockscreen-fs-meaning');
+    const fsList = document.getElementById('lockscreen-fs-list');
+    if (fsSub) fsSub.textContent = this.dailyLockScreenTopicLabel || 'Tất cả chủ đề';
+    if (fsCounter) fsCounter.textContent = `${idx + 1} / ${total}`;
+    if (fsWord) fsWord.textContent = w.word || '';
+    if (fsIpa) fsIpa.textContent = [w.ipa, w.part_of_speech ? `(${w.part_of_speech})` : ''].filter(Boolean).join(' ');
+    if (fsMeaning) fsMeaning.textContent = w.meaning_vi || '';
+
+    if (fsList) {
+      fsList.innerHTML = '';
+      this.dailyLockScreenWords.forEach((item, i) => {
+        const isCurrent = i === idx;
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = isCurrent
+          ? 'w-full text-left px-3.5 py-2.5 rounded-2xl bg-brand-600/30 border border-brand-500/60 flex items-center justify-between gap-2 transition'
+          : 'w-full text-left px-3.5 py-2.5 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center justify-between gap-2 transition';
+        row.innerHTML = `
+          <div class="min-w-0">
+            <p class="text-sm font-bold ${isCurrent ? 'text-white' : 'text-slate-100'} truncate">${i + 1}. ${item.word}</p>
+            <p class="text-xs text-slate-300 truncate">${item.meaning_vi || ''}</p>
+          </div>
+          <span class="text-[11px] font-mono text-brand-500 shrink-0">${item.ipa || ''}</span>
+        `;
+        row.addEventListener('click', () => {
+          this.dailyLockScreenIndex = i;
+          this.updateDailyLockScreenCard(true);
+        });
+        fsList.appendChild(row);
+      });
+    }
+
     const allListWrap = document.getElementById('daily-lockscreen-all-list');
     if (allListWrap) {
       allListWrap.innerHTML = '';
@@ -815,8 +893,8 @@ class AppController {
         pill.type = 'button';
         const isCurrent = i === idx;
         pill.className = isCurrent
-          ? 'px-2 py-0.5 rounded-lg bg-cyan-500/25 border border-cyan-300/60 text-cyan-200 text-[10px] font-bold transition'
-          : 'px-2 py-0.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 text-[10px] font-medium transition';
+          ? 'px-2 py-0.5 rounded-lg bg-brand-600/30 text-brand-200 text-[10px] font-bold transition'
+          : 'px-2 py-0.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 text-[10px] font-medium transition';
         pill.textContent = `${i + 1}. ${item.word} (${item.meaning_vi})`;
         pill.addEventListener('click', () => {
           this.dailyLockScreenIndex = i;
@@ -840,11 +918,14 @@ class AppController {
           .join(' • ');
 
         navigator.mediaSession.metadata = new MediaMetadata({
-          title: `▶ ${w.word} — ${w.meaning_vi || ''}`.trim(),
+          title: `${w.word} — ${w.meaning_vi || ''}`.trim(),
           artist: `[${idx + 1}/${total}] ${w.ipa ? w.ipa + ' • ' : ''}${this.dailyLockScreenWords.map(item => item.word).join(', ')}`,
           album: allCompact,
           artwork: [
-            ...(artworkUrl ? [{ src: artworkUrl, sizes: '512x512', type: 'image/png' }] : []),
+            ...(artworkUrl ? [
+              { src: artworkUrl, sizes: '1024x1024', type: 'image/png' },
+              { src: artworkUrl, sizes: '512x512', type: 'image/png' }
+            ] : []),
             { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }
           ]
         });
@@ -899,6 +980,7 @@ class AppController {
     const lockAudioBtn = document.getElementById('btn-daily-lockscreen-audio');
     if (lockAudioBtn) lockAudioBtn.textContent = 'Màn hình khóa';
     document.getElementById('daily-lockscreen-status')?.classList.add('hidden');
+    this.closeLockScreenFullscreen();
   }
 
   async sendDailyWordsNotification(dailyWords = [], dateStr = '', topicLabel = '') {
@@ -949,8 +1031,22 @@ class AppController {
 
     const prevBtn = document.getElementById('btn-lockscreen-prev');
     const nextBtn = document.getElementById('btn-lockscreen-next');
+    const expandBtn = document.getElementById('btn-lockscreen-expand');
+    const fsCloseBtn = document.getElementById('btn-lockscreen-fs-close');
+    const fsStopBtn = document.getElementById('btn-lockscreen-fs-stop');
+    const fsPrevBtn = document.getElementById('btn-lockscreen-fs-prev');
+    const fsNextBtn = document.getElementById('btn-lockscreen-fs-next');
+
     if (prevBtn) prevBtn.onclick = () => this.stepDailyLockScreenWord(-1);
     if (nextBtn) nextBtn.onclick = () => this.stepDailyLockScreenWord(1);
+    if (expandBtn) expandBtn.onclick = () => this.openLockScreenFullscreen();
+    if (fsCloseBtn) fsCloseBtn.onclick = () => this.closeLockScreenFullscreen();
+    if (fsStopBtn) fsStopBtn.onclick = () => this.stopDailyLockScreenPlayer();
+    if (fsPrevBtn) fsPrevBtn.onclick = () => this.stepDailyLockScreenWord(-1);
+    if (fsNextBtn) fsNextBtn.onclick = () => this.stepDailyLockScreenWord(1);
+
+    // Open full-screen lock-screen board right away for immediate full-screen visibility
+    this.openLockScreenFullscreen();
 
     if (typeof navigator !== 'undefined' && 'mediaSession' in navigator && typeof navigator.mediaSession.setActionHandler === 'function') {
       try {
@@ -1013,7 +1109,7 @@ class AppController {
     if (parentGroup) {
       const backGroupBtn = document.createElement('button');
       backGroupBtn.type = 'button';
-      backGroupBtn.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 border bg-indigo-50 text-indigo-700 border-indigo-200 hover:bg-indigo-100 transition';
+      backGroupBtn.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 bg-brand-50 text-brand-700 hover:bg-brand-100 transition';
       backGroupBtn.textContent = `← ${parentGroup.title_vi}`;
       backGroupBtn.addEventListener('click', () => {
         this.activeParentTopicId = parentGroup.id;
@@ -1026,14 +1122,14 @@ class AppController {
       const btn = document.createElement('button');
       btn.type = 'button';
       const isSelected = activeTopicId === id && !isLocked;
-      btn.className = `px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 border transition ${
+      btn.className = `px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 transition ${
         isSelected
-          ? 'bg-brand-600 text-white border-brand-600 shadow-xs'
+          ? 'bg-brand-600 text-white'
           : isLocked
-            ? 'bg-amber-50/70 text-amber-800 border-amber-200 hover:bg-amber-100 opacity-85'
-            : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+            ? 'bg-slate-100 text-slate-400 hover:bg-slate-200'
+            : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
       }`;
-      btn.textContent = isLocked ? `🔒 ${icon} ${label}` : `${icon} ${label}`;
+      btn.textContent = label;
       btn.addEventListener('click', () => {
         if (isLocked) {
           this.openVipModal();
@@ -1138,23 +1234,22 @@ class AppController {
     const btnAll = document.getElementById('btn-filter-all');
     const btnNoted = document.getElementById('btn-filter-noted');
     if (this.listFilter === 'all') {
-      btnAll?.classList.add('bg-brand-50', 'text-brand-600', 'border-brand-200', 'font-bold');
-      btnAll?.classList.remove('bg-slate-50', 'text-slate-600', 'border-slate-200', 'font-medium');
-      btnNoted?.classList.remove('bg-brand-50', 'text-brand-600', 'border-brand-200', 'font-bold');
-      btnNoted?.classList.add('bg-slate-50', 'text-slate-600', 'border-slate-200', 'font-medium');
+      btnAll?.classList.add('bg-brand-50', 'text-brand-700', 'font-bold');
+      btnAll?.classList.remove('bg-slate-100', 'text-slate-600', 'font-medium');
+      btnNoted?.classList.remove('bg-brand-50', 'text-brand-700', 'font-bold');
+      btnNoted?.classList.add('bg-slate-100', 'text-slate-600', 'font-medium');
     } else {
-      btnNoted?.classList.add('bg-brand-50', 'text-brand-600', 'border-brand-200', 'font-bold');
-      btnNoted?.classList.remove('bg-slate-50', 'text-slate-600', 'border-slate-200', 'font-medium');
-      btnAll?.classList.remove('bg-brand-50', 'text-brand-600', 'border-brand-200', 'font-bold');
-      btnAll?.classList.add('bg-slate-50', 'text-slate-600', 'border-slate-200', 'font-medium');
+      btnNoted?.classList.add('bg-brand-50', 'text-brand-700', 'font-bold');
+      btnNoted?.classList.remove('bg-slate-100', 'text-slate-600', 'font-medium');
+      btnAll?.classList.remove('bg-brand-50', 'text-brand-700', 'font-bold');
+      btnAll?.classList.add('bg-slate-100', 'text-slate-600', 'font-medium');
     }
 
     if (displayWords.length === 0) {
       container.innerHTML = `
-        <div class="text-center py-8 px-4 bg-white rounded-2xl border border-slate-100">
-          <p class="text-2xl mb-2">📝</p>
+        <div class="text-center py-8 px-4 bg-slate-50/80 rounded-2xl">
           <p class="text-xs font-bold text-slate-700">Chưa có từ nào được đánh dấu hoặc ghi chú</p>
-          <p class="text-[11px] text-slate-400 mt-1">Chuyển về tab "Tất cả" và ấn 📝 để đánh dấu từ cần học lại lần sau!</p>
+          <p class="text-[11px] text-slate-400 mt-1">Chuyển về tab "Tất cả" để đánh dấu từ cần học lại lần sau.</p>
         </div>
       `;
       return;
@@ -1186,7 +1281,7 @@ class AppController {
         : '';
 
       const item = document.createElement('div');
-      item.className = 'bg-white rounded-2xl p-3.5 border border-slate-100 shadow-xs space-y-2';
+      item.className = 'bg-slate-50/80 rounded-2xl p-3.5 space-y-2';
 
       // Compact Main Row: Từ vựng + IPA + Từ loại (POS) + Dịch | Button Sound + Icon Đánh dấu học lại
       // Ấn vào từ để xem chi tiết
@@ -1209,7 +1304,7 @@ class AppController {
       ipaText.textContent = word.ipa || '';
 
       const posBadge = document.createElement('span');
-      posBadge.className = 'px-2 py-0.5 rounded bg-indigo-50 text-brand-600 text-[10px] font-bold uppercase';
+      posBadge.className = 'px-2 py-0.5 rounded bg-brand-50 text-brand-700 text-[10px] font-bold uppercase';
       posBadge.textContent = word.part_of_speech || 'word';
 
       wordLine.appendChild(wordHeading);
@@ -1229,7 +1324,7 @@ class AppController {
 
       const speakBtn = document.createElement('button');
       speakBtn.type = 'button';
-      speakBtn.className = 'w-9 h-9 rounded-full bg-brand-50 text-brand-600 hover:bg-brand-100 flex items-center justify-center transition active:scale-90';
+      speakBtn.className = 'w-9 h-9 rounded-full bg-white text-brand-600 hover:bg-brand-50 flex items-center justify-center transition active:scale-90';
       speakBtn.title = 'Nghe phát âm';
       speakBtn.setAttribute('aria-label', `Phát âm ${word.word}`);
       speakBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" /></svg>`;
@@ -1246,10 +1341,10 @@ class AppController {
           : 'Đánh dấu học lại lần sau';
         noteToggleBtn.setAttribute('aria-label', `Đánh dấu học lại ${word.word}`);
         noteToggleBtn.setAttribute('aria-pressed', isBookmarked ? 'true' : 'false');
-        noteToggleBtn.className = `w-9 h-9 rounded-full flex items-center justify-center transition active:scale-90 border ${
+        noteToggleBtn.className = `w-9 h-9 rounded-full flex items-center justify-center transition active:scale-90 ${
           isBookmarked
-            ? 'bg-amber-100 text-amber-600 border-amber-400 ring-1 ring-amber-300 shadow-xs'
-            : 'bg-slate-100 text-slate-500 border-slate-200 hover:bg-slate-200'
+            ? 'bg-brand-600 text-white'
+            : 'bg-white text-slate-400 hover:bg-slate-100'
         }`;
         noteToggleBtn.innerHTML = `<svg class="w-4 h-4" fill="${isBookmarked ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" /></svg>`;
       };
@@ -1263,27 +1358,27 @@ class AppController {
 
       // Expandable Detail + Note Drawer (Hidden until clicking word)
       const drawer = document.createElement('div');
-      drawer.className = 'hidden pt-2.5 mt-1 border-t border-slate-100 space-y-2';
+      drawer.className = 'hidden pt-2.5 mt-1 border-t border-slate-200/70 space-y-2';
 
       const detailMeta = document.createElement('div');
       detailMeta.className = 'flex items-center justify-between gap-2';
       const detailLabel = document.createElement('span');
       detailLabel.className = 'text-[10px] font-bold uppercase tracking-wider text-slate-400';
-      detailLabel.textContent = isBookmarked ? '📌 Đã đánh dấu học lại lần sau' : 'Chi tiết từ vựng';
+      detailLabel.textContent = isBookmarked ? 'Đã đánh dấu học lại lần sau' : 'Chi tiết từ vựng';
       const markLearnedBtn = document.createElement('button');
       markLearnedBtn.type = 'button';
       const wordProg = Storage.getWordProgress(word.id);
       const isLearned = wordProg && wordProg.level >= 2;
-      markLearnedBtn.className = `px-2 py-0.5 rounded-lg text-[10px] font-bold border transition ${
+      markLearnedBtn.className = `px-2 py-0.5 rounded-lg text-[10px] font-bold transition ${
         isLearned
-          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-          : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-emerald-50 hover:text-emerald-700'
+          ? 'bg-brand-600 text-white'
+          : 'bg-white text-slate-600 hover:bg-brand-50 hover:text-brand-700'
       }`;
-      markLearnedBtn.textContent = isLearned ? '✓ Đã thuộc' : '☆ Đánh dấu đã thuộc';
+      markLearnedBtn.textContent = isLearned ? '✓ Đã thuộc' : 'Đánh dấu đã thuộc';
       markLearnedBtn.addEventListener('click', () => {
         Storage.saveWordRating(word.id, 'easy');
         this.updateHeaderStreak();
-        markLearnedBtn.className = 'px-2 py-0.5 rounded-lg text-[10px] font-bold border bg-emerald-50 text-emerald-700 border-emerald-200';
+        markLearnedBtn.className = 'px-2 py-0.5 rounded-lg text-[10px] font-bold bg-brand-600 text-white';
         markLearnedBtn.textContent = '✓ Đã thuộc';
       });
       detailMeta.appendChild(detailLabel);
@@ -1292,20 +1387,20 @@ class AppController {
 
       if (word.explanation_vi || word.usage_notes || collocationsText || ex) {
         const extraBox = document.createElement('div');
-        extraBox.className = 'text-[11px] text-slate-600 bg-slate-50 p-2.5 rounded-xl space-y-1 leading-relaxed';
+        extraBox.className = 'text-[11px] text-slate-600 bg-white p-2.5 rounded-xl space-y-1 leading-relaxed';
         if (word.explanation_vi) {
           const p = document.createElement('p');
-          p.textContent = `💡 Giải thích: ${word.explanation_vi}`;
+          p.textContent = `Giải thích: ${word.explanation_vi}`;
           extraBox.appendChild(p);
         }
         if (word.usage_notes) {
           const p = document.createElement('p');
-          p.textContent = `📌 Cách dùng: ${word.usage_notes}`;
+          p.textContent = `Cách dùng: ${word.usage_notes}`;
           extraBox.appendChild(p);
         }
         if (collocationsText) {
           const p = document.createElement('p');
-          p.textContent = `🔗 Cụm từ hay đi kèm: ${collocationsText}`;
+          p.textContent = `Cụm từ đi kèm: ${collocationsText}`;
           extraBox.appendChild(p);
         }
         if (ex) {
@@ -1313,11 +1408,11 @@ class AppController {
           exRow.className = 'pt-1 flex items-start justify-between gap-2';
           const p = document.createElement('p');
           p.className = 'italic text-slate-700 flex-1';
-          p.textContent = `💬 "${ex.en}" — ${ex.vi}`;
+          p.textContent = `"${ex.en}" — ${ex.vi}`;
           const exSpeak = document.createElement('button');
           exSpeak.type = 'button';
           exSpeak.className = 'text-[10px] font-bold text-brand-600 shrink-0 hover:underline';
-          exSpeak.textContent = '🔊 Nghe câu';
+          exSpeak.textContent = 'Nghe câu';
           exSpeak.addEventListener('click', () => AudioPlayer.speak(ex.en, 'en-US', getSpeechRate()));
           exRow.appendChild(p);
           exRow.appendChild(exSpeak);
@@ -1327,15 +1422,15 @@ class AppController {
       }
 
       const noteSection = document.createElement('div');
-      noteSection.className = `p-2.5 rounded-xl border space-y-1.5 ${existingNote ? 'bg-amber-50/70 border-amber-200' : 'bg-slate-50/70 border-slate-200'}`;
+      noteSection.className = `p-2.5 rounded-xl space-y-1.5 ${existingNote ? 'bg-brand-50/70' : 'bg-white'}`;
 
       const noteHeader = document.createElement('div');
       noteHeader.className = 'flex items-center justify-between';
       const noteLabel = document.createElement('label');
       noteLabel.className = 'text-[11px] font-bold text-slate-700';
-      noteLabel.textContent = '📝 Ghi chú ghi nhớ của bạn:';
+      noteLabel.textContent = 'Ghi chú của bạn:';
       const noteSavedBadge = document.createElement('span');
-      noteSavedBadge.className = 'text-[10px] text-emerald-600 font-bold hidden';
+      noteSavedBadge.className = 'text-[10px] text-brand-600 font-bold hidden';
       noteSavedBadge.textContent = 'Đã lưu ✓';
       noteHeader.appendChild(noteLabel);
       noteHeader.appendChild(noteSavedBadge);
@@ -1343,7 +1438,7 @@ class AppController {
       const noteTextarea = document.createElement('textarea');
       noteTextarea.rows = 2;
       noteTextarea.placeholder = 'Nhập mẹo nhớ, ngữ cảnh hoặc ví dụ riêng...';
-      noteTextarea.className = 'w-full text-xs p-2 rounded-xl border border-slate-200 focus:border-brand-500 outline-none resize-none bg-white';
+      noteTextarea.className = 'w-full text-xs p-2 rounded-xl bg-slate-50 focus:bg-white outline-none resize-none';
       noteTextarea.value = existingNote;
 
       const noteFooter = document.createElement('div');
@@ -1355,14 +1450,14 @@ class AppController {
       const saveNoteBtn = document.createElement('button');
       saveNoteBtn.type = 'button';
       saveNoteBtn.className = 'px-2.5 py-1 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-[11px] font-bold transition active:scale-95';
-      saveNoteBtn.textContent = '💾 Lưu ghi chú';
+      saveNoteBtn.textContent = 'Lưu ghi chú';
 
       let itemSaveTimer = null;
       const commitItemNote = (showFlash = true) => {
         const val = noteTextarea.value;
         Storage.saveWordNote(word.id, val);
         const hasNote = Boolean(val.trim());
-        noteSection.className = `p-2.5 rounded-xl border space-y-1.5 ${hasNote ? 'bg-amber-50/70 border-amber-200' : 'bg-slate-50/70 border-slate-200'}`;
+        noteSection.className = `p-2.5 rounded-xl space-y-1.5 ${hasNote ? 'bg-brand-50/70' : 'bg-white'}`;
         if (showFlash) {
           noteSavedBadge.classList.remove('hidden');
           setTimeout(() => noteSavedBadge.classList.add('hidden'), 1800);
@@ -1384,12 +1479,12 @@ class AppController {
         drawer.classList.toggle('hidden');
       });
 
-      // Click 📝 icon -> toggle bookmark / mark for next study session
+      // Click bookmark button -> toggle bookmark / mark for next study session
       noteToggleBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         isBookmarked = Storage.toggleWordBookmark(word.id);
         applyBookmarkStyle();
-        detailLabel.textContent = isBookmarked ? '📌 Đã đánh dấu học lại lần sau' : 'Chi tiết từ vựng';
+        detailLabel.textContent = isBookmarked ? 'Đã đánh dấu học lại lần sau' : 'Chi tiết từ vựng';
         if (this.listFilter === 'noted' && !isBookmarked && !noteTextarea.value.trim()) {
           this.renderTopicWordsList();
         }
@@ -1497,13 +1592,13 @@ class AppController {
 
     if (!this.isVipUser() && (this.studyLockedRemainder || 0) > 0) {
       const vipLockBanner = document.createElement('div');
-      vipLockBanner.className = 'mt-3 p-4 rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 flex items-center justify-between gap-3 shadow-xs';
+      vipLockBanner.className = 'mt-3 p-4 rounded-2xl bg-[#061529] text-white flex items-center justify-between gap-3';
       vipLockBanner.innerHTML = `
         <div class="space-y-0.5 min-w-0">
-          <p class="text-xs font-black text-amber-900">🔒 Giới hạn tài khoản Miễn phí (1 chủ đề đầu • tối đa 100 từ/chương)</p>
-          <p class="text-[11px] text-amber-700">Còn <strong>${this.studyLockedRemainder.toLocaleString('vi-VN')}</strong> từ nâng cao đang bị khóa. Mở khóa toàn bộ với gói VIP!</p>
+          <p class="text-xs font-black text-white">Giới hạn tài khoản Miễn phí (1 chủ đề đầu • tối đa 100 từ/chương)</p>
+          <p class="text-[11px] text-slate-300">Còn <strong>${this.studyLockedRemainder.toLocaleString('vi-VN')}</strong> mục đang khóa. Mở khóa toàn bộ với gói VIP.</p>
         </div>
-        <button type="button" class="btn-upgrade-vip-inline px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-black shrink-0 shadow-xs transition">Mở khóa VIP</button>
+        <button type="button" class="btn-upgrade-vip-inline px-3 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shrink-0 transition">Mở khóa VIP</button>
       `;
       vipLockBanner.querySelector('.btn-upgrade-vip-inline')?.addEventListener('click', () => {
         this.openVipModal();
@@ -1654,9 +1749,9 @@ class AppController {
     if (countEl) countEl.textContent = String(count);
     if (btn) {
       if (this.practiceScopeType === 'mistakes') {
-        btn.className = 'px-2.5 py-1.5 rounded-xl bg-rose-600 text-white border border-rose-600 font-bold text-[11px] transition shrink-0 shadow-xs';
+        btn.className = 'px-2.5 py-1.5 rounded-xl bg-[#061529] text-white font-bold text-[11px] transition shrink-0';
       } else {
-        btn.className = 'px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-[11px] transition shrink-0';
+        btn.className = 'px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 font-bold text-[11px] transition shrink-0';
       }
     }
   }
@@ -1775,9 +1870,9 @@ class AppController {
       const renderBookmarkState = () => {
         const isBookmarked = Storage.isWordBookmarked(currentWord.id);
         bookmarkBtn.className = isBookmarked
-          ? 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full border bg-amber-50 text-amber-700 border-amber-200 text-[11px] font-bold transition active:scale-95'
-          : 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full border bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100 text-[11px] font-bold transition active:scale-95';
-        bookmarkBtn.innerHTML = isBookmarked ? '<span>⭐ Đã đánh dấu học sau</span>' : '<span>🔖 Đánh dấu học sau</span>';
+          ? 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-600 text-white text-[11px] font-bold transition active:scale-95'
+          : 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 text-[11px] font-bold transition active:scale-95';
+        bookmarkBtn.innerHTML = isBookmarked ? '<span>Đã đánh dấu</span>' : '<span>Đánh dấu học sau</span>';
       };
       renderBookmarkState();
       bookmarkBtn.onclick = () => {
@@ -2340,19 +2435,19 @@ class AppController {
         wTitle.textContent = entry.word;
 
         const posEl = document.createElement('span');
-        posEl.className = 'px-1.5 py-0.5 rounded bg-indigo-50 text-brand-600 text-[10px] font-bold uppercase';
+        posEl.className = 'px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 text-[10px] font-bold uppercase';
         posEl.textContent = entry.part_of_speech || 'word';
 
         const cacheBadge = document.createElement('span');
         if (entry.cacheStatus === 'fresh') {
-          cacheBadge.className = 'px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold';
-          cacheBadge.textContent = `⚡ Từ Cache (${formatRemainingTTL(entry.remainingMs)})`;
+          cacheBadge.className = 'px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-bold';
+          cacheBadge.textContent = `Cache (${formatRemainingTTL(entry.remainingMs)})`;
         } else if (entry.cacheStatus === 'stale-offline') {
-          cacheBadge.className = 'px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold';
-          cacheBadge.textContent = '🟠 Offline (Cache cũ)';
+          cacheBadge.className = 'px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 text-[10px] font-bold';
+          cacheBadge.textContent = 'Offline (Cache cũ)';
         } else {
-          cacheBadge.className = 'px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold';
-          cacheBadge.textContent = '🌐 Tải Online -> Đã lưu Cache';
+          cacheBadge.className = 'px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 text-[10px] font-bold';
+          cacheBadge.textContent = 'Online -> Cache';
         }
 
         titleRow.appendChild(wTitle);
@@ -2368,8 +2463,8 @@ class AppController {
 
         const speakBtn = document.createElement('button');
         speakBtn.type = 'button';
-        speakBtn.className = 'px-2.5 py-1 rounded-lg bg-brand-50 text-brand-600 font-bold text-[11px] hover:bg-brand-100 shrink-0';
-        speakBtn.textContent = '🔊 Nghe';
+        speakBtn.className = 'px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 font-bold text-[11px] hover:bg-brand-100 shrink-0';
+        speakBtn.textContent = 'Nghe';
         speakBtn.addEventListener('click', () => {
           const rate = parseFloat(Storage.getSettings().speech_rate) || 1.0;
           AudioPlayer.speak(entry.word, 'en-US', rate);
@@ -2394,15 +2489,15 @@ class AppController {
         const noteInput = document.createElement('input');
         noteInput.type = 'text';
         noteInput.placeholder = 'Thêm ghi chú cá nhân cho từ này (tùy chọn)...';
-        noteInput.className = 'w-full px-2.5 py-1.5 rounded-lg border border-amber-200 bg-amber-50/50 text-[11px] outline-none focus:border-amber-500';
+        noteInput.className = 'w-full px-2.5 py-1.5 rounded-lg bg-slate-50 text-[11px] outline-none focus:bg-white';
 
         const saveBtn = document.createElement('button');
         saveBtn.type = 'button';
         const alreadySaved = this.vocabularies.some(v => (v.word || '').toLowerCase() === entry.word.toLowerCase());
         saveBtn.className = alreadySaved
           ? 'w-full py-2 rounded-xl bg-slate-200 text-slate-600 font-bold text-[11px]'
-          : 'w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] transition';
-        saveBtn.textContent = alreadySaved ? '✓ Đã có trong kho từ vựng' : '➕ Lưu vào sổ từ vựng của tôi';
+          : 'w-full py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-[11px] transition';
+        saveBtn.textContent = alreadySaved ? '✓ Đã có trong kho từ vựng' : 'Lưu vào sổ từ vựng của tôi';
         saveBtn.disabled = alreadySaved;
 
         saveBtn.addEventListener('click', () => {

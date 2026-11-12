@@ -4,11 +4,11 @@
    ======================================================== */
 
 :root {
-  --brand-50: #EEF2FF;
-  --brand-100: #E0E7FF;
-  --brand-500: #6366F1;
-  --brand-600: #4F46E5;
-  --brand-700: #4338CA;
+  --brand-50: #ECFEFF;
+  --brand-100: #CFFAFE;
+  --brand-500: #06B6D4;
+  --brand-600: #0891B2;
+  --brand-700: #0E7490;
 }
 
 *, ::before, ::after {
