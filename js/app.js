@@ -116,8 +116,8 @@ class AppController {
   }
 
   registerServiceWorker() {
-    const CACHE_VER = 'english-pwa-cache-v23';
-    const BUILD_TAG = 'v22';
+    const CACHE_VER = 'english-pwa-cache-v24';
+    const BUILD_TAG = 'v24';
 
     if (typeof window !== 'undefined' && 'caches' in window) {
       caches.keys().then(keys => {
@@ -1764,19 +1764,6 @@ class AppController {
       wordLine.appendChild(wordHeading);
       if (word.ipa) wordLine.appendChild(ipaText);
       wordLine.appendChild(posBadge);
-
-      if (existingNote.trim().length > 0) {
-        const notePill = document.createElement('button');
-        notePill.type = 'button';
-        notePill.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[10px] font-bold hover:bg-amber-200 transition active:scale-95';
-        notePill.innerHTML = `<span>📝</span><span class="max-w-[120px] truncate">${existingNote}</span>`;
-        notePill.title = 'Bấm để phóng to ghi chú';
-        notePill.addEventListener('click', (e) => {
-          e.stopPropagation();
-          this.openNoteZoomModal(word);
-        });
-        wordLine.appendChild(notePill);
-      }
 
       const meaningDiv = document.createElement('p');
       meaningDiv.className = 'text-sm font-bold text-brand-600 leading-snug';
