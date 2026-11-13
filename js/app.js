@@ -276,19 +276,134 @@ class AppController {
       }
     });
 
+    // Practice bookmarked & noted words directly from Home
+    document.getElementById('btn-practice-bookmarked')?.addEventListener('click', () => {
+      this.startBookmarkedPractice();
+    });
+
+    // Study View header practice button
+    document.getElementById('btn-study-practice')?.addEventListener('click', () => {
+      if (this.listFilter === 'noted') {
+        this.startBookmarkedPractice();
+      } else if (this.currentStudyTopic?.id) {
+        this.practiceChapterId = 'all';
+        this.practiceTopicId = this.currentStudyTopic.id;
+        this.switchView('quiz');
+        this.startPractice('standard');
+      } else {
+        this.switchView('quiz');
+        this.startPractice('standard');
+      }
+    });
+
+    // Lockscreen playback trigger from Home
+    document.getElementById('btn-daily-lockscreen-audio')?.addEventListener('click', () => {
+      const accessibleWords = this.getAccessibleVocabularies();
+      this.toggleDailyLockScreenAudio(accessibleWords.slice(0, 20), 'Từ vựng');
+    });
+
+    // Note Zoom Modal actions
+    document.getElementById('btn-close-note-zoom')?.addEventListener('click', () => {
+      this.closeNoteZoomModal();
+    });
+    document.getElementById('btn-save-note-zoom')?.addEventListener('click', () => {
+      this.closeNoteZoomModal();
+    });
+    const zoomTextarea = document.getElementById('note-zoom-textarea');
+    if (zoomTextarea) {
+      let zoomTimer = null;
+      zoomTextarea.addEventListener('input', () => {
+        if (!this.activeNoteZoomWord) return;
+        clearTimeout(zoomTimer);
+        zoomTimer = setTimeout(() => {
+          Storage.saveWordNote(this.activeNoteZoomWord.id, zoomTextarea.value);
+          const statusEl = document.getElementById('note-zoom-status');
+          if (statusEl) {
+            statusEl.classList.remove('hidden');
+            setTimeout(() => statusEl.classList.add('hidden'), 1500);
+          }
+        }, 300);
+      });
+    }
+
     // Universal gesture: Lướt từ trái sang phải là quay lại (Swipe from left to right = Back)
     this.bindSwipeNavigation();
   }
 
   /**
+   * Mở modal phóng to ghi chú cá nhân cho từ / quy tắc ngữ pháp
+   */
+  openNoteZoomModal(word) {
+    if (!word) return;
+    this.activeNoteZoomWord = word;
+    const modal = document.getElementById('modal-note-zoom');
+    const wordEl = document.getElementById('note-zoom-word');
+    const posEl = document.getElementById('note-zoom-pos');
+    const meaningEl = document.getElementById('note-zoom-meaning');
+    const textarea = document.getElementById('note-zoom-textarea');
+    const statusEl = document.getElementById('note-zoom-status');
+
+    if (wordEl) wordEl.textContent = word.word || '';
+    if (posEl) posEl.textContent = word.part_of_speech || '';
+    if (meaningEl) meaningEl.textContent = word.meaning_vi || '';
+    if (textarea) {
+      textarea.value = Storage.getWordNote(word.id);
+      setTimeout(() => textarea.focus(), 100);
+    }
+    if (statusEl) statusEl.classList.add('hidden');
+    if (modal) modal.classList.remove('hidden');
+  }
+
+  /**
+   * Đóng modal phóng to ghi chú cá nhân và đồng bộ dữ liệu
+   */
+  closeNoteZoomModal() {
+    const modal = document.getElementById('modal-note-zoom');
+    const textarea = document.getElementById('note-zoom-textarea');
+    if (this.activeNoteZoomWord && textarea) {
+      Storage.saveWordNote(this.activeNoteZoomWord.id, textarea.value);
+    }
+    this.activeNoteZoomWord = null;
+    if (modal) modal.classList.add('hidden');
+    if (this.activeView === 'study') {
+      this.renderTopicWordsList();
+    }
+  }
+
+  /**
+   * Luyện tập riêng các từ và cấu trúc đã đánh dấu 🔖 & có ghi chú
+   */
+  startBookmarkedPractice() {
+    const accessibleVocabs = this.getAccessibleVocabularies();
+    const savedWords = accessibleVocabs.filter(
+      w => Storage.isWordBookmarked(w.id) || Storage.getWordNote(w.id).trim().length > 0
+    );
+    if (savedWords.length === 0) {
+      alert('Bạn chưa đánh dấu từ vựng nào để luyện tập. Hãy bấm biểu tượng 🔖 trên các từ hoặc quy tắc ngữ pháp để lưu vào đây nhé!');
+      return;
+    }
+    this.practiceChapterId = 'bookmarked';
+    this.practiceTopicId = 'all';
+    this.switchView('quiz');
+    this.startPractice('bookmarked');
+  }
+
+  /**
    * Universal "Quay lại" (Back/Return) navigation action:
-   * 1. Closes any open modal (Lock screen, Add word, VIP, Auth)
+   * 1. Closes any open modal (Note Zoom, Lock screen, Add word, VIP, Auth)
    * 2. If in 'study', returns to 'home' (preserving parent group folder if child topic)
    * 3. If in 'home' inside a parent topic folder, returns to root topic list
    * 4. If in 'quiz', moves to previous question if > 0, or returns to 'home'
    * 5. If in 'settings', returns to 'home'
    */
   navigateBack(isEdgeSwipe = false) {
+    // 0. Note Zoom Modal
+    const noteZoomModal = document.getElementById('modal-note-zoom');
+    if (noteZoomModal && !noteZoomModal.classList.contains('hidden')) {
+      this.closeNoteZoomModal();
+      return true;
+    }
+
     // 1. Modals
     const lockscreenModal = document.getElementById('lockscreen-fullscreen-modal');
     if (lockscreenModal && !lockscreenModal.classList.contains('hidden')) {
@@ -1268,17 +1383,14 @@ class AppController {
       ? this.topics.find(t => t.id === activeTopicObj.parent_id)
       : null;
 
-    if (parentGroup) {
-      const backGroupBtn = document.createElement('button');
-      backGroupBtn.type = 'button';
-      backGroupBtn.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 bg-brand-50 text-brand-700 hover:bg-brand-100 transition';
-      backGroupBtn.textContent = `← ${parentGroup.title_vi}`;
-      backGroupBtn.addEventListener('click', () => {
-        this.activeParentTopicId = parentGroup.id;
-        this.switchView('home');
-      });
-      pillsWrap.appendChild(backGroupBtn);
+    // Khi học từ trong Sổ tay ghi nhớ (notes), ẩn thanh pills để giao diện gọn gàng tuyệt đối
+    if (this.listFilter === 'notes' || this.currentStudyTopic?.id === 'notes') {
+      pillsWrap.classList.add('hidden');
+      return;
     }
+    pillsWrap.classList.remove('hidden');
+
+    const accessibleAll = this.getAccessibleVocabularies();
 
     const createPill = (id, icon, label, words, isLocked = false) => {
       const btn = document.createElement('button');
@@ -1286,7 +1398,7 @@ class AppController {
       const isSelected = activeTopicId === id && !isLocked;
       btn.className = `px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 transition ${
         isSelected
-          ? 'bg-brand-600 text-white'
+          ? 'bg-brand-600 text-white shadow-xs'
           : isLocked
             ? 'bg-slate-100 text-slate-400 hover:bg-slate-200'
             : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -1302,29 +1414,39 @@ class AppController {
       return btn;
     };
 
-    const accessibleAll = this.getAccessibleVocabularies();
-    const allLabel = this.isVipUser()
-      ? `Tất cả (${accessibleAll.length})`
-      : `Tất cả Free (${accessibleAll.length})`;
-    pillsWrap.appendChild(createPill(null, '📚', allLabel, accessibleAll, false));
+    if (parentGroup) {
+      // Chỉ hiển thị các chủ đề con thuộc cùng nhóm/chương hiện tại (ví dụ TOEIC chỉ gồm 6-7 chủ đề con, KHÔNG dồn 42 chủ đề bừa bộn)
+      const siblingTopics = this.topics.filter(t => t.parent_id === parentGroup.id);
+      const childIds = new Set(siblingTopics.map(c => c.id));
+      const groupVocabs = accessibleAll.filter(v => childIds.has(v.topic_id));
+      const allInGroupLabel = `Tất cả ${parentGroup.title_vi} (${groupVocabs.length})`;
 
-    const leafTopics = this.topics.filter(t => !t.is_group);
-    const orderedTopics = parentGroup
-      ? [
-          ...leafTopics.filter(t => t.parent_id === parentGroup.id),
-          ...leafTopics.filter(t => t.parent_id !== parentGroup.id)
-        ]
-      : leafTopics;
+      pillsWrap.appendChild(createPill(null, parentGroup.icon, allInGroupLabel, groupVocabs, false));
 
-    orderedTopics.forEach(t => {
-      const unlocked = this.isTopicAccessible(t.id);
-      const rawCount = this.vocabularies.filter(v => v.topic_id === t.id).length;
-      const list = unlocked ? this.getTopicWordsForUser(t.id) : [];
-      const pillLabel = unlocked
-        ? (list.length < rawCount ? `${t.title_vi} (${list.length}/${rawCount})` : `${t.title_vi} (${list.length})`)
-        : `${t.title_vi} (VIP)`;
-      pillsWrap.appendChild(createPill(t.id, t.icon, pillLabel, list, !unlocked));
-    });
+      siblingTopics.forEach(t => {
+        const unlocked = this.isTopicAccessible(t.id);
+        const rawCount = this.vocabularies.filter(v => v.topic_id === t.id).length;
+        const list = unlocked ? this.getTopicWordsForUser(t.id) : [];
+        const pillLabel = unlocked
+          ? (list.length < rawCount ? `${t.title_vi} (${list.length}/${rawCount})` : `${t.title_vi} (${list.length})`)
+          : `${t.title_vi} (VIP)`;
+        pillsWrap.appendChild(createPill(t.id, t.icon, pillLabel, list, !unlocked));
+      });
+    } else {
+      // Nếu đang xem danh mục chung, hiển thị 5 nhóm chương lớn
+      const allLabel = this.isVipUser()
+        ? `Tất cả (${accessibleAll.length})`
+        : `Tất cả Free (${accessibleAll.length})`;
+      pillsWrap.appendChild(createPill(null, '📚', allLabel, accessibleAll, false));
+
+      const groups = this.topics.filter(t => t.is_group);
+      groups.forEach(g => {
+        const children = this.topics.filter(c => c.parent_id === g.id);
+        const childIds = new Set(children.map(c => c.id));
+        const gVocabs = accessibleAll.filter(v => childIds.has(v.topic_id));
+        pillsWrap.appendChild(createPill(g.id, g.icon, `${g.title_vi} (${gVocabs.length})`, gVocabs, false));
+      });
+    }
   }
 
   startStudy(wordsList, topicTitle = 'Học từ vựng', topicIcon = '📖', initialFilter = 'all', topicId = null) {
@@ -1596,7 +1718,16 @@ class AppController {
           markLearnedBtn.textContent = '✓ Đã thuộc quy tắc';
         });
 
+        const gramNoteBtn = document.createElement('button');
+        gramNoteBtn.type = 'button';
+        gramNoteBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-white shadow-xs text-slate-700 hover:bg-slate-50 transition flex items-center gap-1.5';
+        gramNoteBtn.innerHTML = `<span>📝</span><span>${existingNote ? 'Xem ghi chú (Phóng to)' : 'Ghi chú cá nhân'}</span>`;
+        gramNoteBtn.addEventListener('click', () => {
+          this.openNoteZoomModal(word);
+        });
+
         footerRow.appendChild(markLearnedBtn);
+        footerRow.appendChild(gramNoteBtn);
         item.appendChild(footerRow);
 
         container.appendChild(item);
@@ -1633,6 +1764,19 @@ class AppController {
       wordLine.appendChild(wordHeading);
       if (word.ipa) wordLine.appendChild(ipaText);
       wordLine.appendChild(posBadge);
+
+      if (existingNote.trim().length > 0) {
+        const notePill = document.createElement('button');
+        notePill.type = 'button';
+        notePill.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[10px] font-bold hover:bg-amber-200 transition active:scale-95';
+        notePill.innerHTML = `<span>📝</span><span class="max-w-[120px] truncate">${existingNote}</span>`;
+        notePill.title = 'Bấm để phóng to ghi chú';
+        notePill.addEventListener('click', (e) => {
+          e.stopPropagation();
+          this.openNoteZoomModal(word);
+        });
+        wordLine.appendChild(notePill);
+      }
 
       const meaningDiv = document.createElement('p');
       meaningDiv.className = 'text-sm font-bold text-brand-600 leading-snug';
@@ -1749,20 +1893,38 @@ class AppController {
 
       const noteHeader = document.createElement('div');
       noteHeader.className = 'flex items-center justify-between';
+      const noteLabelWrap = document.createElement('div');
+      noteLabelWrap.className = 'flex items-center gap-1.5';
       const noteLabel = document.createElement('label');
       noteLabel.className = 'text-[11px] font-bold text-slate-700';
       noteLabel.textContent = 'Ghi chú của bạn:';
       const noteSavedBadge = document.createElement('span');
       noteSavedBadge.className = 'text-[10px] text-brand-600 font-bold hidden';
       noteSavedBadge.textContent = 'Đã lưu ✓';
-      noteHeader.appendChild(noteLabel);
-      noteHeader.appendChild(noteSavedBadge);
+      noteLabelWrap.appendChild(noteLabel);
+      noteLabelWrap.appendChild(noteSavedBadge);
+
+      const zoomNoteBtn = document.createElement('button');
+      zoomNoteBtn.type = 'button';
+      zoomNoteBtn.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold transition active:scale-95';
+      zoomNoteBtn.innerHTML = '<span>⤢</span><span>Phóng to</span>';
+      zoomNoteBtn.title = 'Phóng to ô ghi chú';
+      zoomNoteBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.openNoteZoomModal(word);
+      });
+
+      noteHeader.appendChild(noteLabelWrap);
+      noteHeader.appendChild(zoomNoteBtn);
 
       const noteTextarea = document.createElement('textarea');
       noteTextarea.rows = 2;
-      noteTextarea.placeholder = 'Nhập mẹo nhớ, ngữ cảnh hoặc ví dụ riêng...';
-      noteTextarea.className = 'w-full text-xs p-2 rounded-xl bg-slate-50 focus:bg-white outline-none resize-none';
+      noteTextarea.placeholder = 'Nhập mẹo nhớ, ngữ cảnh hoặc bấm Phóng to...';
+      noteTextarea.className = 'w-full text-xs p-2 rounded-xl bg-slate-50 focus:bg-white outline-none resize-none cursor-pointer';
       noteTextarea.value = existingNote;
+      noteTextarea.addEventListener('click', () => {
+        this.openNoteZoomModal(word);
+      });
 
       const noteFooter = document.createElement('div');
       noteFooter.className = 'flex items-center justify-between gap-2';
@@ -2011,6 +2173,15 @@ class AppController {
       : `Tất cả Free (${accessibleAll.length} từ — 100 từ/chương)`;
     chapterSelect.appendChild(allChapOpt);
 
+    // Option: Luyện riêng các từ đã đánh dấu 🔖 & ghi chú
+    const savedWords = accessibleAll.filter(
+      w => Storage.isWordBookmarked(w.id) || Storage.getWordNote(w.id).trim().length > 0
+    );
+    const bookmarkedOpt = document.createElement('option');
+    bookmarkedOpt.value = 'bookmarked';
+    bookmarkedOpt.textContent = `🔖 Từ đã đánh dấu & ghi chú (${savedWords.length} mục)`;
+    chapterSelect.appendChild(bookmarkedOpt);
+
     groups.forEach(g => {
       const childIds = new Set(this.topics.filter(c => c.parent_id === g.id).map(c => c.id));
       const count = accessibleAll.filter(v => childIds.has(v.topic_id)).length;
@@ -2024,40 +2195,50 @@ class AppController {
 
     chapterSelect.value = this.practiceChapterId || 'all';
 
-    const leafTopics = this.topics.filter(t => !t.is_group);
-    const filteredLeaves = this.practiceChapterId && this.practiceChapterId !== 'all'
-      ? leafTopics.filter(t => t.parent_id === this.practiceChapterId)
-      : leafTopics;
+    if (this.practiceChapterId === 'bookmarked') {
+      topicSelect.innerHTML = '';
+      const bOpt = document.createElement('option');
+      bOpt.value = 'all';
+      bOpt.textContent = `🔖 Tất cả ${savedWords.length} mục đã đánh dấu`;
+      topicSelect.appendChild(bOpt);
+      topicSelect.disabled = true;
+    } else {
+      topicSelect.disabled = false;
+      const leafTopics = this.topics.filter(t => !t.is_group);
+      const filteredLeaves = this.practiceChapterId && this.practiceChapterId !== 'all'
+        ? leafTopics.filter(t => t.parent_id === this.practiceChapterId)
+        : leafTopics;
 
-    topicSelect.innerHTML = '';
-    const allTopicOpt = document.createElement('option');
-    allTopicOpt.value = 'all';
-    allTopicOpt.textContent = this.practiceChapterId !== 'all'
-      ? (this.isVipUser() ? '🌟 Tất cả từ trong chương này' : '🌟 Chủ đề miễn phí trong chương này (100 từ)')
-      : (this.isVipUser() ? '🌟 Tất cả chủ đề' : '🌟 Tất cả chủ đề Free');
-    topicSelect.appendChild(allTopicOpt);
+      topicSelect.innerHTML = '';
+      const allTopicOpt = document.createElement('option');
+      allTopicOpt.value = 'all';
+      allTopicOpt.textContent = this.practiceChapterId !== 'all'
+        ? (this.isVipUser() ? '🌟 Tất cả từ trong chương này' : '🌟 Chủ đề miễn phí trong chương này (100 từ)')
+        : (this.isVipUser() ? '🌟 Tất cả chủ đề' : '🌟 Tất cả chủ đề Free');
+      topicSelect.appendChild(allTopicOpt);
 
-    filteredLeaves.forEach(t => {
-      const unlocked = this.isTopicAccessible(t.id);
-      const count = unlocked
-        ? accessibleAll.filter(v => v.topic_id === t.id).length
-        : this.vocabularies.filter(v => v.topic_id === t.id).length;
-      const opt = document.createElement('option');
-      opt.value = t.id;
-      const prefix = this.practiceChapterId === 'all' && t.parent_id
-        ? `[${t.parent_id === 'common' ? 'Thông dụng' : t.parent_id.toUpperCase()}] `
-        : '';
-      opt.textContent = unlocked
-        ? `${t.icon} ${prefix}${t.title_vi} (${count})`
-        : `🔒 ${t.icon} ${prefix}${t.title_vi} (${count} • VIP)`;
-      topicSelect.appendChild(opt);
-    });
+      filteredLeaves.forEach(t => {
+        const unlocked = this.isTopicAccessible(t.id);
+        const count = unlocked
+          ? accessibleAll.filter(v => v.topic_id === t.id).length
+          : this.vocabularies.filter(v => v.topic_id === t.id).length;
+        const opt = document.createElement('option');
+        opt.value = t.id;
+        const prefix = this.practiceChapterId === 'all' && t.parent_id
+          ? `[${t.parent_id === 'common' ? 'Thông dụng' : t.parent_id.toUpperCase()}] `
+          : '';
+        opt.textContent = unlocked
+          ? `${t.icon} ${prefix}${t.title_vi} (${count})`
+          : `🔒 ${t.icon} ${prefix}${t.title_vi} (${count} • VIP)`;
+        topicSelect.appendChild(opt);
+      });
 
-    const validTopicIds = new Set(['all', ...filteredLeaves.map(t => t.id)]);
-    if (!validTopicIds.has(this.practiceTopicId) || (this.practiceTopicId !== 'all' && !this.isTopicAccessible(this.practiceTopicId))) {
-      this.practiceTopicId = 'all';
+      const validTopicIds = new Set(['all', ...filteredLeaves.map(t => t.id)]);
+      if (!validTopicIds.has(this.practiceTopicId) || (this.practiceTopicId !== 'all' && !this.isTopicAccessible(this.practiceTopicId))) {
+        this.practiceTopicId = 'all';
+      }
+      topicSelect.value = this.practiceTopicId;
     }
-    topicSelect.value = this.practiceTopicId;
 
     if (countSelect) {
       countSelect.value = String(this.practiceCount || '10');
@@ -2108,7 +2289,7 @@ class AppController {
 
   startPractice(scopeType = 'standard') {
     this.clearPracticeAutoAdvance();
-    this.practiceScopeType = scopeType === 'mistakes' ? 'mistakes' : 'standard';
+    this.practiceScopeType = scopeType === 'mistakes' ? 'mistakes' : (scopeType === 'bookmarked' || this.practiceChapterId === 'bookmarked' ? 'bookmarked' : 'standard');
 
     if (this.practiceTopicId && this.practiceTopicId !== 'all' && !this.isTopicAccessible(this.practiceTopicId)) {
       this.practiceTopicId = 'all';
@@ -2131,6 +2312,20 @@ class AppController {
       } else {
         scope = { wordIds: mistakeIds };
         countVal = 'all';
+      }
+    } else if (this.practiceScopeType === 'bookmarked' || this.practiceChapterId === 'bookmarked') {
+      const savedIds = accessibleVocabs
+        .filter(w => Storage.isWordBookmarked(w.id) || Storage.getWordNote(w.id).trim().length > 0)
+        .map(w => w.id);
+      if (savedIds.length === 0) {
+        alert('Bạn chưa đánh dấu từ nào để luyện tập. Hãy bấm 🔖 trên các từ cần học để lưu vào đây nhé!');
+        this.practiceScopeType = 'standard';
+        this.practiceChapterId = 'all';
+        scope = { chapterId: 'all', topicId: 'all' };
+        countVal = this.practiceCount === 'all' ? 'all' : (parseInt(this.practiceCount, 10) || 10);
+      } else {
+        scope = { wordIds: savedIds };
+        countVal = this.practiceCount === 'all' ? 'all' : (parseInt(this.practiceCount, 10) || Math.min(10, savedIds.length));
       }
     } else {
       scope = {

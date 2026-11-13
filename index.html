@@ -73,79 +73,55 @@
           </button>
         </div>
 
-        <!-- Quick Actions: Personal Notes & Add Custom Word -->
+        <!-- Quick Actions: Sổ tay ghi nhớ, Luyện từ đã lưu, Thêm từ mới, Màn hình khóa -->
         <div class="grid grid-cols-2 gap-2.5">
-          <button id="btn-open-notes" class="rounded-2xl p-3 bg-slate-200/75 text-left hover:bg-slate-200 active:scale-98 transition">
+          <button id="btn-open-notes" type="button" class="rounded-2xl p-3 bg-slate-200/75 text-left hover:bg-slate-200 active:scale-98 transition">
             <div class="flex items-center justify-between gap-1">
               <p class="text-xs font-bold text-slate-900">Sổ tay ghi nhớ</p>
               <span id="home-notes-count" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white text-slate-700 shadow-xs">0 đã lưu</span>
             </div>
-            <p class="text-[10px] text-slate-600 mt-1">Từ đánh dấu & ghi chú</p>
+            <p class="text-[10px] text-slate-600 mt-1">Xem từ đã lưu & ghi chú</p>
           </button>
 
-          <button id="btn-open-add-word" class="rounded-2xl p-3 bg-slate-200/75 text-left hover:bg-slate-200 active:scale-98 transition">
+          <button id="btn-practice-bookmarked" type="button" class="rounded-2xl p-3 bg-slate-200/75 text-left hover:bg-slate-200 active:scale-98 transition">
+            <div class="flex items-center justify-between gap-1">
+              <p class="text-xs font-bold text-slate-900">Luyện từ đã lưu</p>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-600 text-white shadow-xs">⚡ Luyện</span>
+            </div>
+            <p class="text-[10px] text-slate-600 mt-1">Trắc nghiệm & điền từ</p>
+          </button>
+
+          <button id="btn-open-add-word" type="button" class="rounded-2xl p-3 bg-slate-200/75 text-left hover:bg-slate-200 active:scale-98 transition">
             <div class="flex items-center justify-between gap-1">
               <p class="text-xs font-bold text-slate-900">Thêm từ mới</p>
               <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white text-slate-700 shadow-xs">Tùy chỉnh</span>
             </div>
             <p class="text-[10px] text-slate-600 mt-1">Tạo từ vựng riêng</p>
           </button>
+
+          <button id="btn-daily-lockscreen-audio" type="button" class="rounded-2xl p-3 bg-[#061529] text-left hover:bg-slate-800 text-white active:scale-98 transition">
+            <div class="flex items-center justify-between gap-1">
+              <p class="text-xs font-bold text-white">Màn hình khóa</p>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-600 text-white shadow-xs">Phát</span>
+            </div>
+            <p class="text-[10px] text-slate-300 mt-1">Now Playing toàn màn hình</p>
+          </button>
         </div>
 
-        <!-- Daily Words Pack -->
-        <div id="daily-word-card" class="rounded-2xl p-3.5 bg-slate-200/75 space-y-2.5">
+        <!-- Live Lock Screen Mini Controller (Only shown while playing) -->
+        <div id="daily-lockscreen-status" class="hidden rounded-2xl bg-[#061529] text-white p-3 space-y-2 shadow-sm">
           <div class="flex items-center justify-between gap-2">
             <div class="min-w-0">
-              <h3 class="text-xs font-bold text-slate-900">Hôm nay</h3>
-              <p id="daily-word-date" class="text-[10px] text-slate-600">5 từ gợi ý mỗi ngày</p>
+              <p id="daily-lockscreen-word" class="text-xs font-black text-brand-500 truncate">commute /kəˈmjuːt/</p>
+              <p id="daily-lockscreen-meaning" class="text-[11px] text-slate-200 truncate">đi lại hàng ngày</p>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <select id="daily-word-count-select" aria-label="Số lượng từ mỗi ngày" class="px-2 py-1 rounded-xl bg-white shadow-xs text-[11px] font-semibold text-slate-700 outline-none">
-                <option value="5">5 từ/ngày</option>
-                <option value="10">10 từ/ngày</option>
-                <option value="15">15 từ/ngày</option>
-                <option value="20">20 từ/ngày</option>
-                <option value="30">30 từ/ngày</option>
-              </select>
-              <button id="btn-daily-study" type="button" class="px-2.5 py-1.5 rounded-xl bg-brand-600 text-white hover:bg-brand-700 font-bold text-[11px] transition">
-                Học ngay
-              </button>
+            <div class="flex items-center gap-1 shrink-0">
+              <button id="btn-lockscreen-expand" type="button" class="px-2.5 h-8 rounded-full bg-brand-600 hover:bg-brand-700 text-[10px] font-bold text-white flex items-center justify-center">Toàn màn hình</button>
+              <button id="btn-lockscreen-prev" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center justify-center" title="Từ trước">‹</button>
+              <button id="btn-lockscreen-next" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center justify-center" title="Từ tiếp">›</button>
             </div>
           </div>
-
-          <select id="daily-word-topic-select" aria-label="Chọn chủ đề từ vựng hôm nay" class="w-full px-2.5 py-1.5 rounded-xl bg-white shadow-xs text-[11px] font-semibold text-slate-700 outline-none">
-            <option value="all">Tất cả chủ đề</option>
-          </select>
-
-          <div id="daily-word-chips" class="flex flex-wrap gap-1.5">
-            <!-- Dynamically populated daily words -->
-          </div>
-
-          <div class="grid grid-cols-2 gap-2 pt-1">
-            <button id="btn-daily-lockscreen-audio" type="button" class="px-2 py-2.5 rounded-xl bg-[#061529] text-white hover:bg-slate-800 font-semibold text-[11px] transition active:scale-98 flex items-center justify-center whitespace-nowrap">
-              Màn hình khóa
-            </button>
-            <button id="btn-daily-notify" type="button" class="px-2 py-2.5 rounded-xl bg-white shadow-xs text-slate-700 hover:bg-slate-50 font-semibold text-[11px] transition flex items-center justify-center whitespace-nowrap">
-              Thông báo ngay
-            </button>
-          </div>
-
-          <!-- Live Lock Screen Now-Playing Mini Preview -->
-          <div id="daily-lockscreen-status" class="hidden rounded-2xl bg-[#061529] text-white p-3 space-y-2 shadow-sm">
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <p id="daily-lockscreen-word" class="text-xs font-black text-brand-500 truncate">commute /kəˈmjuːt/</p>
-                <p id="daily-lockscreen-meaning" class="text-[11px] text-slate-200 truncate">đi lại hàng ngày</p>
-              </div>
-              <div class="flex items-center gap-1 shrink-0">
-                <button id="btn-lockscreen-expand" type="button" class="px-2.5 h-8 rounded-full bg-brand-600 hover:bg-brand-700 text-[10px] font-bold text-white flex items-center justify-center">Toàn màn hình</button>
-                <button id="btn-lockscreen-prev" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center justify-center" title="Từ trước">‹</button>
-                <button id="btn-lockscreen-next" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center justify-center" title="Từ tiếp">›</button>
-              </div>
-            </div>
-            <div id="daily-lockscreen-all-list" class="flex flex-wrap gap-1 pt-1.5 border-t border-white/10"></div>
-            <p class="text-[10px] text-slate-300 leading-snug">Trên màn hình khóa iPhone: chạm vào ảnh bìa trình phát để bung toàn bộ từ hôm nay toàn màn hình.</p>
-          </div>
+          <div id="daily-lockscreen-all-list" class="flex flex-wrap gap-1 pt-1.5 border-t border-white/10"></div>
         </div>
 
         <!-- Topics Header -->
@@ -193,47 +169,54 @@
 
       <!-- VIEW 2: STUDY / TOPIC WORDS LIST (NO FLASHCARD) -->
       <section id="view-study" class="hidden h-full flex flex-col justify-between space-y-2.5">
-        <!-- Topic Breadcrumb & Back to Topics -->
+        <!-- Topic Header & Navigation (Clean, Compact, Minimal) -->
         <div class="space-y-2 shrink-0">
+          <!-- Top Row: Back button + Title & Count + Action Buttons -->
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center space-x-2 min-w-0">
-              <span id="study-topic-icon" class="hidden"></span>
+              <button id="btn-back-topics" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-sm shrink-0 transition" title="Quay lại danh mục">
+                ←
+              </button>
               <div class="min-w-0">
-                <h3 id="study-topic-title" class="text-sm font-black text-slate-900 truncate">Du lịch</h3>
-                <p id="study-topic-count" class="text-[11px] text-slate-400 font-medium">0 từ vựng</p>
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span id="study-topic-icon" class="hidden"></span>
+                  <h3 id="study-topic-title" class="text-sm font-black text-slate-900 truncate">Văn phòng & Hợp đồng</h3>
+                </div>
+                <p id="study-topic-count" class="text-[10px] text-slate-400 font-semibold">0 mục</p>
               </div>
             </div>
-            <button id="btn-back-topics" class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 shrink-0 transition">
-              ← Chủ đề
-            </button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="btn-study-practice" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-bold bg-brand-600 hover:bg-brand-700 text-white shadow-xs transition active:scale-95">
+                <span>⚡ Luyện tập</span>
+              </button>
+              <button id="btn-study-add-word" type="button" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                + Thêm
+              </button>
+            </div>
           </div>
 
-          <!-- Horizontal Topic Switcher Bar (Always see & switch between all topics directly in Study view) -->
+          <!-- Sub-topic pills (Only for the current group / chapter) -->
           <div id="study-topic-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-            <!-- Dynamically populated topic pills -->
+            <!-- Dynamically populated only with sibling topics -->
           </div>
 
-          <!-- Filter pills & quick search in List mode -->
-          <div id="study-list-filters" class="space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center space-x-1.5">
-                <button id="btn-filter-all" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-brand-50 text-brand-600 transition">
-                  Tất cả
-                </button>
-                <button id="btn-filter-noted" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
-                  Đã đánh dấu
-                </button>
-              </div>
-              <div class="flex items-center space-x-1.5">
-                <button id="btn-fetch-topic-online" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-                  Tải thêm
-                </button>
-                <button id="btn-study-add-word" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-brand-50 text-brand-700 hover:bg-brand-100 transition">
-                  + Thêm từ
-                </button>
-              </div>
+          <!-- Compact Search & Filter Bar -->
+          <div id="study-list-filters" class="flex items-center gap-1.5">
+            <div class="flex items-center bg-slate-100 p-0.5 rounded-xl gap-0.5 shrink-0">
+              <button id="btn-filter-all" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-brand-600 shadow-xs transition">
+                Tất cả
+              </button>
+              <button id="btn-filter-noted" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-medium text-slate-600 hover:text-slate-900 transition">
+                Đã lưu 🔖
+              </button>
             </div>
-            <input id="study-search-input" type="search" placeholder="Tìm nhanh từ vựng, nghĩa hoặc ghi chú..." class="w-full px-3 py-2 rounded-xl bg-slate-50 text-xs text-slate-800 outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
+            <div class="relative flex-1 min-w-0">
+              <input id="study-search-input" type="search" placeholder="Tìm nhanh từ, nghĩa, ghi chú..." class="w-full pl-7 pr-2.5 py-1.5 rounded-xl bg-slate-100 focus:bg-white text-xs text-slate-800 outline-none focus:ring-1 focus:ring-brand-500 transition">
+              <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2 top-2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+            </div>
+            <button id="btn-fetch-topic-online" type="button" class="hidden px-2 py-1 rounded-xl text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition shrink-0" title="Tải thêm từ online">
+              Tải thêm
+            </button>
           </div>
         </div>
 
@@ -293,9 +276,8 @@
 
         <!-- Practice Interactive Stage (Supports Touch Swipe Left/Right + Bookmark) -->
         <div id="practice-stage" class="flex-1 flex flex-col justify-between space-y-2.5 touch-pan-y">
-          <!-- Stage Meta: Swipe hint & Bookmark button for current word -->
-          <div id="practice-stage-bar" class="flex items-center justify-between gap-2 px-1 shrink-0">
-            <span class="text-[10px] text-slate-400 font-medium">Lướt trái: chuyển từ • Lướt phải: quay lại</span>
+          <!-- Stage Meta: Bookmark button for current word -->
+          <div id="practice-stage-bar" class="flex items-center justify-end gap-2 px-1 shrink-0">
             <button id="btn-practice-bookmark" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-200/80 text-slate-700 hover:bg-slate-200 text-[11px] font-bold transition active:scale-95">
               <span>Đánh dấu học sau</span>
             </button>
@@ -392,7 +374,6 @@
           <div class="flex items-center justify-between">
             <div>
               <h4 class="text-xs font-bold text-slate-900">Nhắc nhở học tập hàng ngày</h4>
-              <p class="text-[11px] text-slate-600">Gửi thông báo kèm từ vựng ngẫu nhiên</p>
             </div>
             <label class="relative inline-flex items-center cursor-pointer">
               <input type="checkbox" id="setting-reminder-toggle" class="sr-only peer">
@@ -410,7 +391,6 @@
         <div class="bg-slate-200/75 rounded-2xl p-4 space-y-3">
           <div>
             <h4 class="text-xs font-bold text-slate-900">Giọng đọc & Phát âm</h4>
-            <p class="text-[11px] text-slate-600">Web Speech API tích hợp sẵn</p>
           </div>
 
           <div class="space-y-2 pt-1 text-xs">
@@ -429,7 +409,6 @@
         <div class="bg-slate-200/75 rounded-2xl p-4 space-y-2.5">
           <div>
             <h4 class="text-xs font-bold text-slate-900">Cài đặt ứng dụng vào điện thoại</h4>
-            <p class="text-[11px] text-slate-600">Học toàn màn hình & offline 100%</p>
           </div>
           <button id="btn-install-manual" class="w-full py-2.5 rounded-xl bg-brand-600 text-white hover:bg-brand-700 font-bold text-xs transition flex items-center justify-center gap-1.5">
             <span>Cài đặt ứng dụng ngay</span>
@@ -457,7 +436,6 @@
         <div class="bg-slate-200/75 rounded-2xl p-4 space-y-3">
           <div>
             <h4 class="text-xs font-bold text-slate-900">Bộ nhớ đệm API & TTL</h4>
-            <p class="text-[11px] text-slate-600">Lưu tạm từ vựng tải online để dùng cả khi offline</p>
           </div>
 
           <div class="flex items-center justify-between text-xs pt-1">
@@ -762,10 +740,39 @@
       </div>
     </div>
 
+    <!-- Modal: Phóng to Ghi chú cá nhân (Click note to zoom) -->
+    <div id="modal-note-zoom" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="bg-white w-full max-w-lg rounded-3xl p-5 shadow-2xl border border-slate-100 flex flex-col space-y-3 max-h-[85vh]">
+        <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-2.5">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h3 id="note-zoom-word" class="text-lg font-black text-slate-900 truncate">word</h3>
+              <span id="note-zoom-pos" class="px-2 py-0.5 rounded bg-brand-50 text-brand-700 text-[10px] font-bold uppercase">pos</span>
+            </div>
+            <p id="note-zoom-meaning" class="text-xs text-brand-600 font-semibold truncate mt-0.5">nghĩa</p>
+          </div>
+          <button id="btn-close-note-zoom" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs flex items-center justify-center shrink-0">✕</button>
+        </div>
+
+        <div class="space-y-1.5 flex-1 flex flex-col">
+          <div class="flex items-center justify-between">
+            <label for="note-zoom-textarea" class="text-xs font-bold text-slate-700">Ghi chú cá nhân (Phóng to)</label>
+            <span id="note-zoom-status" class="hidden text-[10px] font-bold text-emerald-600">✓ Đã lưu</span>
+          </div>
+          <textarea id="note-zoom-textarea" rows="8" placeholder="Nhập ghi chú, mẹo nhớ, ví dụ của bạn tại đây..." class="w-full flex-1 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm text-slate-800 leading-relaxed outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white resize-none"></textarea>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-100">
+          <span class="text-[10px] text-slate-400">Tự động lưu khi gõ hoặc đóng</span>
+          <button id="btn-save-note-zoom" type="button" class="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs shadow transition active:scale-95">Lưu & Đóng</button>
+        </div>
+      </div>
+    </div>
+
   </div>
 
   <!-- Register PWA Service Worker & Load Main App Module -->
-  <script src="js/supabase-cdn.js?v=22"></script>
-  <script type="module" src="js/app.js?v=22"></script>
+  <script src="js/supabase-cdn.js?v=23"></script>
+  <script type="module" src="js/app.js?v=23"></script>
 </body>
 </html>
