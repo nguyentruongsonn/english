@@ -116,8 +116,8 @@ class AppController {
   }
 
   registerServiceWorker() {
-    const CACHE_VER = 'english-pwa-cache-v24';
-    const BUILD_TAG = 'v24';
+    const CACHE_VER = 'english-pwa-cache-v25';
+    const BUILD_TAG = 'v25';
 
     if (typeof window !== 'undefined' && 'caches' in window) {
       caches.keys().then(keys => {
@@ -727,8 +727,8 @@ class AppController {
           <p class="text-[10px] text-slate-400 line-clamp-1">${topic.title_en}</p>
         </div>
         <div class="mt-3 pt-2 border-t border-slate-100/80">
-          <div class="flex items-center justify-between text-[10px] font-medium text-slate-500 mb-1">
-            <span>${topic.is_group ? 'Mở danh sách →' : 'Tiến độ'}</span>
+          <div class="flex items-center ${topic.is_group ? 'justify-end' : 'justify-between'} text-[10px] font-medium text-slate-500 mb-1">
+            ${topic.is_group ? '' : '<span>Tiến độ</span>'}
             <span>${pct}%</span>
           </div>
           <div class="w-full h-1 bg-slate-200/70 rounded-full overflow-hidden">
