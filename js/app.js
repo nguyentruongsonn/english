@@ -116,7 +116,7 @@ class AppController {
   }
 
   registerServiceWorker() {
-    const CACHE_VER = 'english-pwa-cache-v22';
+    const CACHE_VER = 'english-pwa-cache-v23';
     const BUILD_TAG = 'v22';
 
     if (typeof window !== 'undefined' && 'caches' in window) {
@@ -255,9 +255,9 @@ class AppController {
       });
     });
 
-    // Back to Topics grid from Study view
+    // Back to Topics grid from Study view (returns to parent group if present)
     document.getElementById('btn-back-topics')?.addEventListener('click', () => {
-      this.switchView('home');
+      this.navigateBack();
     });
 
     // Open bookmarked & noted words notebook
@@ -275,6 +275,168 @@ class AppController {
         this.startStudy(accessibleWords, title, '🔖', 'all');
       }
     });
+
+    // Universal gesture: Lướt từ trái sang phải là quay lại (Swipe from left to right = Back)
+    this.bindSwipeNavigation();
+  }
+
+  /**
+   * Universal "Quay lại" (Back/Return) navigation action:
+   * 1. Closes any open modal (Lock screen, Add word, VIP, Auth)
+   * 2. If in 'study', returns to 'home' (preserving parent group folder if child topic)
+   * 3. If in 'home' inside a parent topic folder, returns to root topic list
+   * 4. If in 'quiz', moves to previous question if > 0, or returns to 'home'
+   * 5. If in 'settings', returns to 'home'
+   */
+  navigateBack(isEdgeSwipe = false) {
+    // 1. Modals
+    const lockscreenModal = document.getElementById('lockscreen-fullscreen-modal');
+    if (lockscreenModal && !lockscreenModal.classList.contains('hidden')) {
+      this.closeLockScreenFullscreen();
+      return true;
+    }
+
+    const addWordModal = document.getElementById('modal-add-word');
+    if (addWordModal && !addWordModal.classList.contains('hidden')) {
+      this.closeAddWordModal();
+      return true;
+    }
+
+    const vipModal = document.getElementById('modal-vip');
+    if (vipModal && !vipModal.classList.contains('hidden')) {
+      this.closeVipModal();
+      return true;
+    }
+
+    const authModal = document.getElementById('modal-auth');
+    if (authModal && !authModal.classList.contains('hidden')) {
+      this.closeAuthModal();
+      return true;
+    }
+
+    // 2. Study View -> Home (preserving parent topic if in sub-topic)
+    if (this.activeView === 'study') {
+      const activeTopicId = this.currentStudyTopic?.id || null;
+      const activeTopicObj = activeTopicId ? this.topics.find(t => t.id === activeTopicId) : null;
+      if (activeTopicObj?.parent_id) {
+        this.activeParentTopicId = activeTopicObj.parent_id;
+      } else {
+        this.activeParentTopicId = null;
+      }
+      this.switchView('home');
+      return true;
+    }
+
+    // 3. Home View -> return to root if inside a parent topic group
+    if (this.activeView === 'home' && this.activeParentTopicId) {
+      this.activeParentTopicId = null;
+      this.renderHome();
+      return true;
+    }
+
+    // 4. Quiz View
+    if (this.activeView === 'quiz') {
+      const stage = document.getElementById('practice-stage');
+      const isStageVisible = stage && !stage.classList.contains('hidden');
+      if (isStageVisible) {
+        if (isEdgeSwipe || this.currentQuizIndex <= 0) {
+          this.switchView('home');
+          return true;
+        } else {
+          this.prevPracticeQuestion();
+          return true;
+        }
+      } else {
+        this.switchView('home');
+        return true;
+      }
+    }
+
+    // 5. Settings View -> Home
+    if (this.activeView === 'settings') {
+      this.switchView('home');
+      return true;
+    }
+
+    return false;
+  }
+
+  /**
+   * Bind global touch swipe gesture: lướt từ trái sang phải là quay lại
+   */
+  bindSwipeNavigation() {
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchStartTime = 0;
+    let isSwipeIgnored = false;
+
+    window.addEventListener('touchstart', (e) => {
+      if (!e.touches || e.touches.length !== 1) {
+        isSwipeIgnored = true;
+        return;
+      }
+      const t = e.touches[0];
+      touchStartX = t.clientX;
+      touchStartY = t.clientY;
+      touchStartTime = Date.now();
+      isSwipeIgnored = false;
+
+      const target = e.target;
+      if (!target) return;
+
+      // Ignore interactive form controls and sliders
+      if (
+        target.closest('input, textarea, select, [contenteditable="true"], [role="slider"], input[type="range"]')
+      ) {
+        isSwipeIgnored = true;
+        return;
+      }
+
+      // If scrolling an inner horizontal container (e.g. topic pills) already scrolled > 10px,
+      // allow horizontal scrolling inside that container unless swiping near the screen edge (<= 45px)
+      if (touchStartX > 45) {
+        const scrollXEl = target.closest('.overflow-x-auto');
+        if (scrollXEl && scrollXEl.scrollLeft > 10) {
+          isSwipeIgnored = true;
+          return;
+        }
+      }
+    }, { passive: true });
+
+    window.addEventListener('touchcancel', () => {
+      isSwipeIgnored = true;
+    }, { passive: true });
+
+    window.addEventListener('touchend', (e) => {
+      if (isSwipeIgnored) return;
+      const t = e.changedTouches && e.changedTouches[0];
+      if (!t) return;
+
+      const dx = t.clientX - touchStartX;
+      const dy = t.clientY - touchStartY;
+      const dt = Date.now() - touchStartTime;
+
+      // Must be a left-to-right swipe (dx > 0)
+      if (dx <= 0) return;
+
+      // Horizontal gesture must dominate vertical (|dx| > 1.25 * |dy|) and be done in < 800ms
+      const isHorizontal = Math.abs(dx) > Math.abs(dy) * 1.25;
+      if (!isHorizontal || dt > 800) return;
+
+      // Edge swipe (touchStartX <= 75px): dx >= 35px
+      // General swipe across screen: dx >= 55px
+      const isEdgeSwipe = touchStartX <= 75 && dx >= 35;
+      const isGeneralSwipe = dx >= 55;
+
+      if (!isEdgeSwipe && !isGeneralSwipe) return;
+
+      // If inside practice stage and not an edge swipe, let practice-stage handler handle it
+      if (!isEdgeSwipe && e.target && e.target.closest('#practice-stage')) {
+        return;
+      }
+
+      this.navigateBack(isEdgeSwipe);
+    }, { passive: true });
   }
 
   switchView(viewName) {
@@ -2045,7 +2207,11 @@ class AppController {
 
   prevPracticeQuestion() {
     this.clearPracticeAutoAdvance();
-    if (this.currentQuizIndex <= 0) return;
+    if (this.currentQuizIndex <= 0) {
+      // Đã ở câu đầu tiên: lướt sang phải quay về trang chủ
+      this.switchView('home');
+      return;
+    }
     this.currentQuizIndex--;
     if (this.practiceMode === 'fill') {
       this.renderCurrentFill();
@@ -2413,7 +2579,11 @@ class AppController {
           if (dx < 0) {
             this.nextPracticeQuestion();
           } else {
-            this.prevPracticeQuestion();
+            if (touchStartX <= 75 || this.currentQuizIndex <= 0) {
+              this.switchView('home');
+            } else {
+              this.prevPracticeQuestion();
+            }
           }
         }
       }, { passive: true });
