@@ -116,8 +116,8 @@ class AppController {
   }
 
   registerServiceWorker() {
-    const CACHE_VER = 'english-pwa-cache-v26';
-    const BUILD_TAG = 'v26';
+    const CACHE_VER = 'english-pwa-cache-v27';
+    const BUILD_TAG = 'v27';
 
     if (typeof window !== 'undefined' && 'caches' in window) {
       caches.keys().then(keys => {
@@ -1692,7 +1692,7 @@ class AppController {
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'text-[10px] font-bold text-brand-600 shrink-0 hover:underline pt-0.5';
-            btn.textContent = '🔊 Nghe';
+            btn.textContent = '🔊';
             btn.addEventListener('click', () => AudioPlayer.speak(itemEx.en, 'en-US', getSpeechRate()));
 
             row.appendChild(textWrap);
@@ -3011,24 +3011,8 @@ class AppController {
         posEl.className = 'px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 text-[10px] font-bold uppercase';
         posEl.textContent = entry.part_of_speech || 'word';
 
-        const cacheBadge = document.createElement('span');
-        if (entry.cacheStatus === 'local-dict') {
-          cacheBadge.className = 'px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-bold';
-          cacheBadge.textContent = 'Kho từ có sẵn';
-        } else if (entry.cacheStatus === 'fresh') {
-          cacheBadge.className = 'px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-bold';
-          cacheBadge.textContent = `Cache (${formatRemainingTTL(entry.remainingMs)})`;
-        } else if (entry.cacheStatus === 'stale-offline') {
-          cacheBadge.className = 'px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 text-[10px] font-bold';
-          cacheBadge.textContent = 'Offline (Cache cũ)';
-        } else {
-          cacheBadge.className = 'px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 text-[10px] font-bold';
-          cacheBadge.textContent = 'Online -> Cache';
-        }
-
         titleRow.appendChild(wTitle);
         titleRow.appendChild(posEl);
-        titleRow.appendChild(cacheBadge);
 
         const ipaEl = document.createElement('p');
         ipaEl.className = 'text-[11px] text-slate-400 mt-0.5';
@@ -3043,7 +3027,7 @@ class AppController {
         const speakBtn = document.createElement('button');
         speakBtn.type = 'button';
         speakBtn.className = 'px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 font-bold text-[11px] hover:bg-brand-100 shrink-0';
-        speakBtn.textContent = '🔊 Nghe';
+        speakBtn.textContent = '🔊';
         speakBtn.addEventListener('click', () => {
           const rate = parseFloat(Storage.getSettings().speech_rate) || 1.0;
           AudioPlayer.speak(entry.word, 'en-US', rate);
