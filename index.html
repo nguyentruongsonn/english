@@ -139,15 +139,20 @@
 
         <!-- Hybrid Online Lookup + TTL Cache -->
         <div id="home-online-lookup" class="bg-slate-200/75 rounded-2xl p-3.5 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <h3 class="text-xs font-bold text-slate-900">Tra từ nhanh</h3>
+          <div class="flex items-center justify-between gap-1">
+            <h3 class="text-xs font-bold text-slate-900">Tra từ nhanh (Anh - Việt / Việt - Anh)</h3>
+            <span class="text-[10px] text-slate-500 font-semibold bg-white px-2 py-0.5 rounded-full shadow-xs">8.384+ từ offline & online</span>
           </div>
-          <form id="form-api-lookup" class="flex items-center gap-2">
-            <input id="input-api-lookup" type="text" placeholder="Nhập từ tiếng Anh (vd: procrastinate)..." class="flex-1 px-3 py-2 rounded-xl bg-white shadow-xs text-xs text-slate-800 outline-none focus:ring-2 focus:ring-brand-500">
-            <button id="btn-api-lookup" type="submit" class="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs active:scale-95 transition shrink-0">
-              Tra từ
-            </button>
-          </form>
+          <div class="relative">
+            <form id="form-api-lookup" class="flex items-center gap-2">
+              <input id="input-api-lookup" type="text" autocomplete="off" placeholder="Nhập từ tiếng Anh hoặc tiếng Việt (vd: success, thành công)..." class="flex-1 px-3 py-2 rounded-xl bg-white shadow-xs text-xs text-slate-800 outline-none focus:ring-2 focus:ring-brand-500">
+              <button id="btn-api-lookup" type="submit" class="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs active:scale-95 transition shrink-0">
+                Tra từ
+              </button>
+            </form>
+            <!-- Suggestions dropdown container -->
+            <div id="api-lookup-suggestions" class="hidden absolute top-full left-0 right-0 mt-1 z-30 bg-white rounded-xl shadow-xl border border-slate-200 max-h-56 overflow-y-auto divide-y divide-slate-100"></div>
+          </div>
           <div id="api-lookup-status" class="hidden text-[11px] text-slate-600"></div>
           <div id="api-lookup-result" class="hidden rounded-xl p-3 bg-white shadow-xs space-y-2 text-xs"></div>
         </div>
@@ -766,7 +771,7 @@
   </div>
 
   <!-- Register PWA Service Worker & Load Main App Module -->
-  <script src="js/supabase-cdn.js?v=27"></script>
-  <script type="module" src="js/app.js?v=27"></script>
+  <script src="js/supabase-cdn.js?v=28"></script>
+  <script type="module" src="js/app.js?v=28"></script>
 </body>
 </html>

@@ -8,7 +8,7 @@ import { AudioPlayer } from './audio.js';
 import { NotificationManager } from './notifications.js';
 import { generateQuizQuestions, generateFillQuestions, normalizeFillAnswer } from './quiz-engine.js';
 import { TTLCache, formatRemainingTTL } from './cache.js';
-import { VocabApiService } from './api-vocab.js';
+import { VocabApiService, removeVietnameseTones, isVietnameseText, searchLocalVocabularies } from './api-vocab.js';
 import { AuthService } from './auth.js';
 
 export function paginateList(items = [], requestedPage = 1, pageSize = 25) {
@@ -116,8 +116,8 @@ class AppController {
   }
 
   registerServiceWorker() {
-    const CACHE_VER = 'english-pwa-cache-v27';
-    const BUILD_TAG = 'v27';
+    const CACHE_VER = 'english-pwa-cache-v28';
+    const BUILD_TAG = 'v28';
 
     if (typeof window !== 'undefined' && 'caches' in window) {
       caches.keys().then(keys => {
@@ -1506,16 +1506,34 @@ class AppController {
     container.innerHTML = '';
 
     // Filter words if 'noted' (bookmarked or has personal note) filter active or search query present
-    const query = (this.listSearchQuery || '').trim().toLowerCase();
+    const rawQuery = (this.listSearchQuery || '').trim().toLowerCase();
+    const normQuery = removeVietnameseTones(rawQuery);
     const displayWords = this.studyWords.filter(w => {
       const noteText = Storage.getWordNote(w.id);
       const isSaved = Storage.isWordBookmarked(w.id) || noteText.trim().length > 0;
       if (this.listFilter === 'noted' && !isSaved) return false;
-      if (!query) return true;
+      if (!rawQuery) return true;
+
+      const wordLower = (w.word || '').toLowerCase();
+      const meaningRaw = (w.meaning_vi || '').toLowerCase();
+      const meaningNorm = removeVietnameseTones(meaningRaw);
+      const expRaw = (w.explanation_vi || '').toLowerCase();
+      const expNorm = removeVietnameseTones(expRaw);
+      const usageRaw = (w.usage_notes || '').toLowerCase();
+      const usageNorm = removeVietnameseTones(usageRaw);
+      const noteLower = noteText.toLowerCase();
+      const noteNorm = removeVietnameseTones(noteLower);
+
       return (
-        (w.word || '').toLowerCase().includes(query) ||
-        (w.meaning_vi || '').toLowerCase().includes(query) ||
-        noteText.toLowerCase().includes(query)
+        wordLower.includes(rawQuery) ||
+        meaningRaw.includes(rawQuery) ||
+        meaningNorm.includes(normQuery) ||
+        expRaw.includes(rawQuery) ||
+        expNorm.includes(normQuery) ||
+        usageRaw.includes(rawQuery) ||
+        usageNorm.includes(normQuery) ||
+        noteLower.includes(rawQuery) ||
+        noteNorm.includes(normQuery)
       );
     });
 
@@ -1535,12 +1553,21 @@ class AppController {
     }
 
     if (displayWords.length === 0) {
-      container.innerHTML = `
-        <div class="text-center py-8 px-4 bg-slate-50/80 rounded-2xl">
-          <p class="text-xs font-bold text-slate-700">Chưa có từ nào được đánh dấu hoặc ghi chú</p>
-          <p class="text-[11px] text-slate-400 mt-1">Chuyển về tab "Tất cả" để đánh dấu từ cần học lại lần sau.</p>
-        </div>
-      `;
+      if (rawQuery) {
+        container.innerHTML = `
+          <div class="text-center py-8 px-4 bg-slate-50/80 rounded-2xl">
+            <p class="text-xs font-bold text-slate-700">Không tìm thấy từ nào phù hợp với "${this.listSearchQuery}"</p>
+            <p class="text-[11px] text-slate-400 mt-1">Thử gõ từ khóa ngắn hơn hoặc gõ không dấu.</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="text-center py-8 px-4 bg-slate-50/80 rounded-2xl">
+            <p class="text-xs font-bold text-slate-700">Chưa có từ nào được đánh dấu hoặc ghi chú</p>
+            <p class="text-[11px] text-slate-400 mt-1">Chuyển về tab "Tất cả" để đánh dấu từ cần học lại lần sau.</p>
+          </div>
+        `;
+      }
       return;
     }
 
@@ -2915,14 +2942,78 @@ class AppController {
   bindApiLookup() {
     const form = document.getElementById('form-api-lookup');
     const input = document.getElementById('input-api-lookup');
+    const suggestionsEl = document.getElementById('api-lookup-suggestions');
     const statusEl = document.getElementById('api-lookup-status');
     const resultEl = document.getElementById('api-lookup-result');
     const submitBtn = document.getElementById('btn-api-lookup');
     if (!form || !input || !resultEl) return;
 
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const wordQuery = (input.value || '').trim();
+    let debounceTimer = null;
+
+    const hideSuggestions = () => {
+      if (suggestionsEl) {
+        suggestionsEl.classList.add('hidden');
+        suggestionsEl.innerHTML = '';
+      }
+    };
+
+    const showSuggestions = (matches) => {
+      if (!suggestionsEl) return;
+      suggestionsEl.innerHTML = '';
+      if (!matches || matches.length === 0) {
+        hideSuggestions();
+        return;
+      }
+
+      matches.forEach(item => {
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'w-full px-3 py-2 text-left hover:bg-slate-50 flex items-center justify-between gap-2 transition';
+        row.innerHTML = `
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5">
+              <span class="font-bold text-xs text-slate-900">${item.word}</span>
+              <span class="text-[9px] px-1 py-0.2 rounded bg-brand-50 text-brand-700 font-semibold uppercase">${item.part_of_speech || 'word'}</span>
+              ${item.ipa ? `<span class="text-[10px] text-slate-400 font-normal">${item.ipa}</span>` : ''}
+            </div>
+            <p class="text-[11px] text-slate-500 truncate mt-0.5">${item.meaning_vi || ''}</p>
+          </div>
+          <span class="text-[10px] text-brand-600 font-semibold shrink-0">Xem ➔</span>
+        `;
+        row.addEventListener('click', () => {
+          input.value = item.word;
+          hideSuggestions();
+          executeLookup(item.word);
+        });
+        suggestionsEl.appendChild(row);
+      });
+
+      suggestionsEl.classList.remove('hidden');
+    };
+
+    input.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      const val = (input.value || '').trim();
+      if (val.length < 2) {
+        hideSuggestions();
+        return;
+      }
+      debounceTimer = setTimeout(() => {
+        const matches = searchLocalVocabularies(val, this.vocabularies, 6);
+        showSuggestions(matches);
+      }, 150);
+    });
+
+    // Ẩn gợi ý khi click ra ngoài ô tìm kiếm
+    document.addEventListener('click', (e) => {
+      if (!form.contains(e.target) && !suggestionsEl?.contains(e.target)) {
+        hideSuggestions();
+      }
+    });
+
+    const executeLookup = async (queryToSearch) => {
+      hideSuggestions();
+      const wordQuery = (queryToSearch || input.value || '').trim();
       if (!wordQuery) return;
 
       if (submitBtn) {
@@ -2937,243 +3028,13 @@ class AppController {
       resultEl.innerHTML = '';
 
       try {
-        const localMatch = this.vocabularies.find(
-          v => (v.word || '').toLowerCase() === wordQuery.toLowerCase()
-        );
-
-        let entry;
-        try {
-          entry = await VocabApiService.lookupWord(wordQuery, { ttlMs: this.getCacheTtlMs() });
-        } catch (apiErr) {
-          if (localMatch) {
-            entry = { ...localMatch, cacheStatus: 'local-dict' };
-          } else {
-            throw apiErr;
-          }
-        }
-
-        let targetWord = this.vocabularies.find(
-          v => (v.word || '').toLowerCase() === (entry.word || '').toLowerCase()
-        ) || localMatch || null;
-
-        if (targetWord) {
-          entry = {
-            ...entry,
-            word: targetWord.word || entry.word,
-            ipa: entry.ipa || targetWord.ipa || '',
-            part_of_speech: entry.part_of_speech || targetWord.part_of_speech || 'word',
-            meaning_vi: targetWord.meaning_vi || entry.meaning_vi,
-            explanation_vi: entry.explanation_vi || targetWord.explanation_vi || '',
-            examples: (entry.examples && entry.examples.length > 0)
-              ? entry.examples
-              : (targetWord.examples || [])
-          };
-        }
+        const entry = await VocabApiService.lookupWord(wordQuery, {
+          ttlMs: this.getCacheTtlMs(),
+          localVocabularies: this.vocabularies
+        });
 
         if (statusEl) statusEl.classList.add('hidden');
-
-        let noteInput = null;
-        const ensureWordInVocab = () => {
-          if (targetWord) return targetWord;
-          const existing = this.vocabularies.find(
-            v => (v.word || '').toLowerCase() === (entry.word || '').toLowerCase()
-          );
-          if (existing) {
-            targetWord = existing;
-            return targetWord;
-          }
-          const created = Storage.addCustomVocabulary({
-            ...entry,
-            id: `custom_${Date.now()}_${(entry.word || 'word').toLowerCase().replace(/[^a-z0-9]+/g, '_')}`,
-            user_note: (noteInput?.value || '').trim()
-          });
-          this.vocabularies.push(created);
-          targetWord = created;
-          return targetWord;
-        };
-
-        let isBookmarked = targetWord ? Storage.isWordBookmarked(targetWord.id) : false;
-        const existingNote = targetWord ? Storage.getWordNote(targetWord.id) : '';
-
-        // Header
-        const header = document.createElement('div');
-        header.className = 'flex items-start justify-between gap-2';
-
-        const left = document.createElement('div');
-        const titleRow = document.createElement('div');
-        titleRow.className = 'flex items-center flex-wrap gap-1.5';
-
-        const wTitle = document.createElement('h4');
-        wTitle.className = 'text-sm font-black text-slate-900';
-        wTitle.textContent = entry.word;
-
-        const posEl = document.createElement('span');
-        posEl.className = 'px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 text-[10px] font-bold uppercase';
-        posEl.textContent = entry.part_of_speech || 'word';
-
-        titleRow.appendChild(wTitle);
-        titleRow.appendChild(posEl);
-
-        const ipaEl = document.createElement('p');
-        ipaEl.className = 'text-[11px] text-slate-400 mt-0.5';
-        ipaEl.textContent = entry.ipa || '';
-
-        left.appendChild(titleRow);
-        left.appendChild(ipaEl);
-
-        const headerActions = document.createElement('div');
-        headerActions.className = 'flex items-center gap-1.5 shrink-0';
-
-        const speakBtn = document.createElement('button');
-        speakBtn.type = 'button';
-        speakBtn.className = 'px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 font-bold text-[11px] hover:bg-brand-100 shrink-0';
-        speakBtn.textContent = '🔊';
-        speakBtn.addEventListener('click', () => {
-          const rate = parseFloat(Storage.getSettings().speech_rate) || 1.0;
-          AudioPlayer.speak(entry.word, 'en-US', rate);
-        });
-
-        const bookmarkIconBtn = document.createElement('button');
-        bookmarkIconBtn.type = 'button';
-
-        headerActions.appendChild(speakBtn);
-        headerActions.appendChild(bookmarkIconBtn);
-
-        header.appendChild(left);
-        header.appendChild(headerActions);
-
-        const meaningEl = document.createElement('p');
-        meaningEl.className = 'text-xs font-bold text-brand-600';
-        meaningEl.textContent = entry.meaning_vi;
-
-        const expEl = document.createElement('p');
-        expEl.className = 'text-[11px] text-slate-600 leading-relaxed';
-        expEl.textContent = entry.explanation_vi || '';
-
-        const ex = entry.examples && entry.examples[0] ? entry.examples[0] : null;
-        const exEl = document.createElement('p');
-        exEl.className = 'text-[11px] italic text-slate-500';
-        exEl.textContent = ex ? `"${ex.en}"${ex.vi ? ` — ${ex.vi}` : ''}` : '';
-
-        // Personal Note + Zoom Box
-        const noteSection = document.createElement('div');
-        noteSection.className = 'p-2.5 rounded-xl bg-slate-100/90 space-y-1.5';
-
-        const noteHeader = document.createElement('div');
-        noteHeader.className = 'flex items-center justify-between gap-2';
-
-        const noteLabelWrap = document.createElement('div');
-        noteLabelWrap.className = 'flex items-center gap-1.5';
-        const noteLabel = document.createElement('label');
-        noteLabel.className = 'text-[11px] font-bold text-slate-700';
-        noteLabel.textContent = 'Ghi chú của bạn:';
-        const noteSavedBadge = document.createElement('span');
-        noteSavedBadge.className = 'text-[10px] text-brand-600 font-bold hidden';
-        noteSavedBadge.textContent = 'Đã lưu ghi chú ✓';
-        noteLabelWrap.appendChild(noteLabel);
-        noteLabelWrap.appendChild(noteSavedBadge);
-
-        const zoomNoteBtn = document.createElement('button');
-        zoomNoteBtn.type = 'button';
-        zoomNoteBtn.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white hover:bg-slate-200 text-slate-700 text-[10px] font-bold transition active:scale-95';
-        zoomNoteBtn.innerHTML = '<span>⤢</span><span>Phóng to</span>';
-        zoomNoteBtn.title = 'Phóng to ô ghi chú';
-        zoomNoteBtn.addEventListener('click', () => {
-          const w = ensureWordInVocab();
-          if (noteInput && noteInput.value.trim()) {
-            Storage.saveWordNote(w.id, noteInput.value);
-          }
-          this.activeLookupWordId = w.id;
-          this.activeLookupNoteInput = noteInput;
-          this.openNoteZoomModal(w);
-        });
-
-        noteHeader.appendChild(noteLabelWrap);
-        noteHeader.appendChild(zoomNoteBtn);
-
-        noteInput = document.createElement('textarea');
-        noteInput.rows = 2;
-        noteInput.placeholder = 'Thêm ghi chú cá nhân cho từ này (tự động lưu)...';
-        noteInput.className = 'w-full px-2.5 py-1.5 rounded-lg bg-white text-xs text-slate-800 outline-none focus:ring-2 focus:ring-brand-500 resize-none';
-        noteInput.value = existingNote;
-
-        const saveBtn = document.createElement('button');
-        saveBtn.type = 'button';
-
-        const saveNoteBtn = document.createElement('button');
-        saveNoteBtn.type = 'button';
-        saveNoteBtn.className = 'px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-[11px] transition active:scale-95 shrink-0';
-        saveNoteBtn.textContent = '💾 Lưu ghi chú';
-
-        const updateBookmarkUI = () => {
-          bookmarkIconBtn.title = isBookmarked
-            ? 'Đã lưu vào Sổ tay ghi nhớ (ấn để bỏ)'
-            : 'Lưu vào Sổ tay ghi nhớ';
-          bookmarkIconBtn.className = `w-8 h-8 rounded-lg flex items-center justify-center transition active:scale-90 ${
-            isBookmarked
-              ? 'bg-brand-600 text-white'
-              : 'bg-slate-100 text-slate-500 hover:bg-slate-200'
-          }`;
-          bookmarkIconBtn.innerHTML = `<svg class="w-4 h-4" fill="${isBookmarked ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" /></svg>`;
-
-          saveBtn.className = isBookmarked
-            ? 'flex-1 py-2 px-3 rounded-xl bg-brand-50 text-brand-700 hover:bg-brand-100 font-bold text-[11px] transition active:scale-95'
-            : 'flex-1 py-2 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-[11px] transition active:scale-95';
-          saveBtn.textContent = isBookmarked
-            ? '✓ Đã lưu vào Sổ tay 🔖'
-            : '🔖 Lưu vào Sổ tay ghi nhớ';
-        };
-        updateBookmarkUI();
-
-        let lookupNoteTimer = null;
-        const commitLookupNote = (showFlash = true) => {
-          const w = ensureWordInVocab();
-          Storage.saveWordNote(w.id, noteInput.value);
-          if (showFlash) {
-            noteSavedBadge.classList.remove('hidden');
-            setTimeout(() => noteSavedBadge.classList.add('hidden'), 1800);
-          }
-          this.renderHome();
-        };
-
-        noteInput.addEventListener('input', () => {
-          clearTimeout(lookupNoteTimer);
-          lookupNoteTimer = setTimeout(() => commitLookupNote(true), 400);
-        });
-
-        saveNoteBtn.addEventListener('click', () => {
-          clearTimeout(lookupNoteTimer);
-          commitLookupNote(true);
-        });
-
-        const handleToggleBookmark = () => {
-          const w = ensureWordInVocab();
-          if (noteInput.value.trim()) {
-            Storage.saveWordNote(w.id, noteInput.value);
-          }
-          isBookmarked = Storage.toggleWordBookmark(w.id);
-          updateBookmarkUI();
-          this.renderHome();
-        };
-
-        bookmarkIconBtn.addEventListener('click', handleToggleBookmark);
-        saveBtn.addEventListener('click', handleToggleBookmark);
-
-        const actionsRow = document.createElement('div');
-        actionsRow.className = 'flex items-center gap-2 pt-0.5';
-        actionsRow.appendChild(saveBtn);
-        actionsRow.appendChild(saveNoteBtn);
-
-        noteSection.appendChild(noteHeader);
-        noteSection.appendChild(noteInput);
-        noteSection.appendChild(actionsRow);
-
-        resultEl.appendChild(header);
-        resultEl.appendChild(meaningEl);
-        if (entry.explanation_vi) resultEl.appendChild(expEl);
-        if (ex) resultEl.appendChild(exEl);
-        resultEl.appendChild(noteSection);
-        resultEl.classList.remove('hidden');
+        renderWordResult(entry);
       } catch (err) {
         if (statusEl) {
           statusEl.classList.remove('hidden');
@@ -3185,6 +3046,290 @@ class AppController {
           submitBtn.textContent = 'Tra từ';
         }
       }
+    };
+
+    const renderWordResult = (entry) => {
+      resultEl.innerHTML = '';
+      if (!entry) return;
+
+      let targetWord = this.vocabularies.find(
+        v => (v.word || '').toLowerCase() === (entry.word || '').toLowerCase()
+      ) || (entry.id ? this.vocabularies.find(v => v.id === entry.id) : null) || null;
+
+      if (targetWord) {
+        entry = {
+          ...entry,
+          word: targetWord.word || entry.word,
+          ipa: entry.ipa || targetWord.ipa || '',
+          part_of_speech: entry.part_of_speech || targetWord.part_of_speech || 'word',
+          meaning_vi: targetWord.meaning_vi || entry.meaning_vi,
+          explanation_vi: entry.explanation_vi || targetWord.explanation_vi || '',
+          examples: (entry.examples && entry.examples.length > 0)
+            ? entry.examples
+            : (targetWord.examples || [])
+        };
+      }
+
+      let noteInput = null;
+      const ensureWordInVocab = () => {
+        if (targetWord) return targetWord;
+        const existing = this.vocabularies.find(
+          v => (v.word || '').toLowerCase() === (entry.word || '').toLowerCase()
+        );
+        if (existing) {
+          targetWord = existing;
+          return targetWord;
+        }
+        const created = Storage.addCustomVocabulary({
+          ...entry,
+          id: `custom_${Date.now()}_${(entry.word || 'word').toLowerCase().replace(/[^a-z0-9]+/g, '_')}`,
+          user_note: (noteInput?.value || '').trim()
+        });
+        this.vocabularies.push(created);
+        targetWord = created;
+        return targetWord;
+      };
+
+      let isBookmarked = targetWord ? Storage.isWordBookmarked(targetWord.id) : false;
+      const existingNote = targetWord ? Storage.getWordNote(targetWord.id) : '';
+
+      // Vietnamese Search Banner (nếu tìm theo nghĩa tiếng Việt)
+      if (entry.isVietnameseQuery && entry.originalQuery) {
+        const viBanner = document.createElement('div');
+        viBanner.className = 'flex items-center justify-between gap-2 p-2 rounded-xl bg-brand-50 text-brand-700 text-xs font-semibold';
+        viBanner.innerHTML = `
+          <div class="flex items-center gap-1.5 truncate">
+            <span>🇻🇳 Nghĩa tiếng Việt:</span>
+            <strong class="font-bold text-brand-900 truncate">"${entry.originalQuery}"</strong>
+          </div>
+          ${entry.translatedEn ? `<span class="text-[10px] bg-white px-2 py-0.5 rounded-full text-brand-600 shadow-xs shrink-0">Dịch ➔ 🇬🇧 ${entry.translatedEn}</span>` : ''}
+        `;
+        resultEl.appendChild(viBanner);
+      }
+
+      // Header
+      const header = document.createElement('div');
+      header.className = 'flex items-start justify-between gap-2';
+
+      const left = document.createElement('div');
+      const titleRow = document.createElement('div');
+      titleRow.className = 'flex items-center flex-wrap gap-1.5';
+
+      const wTitle = document.createElement('h4');
+      wTitle.className = 'text-sm font-black text-slate-900';
+      wTitle.textContent = entry.word;
+
+      const posEl = document.createElement('span');
+      posEl.className = 'px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 text-[10px] font-bold uppercase';
+      posEl.textContent = entry.part_of_speech || 'word';
+
+      titleRow.appendChild(wTitle);
+      titleRow.appendChild(posEl);
+
+      const ipaEl = document.createElement('p');
+      ipaEl.className = 'text-[11px] text-slate-400 mt-0.5';
+      ipaEl.textContent = entry.ipa || '';
+
+      left.appendChild(titleRow);
+      left.appendChild(ipaEl);
+
+      const headerActions = document.createElement('div');
+      headerActions.className = 'flex items-center gap-1.5 shrink-0';
+
+      const speakBtn = document.createElement('button');
+      speakBtn.type = 'button';
+      speakBtn.className = 'px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 font-bold text-[11px] hover:bg-brand-100 shrink-0';
+      speakBtn.textContent = '🔊';
+      speakBtn.addEventListener('click', () => {
+        const rate = parseFloat(Storage.getSettings().speech_rate) || 1.0;
+        AudioPlayer.speak(entry.word, 'en-US', rate);
+      });
+
+      const bookmarkIconBtn = document.createElement('button');
+      bookmarkIconBtn.type = 'button';
+
+      headerActions.appendChild(speakBtn);
+      headerActions.appendChild(bookmarkIconBtn);
+
+      header.appendChild(left);
+      header.appendChild(headerActions);
+
+      const meaningEl = document.createElement('p');
+      meaningEl.className = 'text-xs font-bold text-brand-600';
+      meaningEl.textContent = entry.meaning_vi;
+
+      const expEl = document.createElement('p');
+      expEl.className = 'text-[11px] text-slate-600 leading-relaxed';
+      expEl.textContent = entry.explanation_vi || '';
+
+      const ex = entry.examples && entry.examples[0] ? entry.examples[0] : null;
+      const exEl = document.createElement('p');
+      exEl.className = 'text-[11px] italic text-slate-500';
+      exEl.textContent = ex ? `"${ex.en}"${ex.vi ? ` — ${ex.vi}` : ''}` : '';
+
+      // Personal Note + Zoom Box
+      const noteSection = document.createElement('div');
+      noteSection.className = 'p-2.5 rounded-xl bg-slate-100/90 space-y-1.5';
+
+      const noteHeader = document.createElement('div');
+      noteHeader.className = 'flex items-center justify-between gap-2';
+
+      const noteLabelWrap = document.createElement('div');
+      noteLabelWrap.className = 'flex items-center gap-1.5';
+      const noteLabel = document.createElement('label');
+      noteLabel.className = 'text-[11px] font-bold text-slate-700';
+      noteLabel.textContent = 'Ghi chú của bạn:';
+      const noteSavedBadge = document.createElement('span');
+      noteSavedBadge.className = 'text-[10px] text-brand-600 font-bold hidden';
+      noteSavedBadge.textContent = 'Đã lưu ghi chú ✓';
+      noteLabelWrap.appendChild(noteLabel);
+      noteLabelWrap.appendChild(noteSavedBadge);
+
+      const zoomNoteBtn = document.createElement('button');
+      zoomNoteBtn.type = 'button';
+      zoomNoteBtn.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white hover:bg-slate-200 text-slate-700 text-[10px] font-bold transition active:scale-95';
+      zoomNoteBtn.innerHTML = '<span>⤢</span><span>Phóng to</span>';
+      zoomNoteBtn.title = 'Phóng to ô ghi chú';
+      zoomNoteBtn.addEventListener('click', () => {
+        const w = ensureWordInVocab();
+        if (noteInput && noteInput.value.trim()) {
+          Storage.saveWordNote(w.id, noteInput.value);
+        }
+        this.activeLookupWordId = w.id;
+        this.activeLookupNoteInput = noteInput;
+        this.openNoteZoomModal(w);
+      });
+
+      noteHeader.appendChild(noteLabelWrap);
+      noteHeader.appendChild(zoomNoteBtn);
+
+      noteInput = document.createElement('textarea');
+      noteInput.rows = 2;
+      noteInput.placeholder = 'Thêm ghi chú cá nhân cho từ này (tự động lưu)...';
+      noteInput.className = 'w-full px-2.5 py-1.5 rounded-lg bg-white text-xs text-slate-800 outline-none focus:ring-2 focus:ring-brand-500 resize-none';
+      noteInput.value = existingNote;
+
+      const saveBtn = document.createElement('button');
+      saveBtn.type = 'button';
+
+      const saveNoteBtn = document.createElement('button');
+      saveNoteBtn.type = 'button';
+      saveNoteBtn.className = 'px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-[11px] transition active:scale-95 shrink-0';
+      saveNoteBtn.textContent = '💾 Lưu ghi chú';
+
+      const updateBookmarkUI = () => {
+        bookmarkIconBtn.title = isBookmarked
+          ? 'Đã lưu vào Sổ tay ghi nhớ (ấn để bỏ)'
+          : 'Lưu vào Sổ tay ghi nhớ';
+        bookmarkIconBtn.className = `w-8 h-8 rounded-lg flex items-center justify-center transition active:scale-90 ${
+          isBookmarked
+            ? 'bg-brand-600 text-white'
+            : 'bg-slate-100 text-slate-500 hover:bg-slate-200'
+        }`;
+        bookmarkIconBtn.innerHTML = `<svg class="w-4 h-4" fill="${isBookmarked ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" /></svg>`;
+
+        saveBtn.className = isBookmarked
+          ? 'flex-1 py-2 px-3 rounded-xl bg-brand-50 text-brand-700 hover:bg-brand-100 font-bold text-[11px] transition active:scale-95'
+          : 'flex-1 py-2 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-[11px] transition active:scale-95';
+        saveBtn.textContent = isBookmarked
+          ? '✓ Đã lưu vào Sổ tay 🔖'
+          : '🔖 Lưu vào Sổ tay ghi nhớ';
+      };
+      updateBookmarkUI();
+
+      let lookupNoteTimer = null;
+      const commitLookupNote = (showFlash = true) => {
+        const w = ensureWordInVocab();
+        Storage.saveWordNote(w.id, noteInput.value);
+        if (showFlash) {
+          noteSavedBadge.classList.remove('hidden');
+          setTimeout(() => noteSavedBadge.classList.add('hidden'), 1800);
+        }
+        this.renderHome();
+      };
+
+      noteInput.addEventListener('input', () => {
+        clearTimeout(lookupNoteTimer);
+        lookupNoteTimer = setTimeout(() => commitLookupNote(true), 400);
+      });
+
+      saveNoteBtn.addEventListener('click', () => {
+        clearTimeout(lookupNoteTimer);
+        commitLookupNote(true);
+      });
+
+      const handleToggleBookmark = () => {
+        const w = ensureWordInVocab();
+        if (noteInput.value.trim()) {
+          Storage.saveWordNote(w.id, noteInput.value);
+        }
+        isBookmarked = Storage.toggleWordBookmark(w.id);
+        updateBookmarkUI();
+        this.renderHome();
+      };
+
+      bookmarkIconBtn.addEventListener('click', handleToggleBookmark);
+      saveBtn.addEventListener('click', handleToggleBookmark);
+
+      const actionsRow = document.createElement('div');
+      actionsRow.className = 'flex items-center gap-2 pt-0.5';
+      actionsRow.appendChild(saveBtn);
+      actionsRow.appendChild(saveNoteBtn);
+
+      noteSection.appendChild(noteHeader);
+      noteSection.appendChild(noteInput);
+      noteSection.appendChild(actionsRow);
+
+      resultEl.appendChild(header);
+      resultEl.appendChild(meaningEl);
+      if (entry.explanation_vi) resultEl.appendChild(expEl);
+      if (ex) resultEl.appendChild(exEl);
+      resultEl.appendChild(noteSection);
+
+      // Related matches carousel / pills nếu có nhiều từ tiếng Anh cùng mang nghĩa tiếng Việt này
+      const related = Array.isArray(entry.relatedMatches) ? entry.relatedMatches : [];
+      if (related.length > 0) {
+        const relatedWrap = document.createElement('div');
+        relatedWrap.className = 'pt-2 border-t border-slate-100 space-y-1.5';
+
+        const relatedTitle = document.createElement('p');
+        relatedTitle.className = 'text-[11px] font-bold text-slate-700 flex items-center justify-between';
+        relatedTitle.innerHTML = `<span>Các từ vựng tiếng Anh tương đương khác:</span> <span class="text-slate-400 font-normal">(${related.length} từ)</span>`;
+        relatedWrap.appendChild(relatedTitle);
+
+        const pillsBox = document.createElement('div');
+        pillsBox.className = 'flex flex-wrap gap-1.5';
+
+        related.forEach((relWord, relIdx) => {
+          const pill = document.createElement('button');
+          pill.type = 'button';
+          pill.className = 'px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-700 text-[11px] font-medium transition active:scale-95 text-left';
+          pill.innerHTML = `<strong class="font-bold text-slate-900">${relWord.word}</strong> <span class="text-[10px] text-slate-400">(${relWord.part_of_speech || 'word'})</span>: ${relWord.meaning_vi || ''}`;
+          pill.addEventListener('click', () => {
+            const nextRelated = [
+              entry,
+              ...related.filter((_, i) => i !== relIdx)
+            ];
+            renderWordResult({
+              ...relWord,
+              isVietnameseQuery: entry.isVietnameseQuery,
+              originalQuery: entry.originalQuery,
+              relatedMatches: nextRelated
+            });
+          });
+          pillsBox.appendChild(pill);
+        });
+
+        relatedWrap.appendChild(pillsBox);
+        resultEl.appendChild(relatedWrap);
+      }
+
+      resultEl.classList.remove('hidden');
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      executeLookup();
     });
   }
 
