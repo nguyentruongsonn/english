@@ -42,14 +42,8 @@
         <h1 class="text-sm sm:text-base font-black text-slate-900 leading-tight whitespace-nowrap">Smart English</h1>
       </div>
 
-      <!-- Account, VIP & Streak -->
+      <!-- Streak -->
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="btn-auth-header" type="button" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition whitespace-nowrap shrink-0">
-          <span id="auth-header-label" class="max-w-[84px] truncate inline-block align-bottom">Đăng nhập</span>
-        </button>
-        <span id="vip-status-badge" class="hidden px-2 py-1 rounded-full text-[10px] font-bold bg-[#061529] text-brand-500 whitespace-nowrap shrink-0">
-          VIP
-        </span>
         <div id="header-streak" class="flex items-center gap-1 px-2 py-1 rounded-full bg-slate-100 text-slate-700 font-bold text-[11px] whitespace-nowrap shrink-0">
           <span class="text-slate-400 font-medium">Chuỗi</span>
           <span id="streak-count">0</span>
@@ -62,17 +56,6 @@
       
       <!-- VIEW 1: HOME DASHBOARD -->
       <section id="view-home" class="space-y-3.5">
-        <!-- VIP Upgrade Banner (Shown for Free Users) -->
-        <div id="home-vip-banner" class="rounded-2xl p-3.5 bg-[#061529] text-white shadow-sm flex items-center justify-between gap-3">
-          <div class="min-w-0">
-            <h4 class="text-xs font-black truncate">Nâng cấp VIP Trọn Đời</h4>
-            <p id="home-vip-desc" class="text-[10px] text-slate-300">8.384 mục Oxford, TOEIC, IELTS, Ngữ pháp & Màn hình khóa</p>
-          </div>
-          <button id="btn-open-vip-modal" type="button" class="px-3 py-1.5 rounded-xl bg-brand-600 text-white font-bold text-xs hover:bg-brand-700 active:scale-95 transition shrink-0">
-            Nâng cấp 99k
-          </button>
-        </div>
-
         <!-- Quick Actions: Sổ tay ghi nhớ, Luyện từ đã lưu, Thêm từ mới, Màn hình khóa -->
         <div class="grid grid-cols-2 gap-2.5">
           <button id="btn-open-notes" type="button" class="rounded-2xl p-3 bg-slate-200/75 text-left hover:bg-slate-200 active:scale-98 transition">
@@ -593,152 +576,6 @@
       </div>
     </div>
 
-    <!-- Modal: Auth (Đăng ký / Đăng nhập) -->
-    <div id="modal-auth" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-      <div class="bg-white rounded-3xl w-full max-w-sm p-5 shadow-2xl border border-slate-100 space-y-4">
-        <div class="flex items-center justify-between">
-          <h3 id="auth-modal-title" class="text-base font-black text-slate-900">Đăng nhập tài khoản</h3>
-          <button id="btn-close-auth-modal" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:text-slate-800 font-bold flex items-center justify-center">✕</button>
-        </div>
-
-        <div class="grid grid-cols-2 p-1 bg-slate-100 rounded-xl text-xs font-bold">
-          <button id="tab-auth-login" type="button" class="py-1.5 rounded-lg bg-white text-slate-900 shadow-xs transition">Đăng nhập</button>
-          <button id="tab-auth-signup" type="button" class="py-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition">Đăng ký mới</button>
-        </div>
-
-        <form id="form-auth" class="space-y-3">
-          <div id="auth-name-field" class="hidden">
-            <label class="block text-xs font-bold text-slate-700 mb-1">Họ và tên</label>
-            <input id="input-auth-name" type="text" placeholder="Nguyễn Văn A" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-500">
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Email *</label>
-            <input id="input-auth-email" type="email" required placeholder="name@example.com" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-500">
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Mật khẩu * (Tối thiểu 6 ký tự)</label>
-            <input id="input-auth-password" type="password" required minlength="6" placeholder="••••••••" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-brand-500">
-          </div>
-
-          <div id="auth-error-msg" class="hidden text-xs text-rose-600 bg-rose-50 p-2.5 rounded-xl border border-rose-200"></div>
-          <div id="auth-success-msg" class="hidden text-xs text-emerald-700 bg-emerald-50 p-2.5 rounded-xl border border-emerald-200"></div>
-
-          <button id="btn-auth-submit" type="submit" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-black text-xs shadow-md active:scale-98 transition">
-            Đăng nhập ngay
-          </button>
-
-          <div class="relative flex py-1 items-center">
-            <div class="flex-grow border-t border-slate-200"></div>
-            <span class="flex-shrink mx-2 text-[10px] text-slate-400 font-bold uppercase">Hoặc</span>
-            <div class="flex-grow border-t border-slate-200"></div>
-          </div>
-
-          <button id="btn-google-login" type="button" class="w-full py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center gap-2 shadow-xs active:scale-98 transition">
-            <svg class="w-4 h-4" viewBox="0 0 24 24">
-              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
-            </svg>
-            <span>Đăng nhập với Google</span>
-          </button>
-        </form>
-
-        <div id="auth-logged-in-view" class="hidden space-y-3 text-center">
-          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100 space-y-1">
-            <p class="text-xs text-slate-500">Đang đăng nhập với email:</p>
-            <p id="auth-user-email" class="text-sm font-bold text-slate-900 truncate"></p>
-            <p id="auth-user-vip-status" class="text-xs font-black text-brand-600 pt-1"></p>
-          </div>
-          <button id="btn-auth-logout" type="button" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
-            Đăng xuất
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Modal: PayOS QR Payment (Nâng cấp VIP) -->
-    <div id="modal-vip" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-      <div class="bg-white rounded-3xl w-full max-w-sm p-5 shadow-2xl border border-slate-100 space-y-4 max-h-[90vh] overflow-y-auto no-scrollbar">
-        <div class="flex items-center justify-between">
-          <h3 class="text-base font-black text-slate-900">Nâng Cấp Gói VIP</h3>
-          <button id="btn-close-vip-modal" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:text-slate-800 font-bold flex items-center justify-center">✕</button>
-        </div>
-
-        <!-- Plan selector -->
-        <div class="space-y-2">
-          <label class="block text-xs font-bold text-slate-700">Chọn gói học:</label>
-          <div class="grid grid-cols-2 gap-2">
-            <label id="plan-card-lifetime" class="cursor-pointer border-2 border-brand-500 bg-brand-50/40 rounded-2xl p-3 flex flex-col justify-between transition">
-              <input type="radio" name="vip_plan_choice" value="lifetime_vip" checked class="sr-only">
-              <div>
-                <span class="text-[10px] font-bold uppercase text-brand-600">Khuyên dùng</span>
-                <p class="text-xs font-black text-slate-900 mt-0.5">Trọn Đời</p>
-              </div>
-              <p class="text-base font-extrabold text-brand-600 mt-2">99.000đ</p>
-            </label>
-            <label id="plan-card-monthly" class="cursor-pointer border-2 border-slate-200 bg-white rounded-2xl p-3 flex flex-col justify-between hover:border-slate-300 transition">
-              <input type="radio" name="vip_plan_choice" value="monthly_vip" class="sr-only">
-              <div>
-                <span class="text-[10px] font-bold uppercase text-slate-400">1 Tháng</span>
-                <p class="text-xs font-black text-slate-900 mt-0.5">Theo Tháng</p>
-              </div>
-              <p class="text-base font-extrabold text-slate-900 mt-2">29.000đ</p>
-            </label>
-          </div>
-        </div>
-
-        <div class="text-xs text-slate-600 space-y-1.5 p-3 rounded-2xl bg-slate-100">
-          <p class="flex items-center gap-1.5">✓ Mở khóa toàn bộ 42 chủ đề (8.384 từ & ngữ pháp)</p>
-          <p class="flex items-center gap-1.5">✓ Khung thẻ từ vựng Màn hình khóa toàn màn hình</p>
-          <p class="flex items-center gap-1.5">✓ Tự động kích hoạt ngay sau khi quét mã VietQR</p>
-        </div>
-
-        <!-- Promo code input -->
-        <div class="space-y-1.5 pt-1">
-          <label class="block text-xs font-bold text-slate-700">Mã khuyến mãi / Voucher VIP:</label>
-          <div class="flex gap-2">
-            <input id="input-promo-code" type="text" placeholder="Nhập mã (vd: ENGLISHVIP100)" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono font-bold uppercase outline-none focus:border-brand-500">
-            <button id="btn-apply-promo" type="button" class="px-3 py-2 rounded-xl bg-[#061529] hover:bg-slate-800 text-white font-bold text-xs transition shrink-0">
-              Áp dụng
-            </button>
-          </div>
-          <p id="promo-status-msg" class="hidden text-xs font-bold"></p>
-        </div>
-
-        <!-- Button Tạo mã QR PayOS -->
-        <button id="btn-payos-create-qr" type="button" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-black text-xs shadow-md active:scale-98 transition flex items-center justify-center gap-2">
-          <span id="btn-payos-label">Quét mã VietQR — 99.000đ</span>
-        </button>
-
-        <!-- QR Display Section (Hidden initially) -->
-        <div id="payos-qr-section" class="hidden space-y-3 pt-2 border-t border-slate-100 text-center">
-          <p class="text-xs font-bold text-slate-800">Quét mã bằng app Ngân hàng / MoMo:</p>
-          
-          <div class="p-2 bg-white rounded-2xl border border-slate-200 shadow-xs inline-block mx-auto">
-            <img id="payos-qr-image" src="" alt="Mã VietQR" class="w-48 h-48 mx-auto object-contain">
-          </div>
-
-          <div class="text-[11px] text-slate-600 space-y-0.5">
-            <p>Số tiền: <span id="payos-qr-amount" class="font-bold text-brand-600">99.000đ</span></p>
-            <p>Mã đơn hàng: <span id="payos-qr-code" class="font-mono font-bold text-slate-800"></span></p>
-            <div class="flex items-center justify-center gap-1 pt-1 text-brand-600 font-bold animate-pulse">
-              <span>●</span>
-              <span>Đang chờ chuyển khoản để kích hoạt VIP...</span>
-            </div>
-          </div>
-
-          <p id="payos-bank-info" class="hidden text-[11px] font-medium text-slate-700 bg-slate-50 p-2 rounded-xl border border-slate-100 text-left break-words"></p>
-
-          <a id="payos-checkout-link" href="#" target="_blank" class="block text-xs font-bold text-brand-600 underline">
-            Mở trang thanh toán PayOS →
-          </a>
-        </div>
-      </div>
-    </div>
-
     <!-- Modal: Phóng to Ghi chú cá nhân (Click note to zoom) -->
     <div id="modal-note-zoom" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
       <div class="bg-white w-full max-w-lg rounded-3xl p-5 shadow-2xl border border-slate-100 flex flex-col space-y-3 max-h-[85vh]">
@@ -771,7 +608,6 @@
   </div>
 
   <!-- Register PWA Service Worker & Load Main App Module -->
-  <script src="js/supabase-cdn.js?v=28"></script>
-  <script type="module" src="js/app.js?v=28"></script>
+  <script type="module" src="js/app.js?v=29"></script>
 </body>
 </html>

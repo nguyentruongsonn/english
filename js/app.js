@@ -9,7 +9,6 @@ import { NotificationManager } from './notifications.js';
 import { generateQuizQuestions, generateFillQuestions, normalizeFillAnswer } from './quiz-engine.js';
 import { TTLCache, formatRemainingTTL } from './cache.js';
 import { VocabApiService, removeVietnameseTones, isVietnameseText, searchLocalVocabularies } from './api-vocab.js';
-import { AuthService } from './auth.js';
 
 export function paginateList(items = [], requestedPage = 1, pageSize = 25) {
   const safeSize = Math.max(1, Number(pageSize) || 25);
@@ -80,11 +79,6 @@ class AppController {
     this.dailyLockScreenTopicLabel = 'Tất cả chủ đề';
     this.lockScreenAudio = null;
     this.lockScreenAudioUrl = null;
-
-    // User & VIP State
-    this.currentUser = null;
-    this.currentProfile = null;
-    this.paymentCheckTimer = null;
   }
 
   async init() {
@@ -97,9 +91,6 @@ class AppController {
     this.bindCustomWordModal();
     this.bindQuizEvents();
     this.bindSettingsEvents();
-    this.bindAuthEvents();
-    this.bindVipPaymentEvents();
-    await this.initAuth();
     this.updateHeaderStreak();
     this.renderHome();
 
@@ -116,8 +107,8 @@ class AppController {
   }
 
   registerServiceWorker() {
-    const CACHE_VER = 'english-pwa-cache-v28';
-    const BUILD_TAG = 'v28';
+    const CACHE_VER = 'english-pwa-cache-v29';
+    const BUILD_TAG = 'v29';
 
     if (typeof window !== 'undefined' && 'caches' in window) {
       caches.keys().then(keys => {
@@ -262,17 +253,13 @@ class AppController {
 
     // Open bookmarked & noted words notebook
     document.getElementById('btn-open-notes')?.addEventListener('click', () => {
-      const accessibleWords = this.getAccessibleVocabularies();
-      const savedWords = accessibleWords.filter(
+      const savedWords = this.vocabularies.filter(
         w => Storage.isWordBookmarked(w.id) || Storage.getWordNote(w.id).trim().length > 0
       );
       if (savedWords.length > 0) {
         this.startStudy(savedWords, 'Từ đánh dấu học lại & Ghi chú', '🔖', 'notes');
       } else {
-        const title = this.isVipUser()
-          ? 'Tất cả từ vựng (Bấm 🔖 để đánh dấu)'
-          : 'Từ vựng Miễn phí (100 từ/chương)';
-        this.startStudy(accessibleWords, title, '🔖', 'all');
+        this.startStudy(this.vocabularies, 'Tất cả từ vựng (Bấm 🔖 để đánh dấu)', '🔖', 'all');
       }
     });
 
@@ -298,8 +285,7 @@ class AppController {
 
     // Lockscreen playback trigger from Home
     document.getElementById('btn-daily-lockscreen-audio')?.addEventListener('click', () => {
-      const accessibleWords = this.getAccessibleVocabularies();
-      this.toggleDailyLockScreenAudio(accessibleWords.slice(0, 20), 'Từ vựng');
+      this.toggleDailyLockScreenAudio(this.vocabularies.slice(0, 20), 'Từ vựng');
     });
 
     // Note Zoom Modal actions
@@ -379,8 +365,7 @@ class AppController {
    * Luyện tập riêng các từ và cấu trúc đã đánh dấu 🔖 & có ghi chú
    */
   startBookmarkedPractice() {
-    const accessibleVocabs = this.getAccessibleVocabularies();
-    const savedWords = accessibleVocabs.filter(
+    const savedWords = this.vocabularies.filter(
       w => Storage.isWordBookmarked(w.id) || Storage.getWordNote(w.id).trim().length > 0
     );
     if (savedWords.length === 0) {
@@ -395,7 +380,7 @@ class AppController {
 
   /**
    * Universal "Quay lại" (Back/Return) navigation action:
-   * 1. Closes any open modal (Note Zoom, Lock screen, Add word, VIP, Auth)
+   * 1. Closes any open modal (Note Zoom, Lock screen, Add word)
    * 2. If in 'study', returns to 'home' (preserving parent group folder if child topic)
    * 3. If in 'home' inside a parent topic folder, returns to root topic list
    * 4. If in 'quiz', moves to previous question if > 0, or returns to 'home'
@@ -419,18 +404,6 @@ class AppController {
     const addWordModal = document.getElementById('modal-add-word');
     if (addWordModal && !addWordModal.classList.contains('hidden')) {
       this.closeAddWordModal();
-      return true;
-    }
-
-    const vipModal = document.getElementById('modal-vip');
-    if (vipModal && !vipModal.classList.contains('hidden')) {
-      this.closeVipModal();
-      return true;
-    }
-
-    const authModal = document.getElementById('modal-auth');
-    if (authModal && !authModal.classList.contains('hidden')) {
-      this.closeAuthModal();
       return true;
     }
 
@@ -589,16 +562,13 @@ class AppController {
 
     if (viewName === 'home') this.renderHome();
     if (viewName === 'study') {
-      if (this.currentStudyTopic?.id && !this.isTopicAccessible(this.currentStudyTopic.id)) {
-        this.studyWords = [];
-      }
       if (this.studyWords.length === 0) {
         const firstTopic = this.topics.find(t => !t.is_group);
         if (firstTopic) {
-          const topicVocabs = this.getTopicWordsForUser(firstTopic.id);
+          const topicVocabs = this.vocabularies.filter(v => v.topic_id === firstTopic.id);
           this.startStudy(topicVocabs, firstTopic.title_vi, firstTopic.icon, 'all', firstTopic.id);
         } else {
-          this.startStudy(this.getAccessibleVocabularies(), 'Từ vựng Miễn phí', '📚', 'all', null);
+          this.startStudy(this.vocabularies, 'Tất cả từ vựng', '📚', 'all', null);
         }
       } else {
         this.renderStudyTopicPills();
@@ -619,10 +589,6 @@ class AppController {
     const totalWordsBadge = document.getElementById('total-words-badge');
     if (totalWordsBadge) {
       totalWordsBadge.textContent = `${this.vocabularies.length.toLocaleString('vi-VN')} mục`;
-    }
-    const vipDescEl = document.getElementById('home-vip-desc');
-    if (vipDescEl) {
-      vipDescEl.textContent = `${this.vocabularies.length.toLocaleString('vi-VN')} mục Oxford, TOEIC, IELTS, 10 chuyên đề Ngữ pháp & Màn hình khóa`;
     }
 
     const notesCountBadge = document.getElementById('home-notes-count');
@@ -703,18 +669,6 @@ class AppController {
         ? 'bg-white shadow-xs text-slate-800'
         : 'bg-white shadow-xs text-slate-700';
 
-      let isTopicLocked = false;
-      if (!this.isVipUser() && !topic.is_group) {
-        const siblings = this.topics.filter(t => t.parent_id === topic.parent_id && !t.is_group);
-        const isFirstSibling = siblings.length > 0 && siblings[0].id === topic.id;
-        if (!isFirstSibling) {
-          isTopicLocked = true;
-        }
-      }
-
-      const lockBadge = isTopicLocked
-        ? '<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-600">VIP</span>'
-        : '';
       const categoryTag = topic.is_group
         ? (topic.id === 'oxford' ? 'OXFORD' : topic.id === 'grammar' ? 'NGỮ PHÁP' : topic.id === 'common' ? 'PHỔ THÔNG' : topic.id.toUpperCase())
         : (topic.title_en || 'TOPIC').split(/[\s,&]+/)[0].toUpperCase();
@@ -724,7 +678,6 @@ class AppController {
           <div class="flex items-center justify-between gap-1">
             <span class="text-[10px] font-bold tracking-wide text-brand-600 uppercase">${categoryTag}</span>
             <div class="flex items-center gap-1">
-              ${lockBadge}
               <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md ${badgeClass}">${badgeText}</span>
             </div>
           </div>
@@ -743,17 +696,11 @@ class AppController {
       `;
 
       card.addEventListener('click', () => {
-        if (isTopicLocked) {
-          this.openVipModal();
-          return;
-        }
         if (topic.is_group) {
           this.activeParentTopicId = topic.id;
           this.renderHome();
         } else {
-          // Luật giới hạn: Gói Free chỉ học tối đa 100 từ đầu tiên
-          const accessibleVocabs = this.isVipUser() ? topicVocabs : topicVocabs.slice(0, 100);
-          this.startStudy(accessibleVocabs, topic.title_vi, topic.icon, 'all', topic.id);
+          this.startStudy(topicVocabs, topic.title_vi, topic.icon, 'all', topic.id);
         }
       });
 
@@ -764,7 +711,7 @@ class AppController {
   getDailyWords(count = 5, topicId = 'all') {
     if (!Array.isArray(this.vocabularies) || this.vocabularies.length === 0) return [];
 
-    let pool = this.getAccessibleVocabularies();
+    let pool = this.vocabularies;
     if (pool.length === 0) return [];
 
     if (topicId && topicId !== 'all') {
@@ -773,7 +720,7 @@ class AppController {
         const childIds = new Set(this.topics.filter(t => t.parent_id === topicId).map(t => t.id));
         const filtered = pool.filter(v => childIds.has(v.topic_id));
         if (filtered.length > 0) pool = filtered;
-      } else if (this.isTopicAccessible(topicId)) {
+      } else {
         const filtered = pool.filter(v => v.topic_id === topicId);
         if (filtered.length > 0) pool = filtered;
       }
@@ -819,53 +766,39 @@ class AppController {
     let dailyTopicId = settings.daily_topic_id || 'all';
 
     if (topicSelect) {
-      const accessibleAll = this.getAccessibleVocabularies();
       topicSelect.innerHTML = '';
       const allOpt = document.createElement('option');
       allOpt.value = 'all';
-      allOpt.textContent = this.isVipUser()
-        ? `Tất cả chủ đề (${accessibleAll.length})`
-        : `Tất cả Free (${accessibleAll.length} — 100/chương)`;
+      allOpt.textContent = `Tất cả chủ đề (${this.vocabularies.length})`;
       topicSelect.appendChild(allOpt);
 
       const groups = this.topics.filter(t => t.is_group);
       groups.forEach(g => {
         const children = this.topics.filter(c => c.parent_id === g.id);
         const childIds = new Set(children.map(c => c.id));
-        const gCount = accessibleAll.filter(v => childIds.has(v.topic_id)).length;
+        const gCount = this.vocabularies.filter(v => childIds.has(v.topic_id)).length;
         const gOpt = document.createElement('option');
         gOpt.value = g.id;
-        gOpt.textContent = this.isVipUser()
-          ? `${g.title_vi} (${gCount})`
-          : `${g.title_vi} (Free ${gCount})`;
+        gOpt.textContent = `${g.title_vi} (${gCount})`;
         topicSelect.appendChild(gOpt);
 
         children.forEach(c => {
-          const unlocked = this.isTopicAccessible(c.id);
           const rawCount = this.vocabularies.filter(v => v.topic_id === c.id).length;
-          const freeCount = accessibleAll.filter(v => v.topic_id === c.id).length;
           const cOpt = document.createElement('option');
           cOpt.value = c.id;
-          cOpt.textContent = unlocked
-            ? `  └ ${c.title_vi} (${freeCount})`
-            : `  └ ${c.title_vi} (${rawCount} • VIP)`;
+          cOpt.textContent = `  └ ${c.title_vi} (${rawCount})`;
           topicSelect.appendChild(cOpt);
         });
       });
 
       const validIds = new Set(['all', ...this.topics.map(t => t.id)]);
-      if (!validIds.has(dailyTopicId) || (dailyTopicId !== 'all' && !this.isTopicAccessible(dailyTopicId))) {
+      if (!validIds.has(dailyTopicId)) {
         dailyTopicId = 'all';
       }
       topicSelect.value = dailyTopicId;
 
       topicSelect.onchange = (e) => {
         const nextTopic = e.target.value || 'all';
-        if (nextTopic !== 'all' && !this.isTopicAccessible(nextTopic)) {
-          e.target.value = dailyTopicId;
-          this.openVipModal();
-          return;
-        }
         Storage.saveSettings({ daily_topic_id: nextTopic });
         if (this.dailyLockScreenPlaying) {
           this.stopDailyLockScreenPlayer();
@@ -1288,12 +1221,6 @@ class AppController {
   }
 
   toggleDailyLockScreenAudio(dailyWords = [], topicLabel = 'Tất cả chủ đề') {
-    if (!this.isVipUser()) {
-      this.openVipModal();
-      alert('Tính năng phát khung thẻ từ vựng lên Màn hình khóa (Now Playing) dành riêng cho tài khoản VIP. Vui lòng nâng cấp để sử dụng!');
-      return;
-    }
-
     if (this.dailyLockScreenPlaying) {
       this.stopDailyLockScreenPlayer();
       return;
@@ -1395,25 +1322,17 @@ class AppController {
     }
     pillsWrap.classList.remove('hidden');
 
-    const accessibleAll = this.getAccessibleVocabularies();
-
-    const createPill = (id, icon, label, words, isLocked = false) => {
+    const createPill = (id, icon, label, words) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      const isSelected = activeTopicId === id && !isLocked;
+      const isSelected = activeTopicId === id;
       btn.className = `px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 transition ${
         isSelected
           ? 'bg-brand-600 text-white shadow-xs'
-          : isLocked
-            ? 'bg-slate-100 text-slate-400 hover:bg-slate-200'
-            : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+          : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
       }`;
       btn.textContent = label;
       btn.addEventListener('click', () => {
-        if (isLocked) {
-          this.openVipModal();
-          return;
-        }
         this.startStudy(words, label, icon, 'all', id);
       });
       return btn;
@@ -1423,64 +1342,38 @@ class AppController {
       // Chỉ hiển thị các chủ đề con thuộc cùng nhóm/chương hiện tại (ví dụ TOEIC chỉ gồm 6-7 chủ đề con, KHÔNG dồn 42 chủ đề bừa bộn)
       const siblingTopics = this.topics.filter(t => t.parent_id === parentGroup.id);
       const childIds = new Set(siblingTopics.map(c => c.id));
-      const groupVocabs = accessibleAll.filter(v => childIds.has(v.topic_id));
+      const groupVocabs = this.vocabularies.filter(v => childIds.has(v.topic_id));
       const allInGroupLabel = `Tất cả ${parentGroup.title_vi} (${groupVocabs.length})`;
 
-      pillsWrap.appendChild(createPill(null, parentGroup.icon, allInGroupLabel, groupVocabs, false));
+      pillsWrap.appendChild(createPill(null, parentGroup.icon, allInGroupLabel, groupVocabs));
 
       siblingTopics.forEach(t => {
-        const unlocked = this.isTopicAccessible(t.id);
-        const rawCount = this.vocabularies.filter(v => v.topic_id === t.id).length;
-        const list = unlocked ? this.getTopicWordsForUser(t.id) : [];
-        const pillLabel = unlocked
-          ? (list.length < rawCount ? `${t.title_vi} (${list.length}/${rawCount})` : `${t.title_vi} (${list.length})`)
-          : `${t.title_vi} (VIP)`;
-        pillsWrap.appendChild(createPill(t.id, t.icon, pillLabel, list, !unlocked));
+        const list = this.vocabularies.filter(v => v.topic_id === t.id);
+        pillsWrap.appendChild(createPill(t.id, t.icon, `${t.title_vi} (${list.length})`, list));
       });
     } else {
       // Nếu đang xem danh mục chung, hiển thị 5 nhóm chương lớn
-      const allLabel = this.isVipUser()
-        ? `Tất cả (${accessibleAll.length})`
-        : `Tất cả Free (${accessibleAll.length})`;
-      pillsWrap.appendChild(createPill(null, '📚', allLabel, accessibleAll, false));
+      const allLabel = `Tất cả (${this.vocabularies.length})`;
+      pillsWrap.appendChild(createPill(null, '📚', allLabel, this.vocabularies));
 
       const groups = this.topics.filter(t => t.is_group);
       groups.forEach(g => {
         const children = this.topics.filter(c => c.parent_id === g.id);
         const childIds = new Set(children.map(c => c.id));
-        const gVocabs = accessibleAll.filter(v => childIds.has(v.topic_id));
-        pillsWrap.appendChild(createPill(g.id, g.icon, `${g.title_vi} (${gVocabs.length})`, gVocabs, false));
+        const gVocabs = this.vocabularies.filter(v => childIds.has(v.topic_id));
+        pillsWrap.appendChild(createPill(g.id, g.icon, `${g.title_vi} (${gVocabs.length})`, gVocabs));
       });
     }
   }
 
   startStudy(wordsList, topicTitle = 'Học từ vựng', topicIcon = '📖', initialFilter = 'all', topicId = null) {
-    if (topicId && !this.isTopicAccessible(topicId)) {
-      this.openVipModal();
-      return;
-    }
-
-    let safeWords = Array.isArray(wordsList) ? wordsList : [];
-    let lockedRemainder = 0;
-    if (!this.isVipUser()) {
-      const accessibleSet = this.getAccessibleWordIdSet();
-      const filtered = safeWords.filter(w => accessibleSet.has(w.id));
-      if (topicId) {
-        const rawTopicWords = this.vocabularies.filter(v => v.topic_id === topicId);
-        safeWords = filtered.length > 0 ? filtered.slice(0, 100) : rawTopicWords.slice(0, 100);
-        lockedRemainder = Math.max(0, rawTopicWords.length - safeWords.length);
-      } else {
-        safeWords = filtered;
-        lockedRemainder = Math.max(0, this.vocabularies.length - accessibleSet.size);
-      }
-    }
+    const safeWords = Array.isArray(wordsList) ? wordsList : [];
 
     if (safeWords.length === 0) {
       alert('Chưa có từ vựng nào trong danh mục này.');
       return;
     }
     this.studyWords = safeWords;
-    this.studyLockedRemainder = lockedRemainder;
     this.currentStudyTopic = { id: topicId, title: topicTitle, icon: topicIcon };
     this.listFilter = initialFilter === 'noted' || initialFilter === 'notes' ? 'noted' : 'all';
     this.listSearchQuery = '';
@@ -2093,22 +1986,6 @@ class AppController {
 
       container.appendChild(pagerWrap);
     }
-
-    if (!this.isVipUser() && (this.studyLockedRemainder || 0) > 0) {
-      const vipLockBanner = document.createElement('div');
-      vipLockBanner.className = 'mt-3 p-4 rounded-2xl bg-[#061529] text-white flex items-center justify-between gap-3';
-      vipLockBanner.innerHTML = `
-        <div class="space-y-0.5 min-w-0">
-          <p class="text-xs font-black text-white">Giới hạn tài khoản Miễn phí (1 chủ đề đầu • tối đa 100 từ/chương)</p>
-          <p class="text-[11px] text-slate-300">Còn <strong>${this.studyLockedRemainder.toLocaleString('vi-VN')}</strong> mục đang khóa. Mở khóa toàn bộ với gói VIP.</p>
-        </div>
-        <button type="button" class="btn-upgrade-vip-inline px-3 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shrink-0 transition">Mở khóa VIP</button>
-      `;
-      vipLockBanner.querySelector('.btn-upgrade-vip-inline')?.addEventListener('click', () => {
-        this.openVipModal();
-      });
-      container.appendChild(vipLockBanner);
-    }
   }
 
   bindStudyEvents() {
@@ -2131,10 +2008,6 @@ class AppController {
       this.openAddWordModal(this.currentStudyTopic?.id || null);
     });
     document.getElementById('btn-fetch-topic-online')?.addEventListener('click', async () => {
-      if (!this.isVipUser()) {
-        this.openVipModal();
-        return;
-      }
       const btn = document.getElementById('btn-fetch-topic-online');
       const topicId = this.currentStudyTopic?.id || 'daily_life';
       const oldText = btn ? btn.textContent : '🌐 Tải thêm';
@@ -2182,18 +2055,15 @@ class AppController {
     const countSelect = document.getElementById('practice-count-select');
     if (!chapterSelect || !topicSelect) return;
 
-    const accessibleAll = this.getAccessibleVocabularies();
     const groups = this.topics.filter(t => t.is_group);
     chapterSelect.innerHTML = '';
     const allChapOpt = document.createElement('option');
     allChapOpt.value = 'all';
-    allChapOpt.textContent = this.isVipUser()
-      ? `Tất cả chương (${accessibleAll.length} từ)`
-      : `Tất cả Free (${accessibleAll.length} từ — 100 từ/chương)`;
+    allChapOpt.textContent = `Tất cả chương (${this.vocabularies.length} từ)`;
     chapterSelect.appendChild(allChapOpt);
 
     // Option: Luyện riêng các từ đã đánh dấu 🔖 & ghi chú
-    const savedWords = accessibleAll.filter(
+    const savedWords = this.vocabularies.filter(
       w => Storage.isWordBookmarked(w.id) || Storage.getWordNote(w.id).trim().length > 0
     );
     const bookmarkedOpt = document.createElement('option');
@@ -2203,12 +2073,10 @@ class AppController {
 
     groups.forEach(g => {
       const childIds = new Set(this.topics.filter(c => c.parent_id === g.id).map(c => c.id));
-      const count = accessibleAll.filter(v => childIds.has(v.topic_id)).length;
+      const count = this.vocabularies.filter(v => childIds.has(v.topic_id)).length;
       const opt = document.createElement('option');
       opt.value = g.id;
-      opt.textContent = this.isVipUser()
-        ? `${g.icon} ${g.title_vi} (${count} từ)`
-        : `${g.icon} ${g.title_vi} (Free ${count} từ)`;
+      opt.textContent = `${g.icon} ${g.title_vi} (${count} từ)`;
       chapterSelect.appendChild(opt);
     });
 
@@ -2232,28 +2100,23 @@ class AppController {
       const allTopicOpt = document.createElement('option');
       allTopicOpt.value = 'all';
       allTopicOpt.textContent = this.practiceChapterId !== 'all'
-        ? (this.isVipUser() ? '🌟 Tất cả từ trong chương này' : '🌟 Chủ đề miễn phí trong chương này (100 từ)')
-        : (this.isVipUser() ? '🌟 Tất cả chủ đề' : '🌟 Tất cả chủ đề Free');
+        ? '🌟 Tất cả từ trong chương này'
+        : '🌟 Tất cả chủ đề';
       topicSelect.appendChild(allTopicOpt);
 
       filteredLeaves.forEach(t => {
-        const unlocked = this.isTopicAccessible(t.id);
-        const count = unlocked
-          ? accessibleAll.filter(v => v.topic_id === t.id).length
-          : this.vocabularies.filter(v => v.topic_id === t.id).length;
+        const count = this.vocabularies.filter(v => v.topic_id === t.id).length;
         const opt = document.createElement('option');
         opt.value = t.id;
         const prefix = this.practiceChapterId === 'all' && t.parent_id
           ? `[${t.parent_id === 'common' ? 'Thông dụng' : t.parent_id.toUpperCase()}] `
           : '';
-        opt.textContent = unlocked
-          ? `${t.icon} ${prefix}${t.title_vi} (${count})`
-          : `🔒 ${t.icon} ${prefix}${t.title_vi} (${count} • VIP)`;
+        opt.textContent = `${t.icon} ${prefix}${t.title_vi} (${count})`;
         topicSelect.appendChild(opt);
       });
 
       const validTopicIds = new Set(['all', ...filteredLeaves.map(t => t.id)]);
-      if (!validTopicIds.has(this.practiceTopicId) || (this.practiceTopicId !== 'all' && !this.isTopicAccessible(this.practiceTopicId))) {
+      if (!validTopicIds.has(this.practiceTopicId)) {
         this.practiceTopicId = 'all';
       }
       topicSelect.value = this.practiceTopicId;
@@ -2310,17 +2173,13 @@ class AppController {
     this.clearPracticeAutoAdvance();
     this.practiceScopeType = scopeType === 'mistakes' ? 'mistakes' : (scopeType === 'bookmarked' || this.practiceChapterId === 'bookmarked' ? 'bookmarked' : 'standard');
 
-    if (this.practiceTopicId && this.practiceTopicId !== 'all' && !this.isTopicAccessible(this.practiceTopicId)) {
-      this.practiceTopicId = 'all';
-    }
-
-    const accessibleVocabs = this.getAccessibleVocabularies();
-    const accessibleIdSet = new Set(accessibleVocabs.map(w => w.id));
+    const allVocabs = this.vocabularies;
+    const allIdSet = new Set(allVocabs.map(w => w.id));
 
     let scope;
     let countVal;
     if (this.practiceScopeType === 'mistakes') {
-      const mistakeIds = Storage.getMistakeWordIds().filter(id => accessibleIdSet.has(id));
+      const mistakeIds = Storage.getMistakeWordIds().filter(id => allIdSet.has(id));
       if (mistakeIds.length === 0) {
         this.practiceScopeType = 'standard';
         scope = {
@@ -2333,7 +2192,7 @@ class AppController {
         countVal = 'all';
       }
     } else if (this.practiceScopeType === 'bookmarked' || this.practiceChapterId === 'bookmarked') {
-      const savedIds = accessibleVocabs
+      const savedIds = allVocabs
         .filter(w => Storage.isWordBookmarked(w.id) || Storage.getWordNote(w.id).trim().length > 0)
         .map(w => w.id);
       if (savedIds.length === 0) {
@@ -2364,12 +2223,12 @@ class AppController {
     this.updateMistakesBadge();
 
     if (this.practiceMode === 'fill') {
-      this.fillQuestions = generateFillQuestions(accessibleVocabs, scope, countVal, this.topics);
+      this.fillQuestions = generateFillQuestions(allVocabs, scope, countVal, this.topics);
       document.getElementById('quiz-card')?.classList.add('hidden');
       document.getElementById('fill-card')?.classList.remove('hidden');
       this.renderCurrentFill();
     } else {
-      this.quizQuestions = generateQuizQuestions(accessibleVocabs, scope, countVal, this.topics);
+      this.quizQuestions = generateQuizQuestions(allVocabs, scope, countVal, this.topics);
       document.getElementById('fill-card')?.classList.add('hidden');
       document.getElementById('quiz-card')?.classList.remove('hidden');
       this.renderCurrentQuiz();
@@ -2384,10 +2243,6 @@ class AppController {
         this.practiceChapterId = topicId;
         this.practiceTopicId = 'all';
       } else if (topicObj) {
-        if (!this.isTopicAccessible(topicId)) {
-          this.openVipModal();
-          return;
-        }
         this.practiceChapterId = topicObj.parent_id || 'all';
         this.practiceTopicId = topicId;
       }
@@ -2747,13 +2602,7 @@ class AppController {
       this.startPractice('standard');
     });
     document.getElementById('practice-topic-select')?.addEventListener('change', (e) => {
-      const nextTopicId = e.target.value || 'all';
-      if (nextTopicId !== 'all' && !this.isTopicAccessible(nextTopicId)) {
-        e.target.value = this.practiceTopicId || 'all';
-        this.openVipModal();
-        return;
-      }
-      this.practiceTopicId = nextTopicId;
+      this.practiceTopicId = e.target.value || 'all';
       this.startPractice('standard');
     });
     document.getElementById('practice-count-select')?.addEventListener('change', (e) => {
@@ -3425,506 +3274,6 @@ class AppController {
     if (this.vocabularies.length === 0) return null;
     const randomIndex = Math.floor(Math.random() * this.vocabularies.length);
     return this.vocabularies[randomIndex];
-  }
-
-  isVipUser() {
-    return Boolean(this.currentProfile?.is_vip);
-  }
-
-  getFirstLeafTopicIdOfChapter(chapterId) {
-    if (!chapterId) return null;
-    const firstChild = this.topics.find(t => !t.is_group && t.parent_id === chapterId);
-    return firstChild ? firstChild.id : null;
-  }
-
-  isTopicAccessible(topicId) {
-    if (this.isVipUser()) return true;
-    if (!topicId || topicId === 'all') return true;
-    const topicObj = this.topics.find(t => t.id === topicId);
-    if (!topicObj) return true;
-    if (topicObj.is_group) return true;
-    if (!topicObj.parent_id) {
-      const firstRootLeaf = this.topics.find(t => !t.is_group && !t.parent_id);
-      return firstRootLeaf ? firstRootLeaf.id === topicObj.id : false;
-    }
-    return this.getFirstLeafTopicIdOfChapter(topicObj.parent_id) === topicObj.id;
-  }
-
-  getTopicWordsForUser(topicId, rawList = null) {
-    const base = Array.isArray(rawList)
-      ? rawList
-      : this.vocabularies.filter(v => v.topic_id === topicId);
-    if (this.isVipUser()) return base;
-    if (!this.isTopicAccessible(topicId)) return [];
-    return base.slice(0, 100);
-  }
-
-  getAccessibleWordIdSet() {
-    if (this.isVipUser()) {
-      return new Set(this.vocabularies.map(w => w.id));
-    }
-    const allowedTopicCounts = new Map();
-    const groups = this.topics.filter(t => t.is_group);
-    groups.forEach(g => {
-      const firstLeafId = this.getFirstLeafTopicIdOfChapter(g.id);
-      if (firstLeafId) allowedTopicCounts.set(firstLeafId, 0);
-    });
-    if (allowedTopicCounts.size === 0) {
-      const firstLeaf = this.topics.find(t => !t.is_group);
-      if (firstLeaf) allowedTopicCounts.set(firstLeaf.id, 0);
-    }
-
-    const idSet = new Set();
-    for (const w of this.vocabularies) {
-      if (w.is_custom || Storage.isWordBookmarked(w.id) || Storage.getWordNote(w.id).trim().length > 0) {
-        idSet.add(w.id);
-        continue;
-      }
-      if (allowedTopicCounts.has(w.topic_id)) {
-        const count = allowedTopicCounts.get(w.topic_id);
-        if (count < 100) {
-          idSet.add(w.id);
-          allowedTopicCounts.set(w.topic_id, count + 1);
-        }
-      }
-    }
-    return idSet;
-  }
-
-  getAccessibleVocabularies() {
-    if (this.isVipUser()) return this.vocabularies;
-    const idSet = this.getAccessibleWordIdSet();
-    return this.vocabularies.filter(w => idSet.has(w.id));
-  }
-
-  async initAuth() {
-    try {
-      const session = await AuthService.getCurrentSession();
-      if (session?.user) {
-        this.currentUser = session.user;
-        this.currentProfile = await AuthService.getCurrentProfile();
-      } else {
-        this.currentUser = null;
-        this.currentProfile = null;
-      }
-      this.updateAuthUI();
-
-      AuthService.onAuthStateChange(async (event, session) => {
-        if (session?.user) {
-          this.currentUser = session.user;
-          this.currentProfile = await AuthService.getCurrentProfile();
-        } else {
-          this.currentUser = null;
-          this.currentProfile = null;
-        }
-        this.updateAuthUI();
-        this.renderHome();
-        if (this.activeView === 'quiz') {
-          this.populatePracticeSelectors();
-          this.startPractice(this.practiceScopeType === 'mistakes' ? 'mistakes' : 'standard');
-        } else if (this.activeView === 'study') {
-          if (this.currentStudyTopic?.id && !this.isTopicAccessible(this.currentStudyTopic.id)) {
-            this.studyWords = [];
-            this.switchView('home');
-          } else {
-            this.renderStudyTopicPills();
-          }
-        }
-      });
-    } catch (e) {
-      console.warn('Lỗi initAuth:', e);
-    }
-  }
-
-  updateAuthUI() {
-    const label = document.getElementById('auth-header-label');
-    const vipBadge = document.getElementById('vip-status-badge');
-    const vipBanner = document.getElementById('home-vip-banner');
-
-    if (this.currentUser) {
-      const email = this.currentUser.email || '';
-      const shortName = email.split('@')[0] || 'Tài khoản';
-      if (label) label.textContent = shortName;
-
-      if (this.isVipUser()) {
-        vipBadge?.classList.remove('hidden');
-        vipBanner?.classList.add('hidden');
-      } else {
-        vipBadge?.classList.add('hidden');
-        vipBanner?.classList.remove('hidden');
-      }
-    } else {
-      if (label) label.textContent = 'Đăng nhập';
-      vipBadge?.classList.add('hidden');
-      vipBanner?.classList.remove('hidden');
-    }
-  }
-
-  openAuthModal() {
-    const modal = document.getElementById('modal-auth');
-    if (!modal) return;
-    modal.classList.remove('hidden');
-
-    const loggedInView = document.getElementById('auth-logged-in-view');
-    const formAuth = document.getElementById('form-auth');
-    const userEmailEl = document.getElementById('auth-user-email');
-    const userVipEl = document.getElementById('auth-user-vip-status');
-
-    if (this.currentUser) {
-      formAuth?.classList.add('hidden');
-      loggedInView?.classList.remove('hidden');
-      if (userEmailEl) userEmailEl.textContent = this.currentUser.email;
-      if (userVipEl) {
-        userVipEl.textContent = this.isVipUser()
-          ? '👑 Thành viên VIP (Đã mở khóa toàn bộ)'
-          : '⚡ Gói Miễn Phí (Free)';
-      }
-    } else {
-      formAuth?.classList.remove('hidden');
-      loggedInView?.classList.add('hidden');
-    }
-  }
-
-  closeAuthModal() {
-    document.getElementById('modal-auth')?.classList.add('hidden');
-  }
-
-  openVipModal() {
-    if (!this.currentUser) {
-      this.openAuthModal();
-      alert('Vui lòng đăng nhập hoặc tạo tài khoản trước khi nâng cấp gói VIP!');
-      return;
-    }
-    const modal = document.getElementById('modal-vip');
-    modal?.classList.remove('hidden');
-  }
-
-  closeVipModal() {
-    if (this.paymentCheckTimer) {
-      clearInterval(this.paymentCheckTimer);
-      this.paymentCheckTimer = null;
-    }
-    document.getElementById('payos-qr-section')?.classList.add('hidden');
-    document.getElementById('payos-bank-info')?.classList.add('hidden');
-    document.getElementById('btn-payos-create-qr')?.classList.remove('hidden');
-    document.getElementById('modal-vip')?.classList.add('hidden');
-  }
-
-  bindAuthEvents() {
-    document.getElementById('btn-auth-header')?.addEventListener('click', () => {
-      this.openAuthModal();
-    });
-
-    document.getElementById('btn-close-auth-modal')?.addEventListener('click', () => {
-      this.closeAuthModal();
-    });
-
-    let authMode = 'login'; // 'login' | 'signup'
-    const tabLogin = document.getElementById('tab-auth-login');
-    const tabSignup = document.getElementById('tab-auth-signup');
-    const nameField = document.getElementById('auth-name-field');
-    const submitBtn = document.getElementById('btn-auth-submit');
-    const titleEl = document.getElementById('auth-modal-title');
-    const errorEl = document.getElementById('auth-error-msg');
-    const successEl = document.getElementById('auth-success-msg');
-
-    tabLogin?.addEventListener('click', () => {
-      authMode = 'login';
-      tabLogin.className = 'py-1.5 rounded-lg bg-white text-slate-900 shadow-xs transition';
-      tabSignup.className = 'py-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition';
-      nameField?.classList.add('hidden');
-      if (submitBtn) submitBtn.textContent = 'Đăng nhập ngay';
-      if (titleEl) titleEl.textContent = 'Đăng nhập tài khoản';
-      errorEl?.classList.add('hidden');
-      successEl?.classList.add('hidden');
-    });
-
-    tabSignup?.addEventListener('click', () => {
-      authMode = 'signup';
-      tabSignup.className = 'py-1.5 rounded-lg bg-white text-slate-900 shadow-xs transition';
-      tabLogin.className = 'py-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition';
-      nameField?.classList.remove('hidden');
-      if (submitBtn) submitBtn.textContent = 'Tạo tài khoản mới';
-      if (titleEl) titleEl.textContent = 'Đăng ký tài khoản';
-      errorEl?.classList.add('hidden');
-      successEl?.classList.add('hidden');
-    });
-
-    document.getElementById('form-auth')?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const email = document.getElementById('input-auth-email')?.value.trim();
-      const password = document.getElementById('input-auth-password')?.value;
-      const fullName = document.getElementById('input-auth-name')?.value.trim();
-
-      errorEl?.classList.add('hidden');
-      successEl?.classList.add('hidden');
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Đang xử lý...';
-      }
-
-      try {
-        if (authMode === 'signup') {
-          await AuthService.signUp(email, password, fullName);
-          if (successEl) {
-            successEl.textContent = 'Đăng ký thành công! Bạn có thể đăng nhập ngay.';
-            successEl.classList.remove('hidden');
-          }
-          tabLogin?.click();
-        } else {
-          await AuthService.signIn(email, password);
-          this.closeAuthModal();
-        }
-      } catch (err) {
-        if (errorEl) {
-          errorEl.textContent = err.message || 'Lỗi xác thực tài khoản';
-          errorEl.classList.remove('hidden');
-        }
-      } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = authMode === 'signup' ? 'Tạo tài khoản mới' : 'Đăng nhập ngay';
-        }
-      }
-    });
-
-    document.getElementById('btn-auth-logout')?.addEventListener('click', async () => {
-      await AuthService.signOut();
-      this.closeAuthModal();
-    });
-
-    document.getElementById('btn-google-login')?.addEventListener('click', async () => {
-      try {
-        await AuthService.signInWithGoogle();
-      } catch (err) {
-        alert(err.message || 'Lỗi đăng nhập Google');
-      }
-    });
-  }
-
-  bindVipPaymentEvents() {
-    document.getElementById('btn-open-vip-modal')?.addEventListener('click', () => {
-      this.openVipModal();
-    });
-
-    document.getElementById('btn-close-vip-modal')?.addEventListener('click', () => {
-      this.closeVipModal();
-    });
-
-    const createQrBtn = document.getElementById('btn-payos-create-qr');
-    const createQrLabel = document.getElementById('btn-payos-label');
-    const qrSection = document.getElementById('payos-qr-section');
-    const qrImg = document.getElementById('payos-qr-image');
-    const qrAmount = document.getElementById('payos-qr-amount');
-    const qrCodeEl = document.getElementById('payos-qr-code');
-    const bankInfoEl = document.getElementById('payos-bank-info');
-    const checkoutLink = document.getElementById('payos-checkout-link');
-    const promoInput = document.getElementById('input-promo-code');
-    const applyPromoBtn = document.getElementById('btn-apply-promo');
-    const promoMsg = document.getElementById('promo-status-msg');
-    const lifetimeCard = document.getElementById('plan-card-lifetime');
-    const monthlyCard = document.getElementById('plan-card-monthly');
-    const planRadios = document.querySelectorAll('input[name="vip_plan_choice"]');
-
-    let activePromoCode = '';
-
-    const syncPlanCardsUI = () => {
-      const selected = document.querySelector('input[name="vip_plan_choice"]:checked')?.value || 'lifetime_vip';
-      const activeCls = 'cursor-pointer border-2 border-brand-500 bg-brand-50/40 rounded-2xl p-3 flex flex-col justify-between transition shadow-xs';
-      const idleCls = 'cursor-pointer border-2 border-slate-200 bg-white rounded-2xl p-3 flex flex-col justify-between hover:border-slate-300 transition';
-      if (lifetimeCard) lifetimeCard.className = selected === 'lifetime_vip' ? activeCls : idleCls;
-      if (monthlyCard) monthlyCard.className = selected === 'monthly_vip' ? activeCls : idleCls;
-      if (createQrLabel) {
-        createQrLabel.textContent = selected === 'monthly_vip'
-          ? 'Quét mã VietQR — 29.000đ'
-          : 'Quét mã VietQR — 99.000đ';
-      }
-    };
-
-    syncPlanCardsUI();
-
-    planRadios.forEach((radio) => {
-      radio.addEventListener('change', () => {
-        syncPlanCardsUI();
-        // Reset QR cũ nếu người dùng đổi gói học
-        if (this.paymentCheckTimer) {
-          clearInterval(this.paymentCheckTimer);
-          this.paymentCheckTimer = null;
-        }
-        qrSection?.classList.add('hidden');
-        bankInfoEl?.classList.add('hidden');
-        createQrBtn?.classList.remove('hidden');
-      });
-    });
-
-    applyPromoBtn?.addEventListener('click', async () => {
-      const code = promoInput?.value.trim().toUpperCase();
-      if (!code) {
-        alert('Vui lòng nhập mã khuyến mãi');
-        return;
-      }
-      if (!this.currentUser) {
-        this.openAuthModal();
-        return;
-      }
-
-      const session = await AuthService.getCurrentSession();
-      const token = session?.access_token;
-
-      applyPromoBtn.disabled = true;
-      applyPromoBtn.textContent = '...';
-      promoMsg?.classList.add('hidden');
-
-      try {
-        const res = await fetch('/api/apply-promo', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${token}`
-          },
-          body: JSON.stringify({ promo_code: code })
-        });
-        const json = await res.json();
-        if (!json.success) throw new Error(json.message);
-
-        activePromoCode = code;
-        if (promoMsg) {
-          promoMsg.textContent = json.message;
-          promoMsg.className = 'text-xs font-bold text-emerald-600 block';
-        }
-
-        // Nếu mã kích hoạt trực tiếp VIP (100%)
-        if (json.activated) {
-          setTimeout(async () => {
-            this.closeVipModal();
-            this.currentProfile = await AuthService.getCurrentProfile();
-            this.updateAuthUI();
-            this.renderHome();
-            alert('🎉 Kích hoạt VIP thành công! Bạn đã mở khóa toàn bộ bài học.');
-          }, 800);
-        }
-      } catch (err) {
-        if (promoMsg) {
-          promoMsg.textContent = err.message || 'Mã không hợp lệ';
-          promoMsg.className = 'text-xs font-bold text-rose-600 block';
-        }
-      } finally {
-        applyPromoBtn.disabled = false;
-        applyPromoBtn.textContent = 'Áp dụng';
-      }
-    });
-
-    createQrBtn?.addEventListener('click', async () => {
-      if (!this.currentUser) {
-        this.openAuthModal();
-        return;
-      }
-
-      const planChoice = document.querySelector('input[name="vip_plan_choice"]:checked')?.value || 'lifetime_vip';
-      const session = await AuthService.getCurrentSession();
-      const token = session?.access_token;
-
-      if (!token) {
-        alert('Phiên đăng nhập hết hạn. Vui lòng đăng nhập lại!');
-        this.openAuthModal();
-        return;
-      }
-
-      if (createQrBtn) createQrBtn.disabled = true;
-      if (createQrLabel) createQrLabel.textContent = 'Đang tạo mã VietQR...';
-
-      try {
-        const res = await fetch('/api/create-payment', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${token}`
-          },
-          body: JSON.stringify({ plan_type: planChoice, promo_code: activePromoCode })
-        });
-
-        const json = await res.json();
-        if (!json.success) {
-          throw new Error(json.message || 'Không thể tạo mã thanh toán');
-        }
-
-        const {
-          orderCode,
-          amount,
-          checkoutUrl,
-          qrCode,
-          qrImageUrl,
-          qrFallbackUrl,
-          accountNumber,
-          accountName,
-          description
-        } = json.data || {};
-
-        if (qrImg) {
-          qrImg.dataset.fallbackTried = '';
-          qrImg.onerror = () => {
-            if (qrFallbackUrl && qrImg.dataset.fallbackTried !== '1') {
-              qrImg.dataset.fallbackTried = '1';
-              qrImg.src = qrFallbackUrl;
-            }
-          };
-          qrImg.src = qrImageUrl || qrFallbackUrl || qrCode || '';
-        }
-        if (qrAmount) qrAmount.textContent = `${Number(amount || 0).toLocaleString('vi-VN')}đ`;
-        if (qrCodeEl) qrCodeEl.textContent = String(orderCode || '');
-        if (checkoutLink && checkoutUrl) checkoutLink.href = checkoutUrl;
-        if (bankInfoEl) {
-          if (accountNumber || accountName) {
-            bankInfoEl.textContent = `STK: ${accountNumber || '—'} • Chủ TK: ${accountName || 'PayOS'} • ND: ${description || orderCode}`;
-            bankInfoEl.classList.remove('hidden');
-          } else {
-            bankInfoEl.classList.add('hidden');
-          }
-        }
-
-        qrSection?.classList.remove('hidden');
-        createQrBtn?.classList.add('hidden');
-
-        // Bắt đầu kiểm tra trạng thái thanh toán tự động (polling an toàn)
-        this.startPaymentPolling(orderCode, token);
-
-      } catch (err) {
-        alert(err.message || 'Lỗi kết nối tạo thanh toán');
-      } finally {
-        if (createQrBtn) createQrBtn.disabled = false;
-        syncPlanCardsUI();
-      }
-    });
-  }
-
-  startPaymentPolling(orderCode, token) {
-    if (this.paymentCheckTimer) clearInterval(this.paymentCheckTimer);
-
-    this.paymentCheckTimer = setInterval(async () => {
-      try {
-        const res = await fetch(`/api/check-payment?orderCode=${orderCode}`, {
-          headers: { 'Authorization': `Bearer ${token}` }
-        });
-        const json = await res.json();
-        if (json.success && json.data?.status === 'PAID') {
-          clearInterval(this.paymentCheckTimer);
-          this.paymentCheckTimer = null;
-          this.closeVipModal();
-
-          const totalWordStr = (this.vocabularies?.length || 0).toLocaleString('vi-VN');
-          alert(`🎉 Chúc mừng! Bạn đã nâng cấp gói VIP thành công. Toàn bộ ${totalWordStr} từ vựng và tính năng nâng cao đã được mở khóa!`);
-          this.currentProfile = await AuthService.getCurrentProfile();
-          this.updateAuthUI();
-          this.renderHome();
-          if (this.activeView === 'quiz') {
-            this.populatePracticeSelectors();
-            this.startPractice('standard');
-          }
-        }
-      } catch (err) {
-        console.warn('Lỗi kiểm tra thanh toán:', err);
-      }
-    }, 3000);
   }
 }
 
