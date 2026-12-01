@@ -79,6 +79,23 @@ class AppController {
     this.dailyLockScreenTopicLabel = 'Tất cả chủ đề';
     this.lockScreenAudio = null;
     this.lockScreenAudioUrl = null;
+
+    // Listening & Mental Translation Player State (Words vs Examples strictly separate)
+    this.listenMode = 'words'; // 'words' | 'examples'
+    this.listenSource = 'topic'; // 'topic' | 'saved'
+    this.listenTopicId = 'all';
+    this.listenQueue = [];
+    this.listenIndex = 0;
+    this.listenPlaying = false;
+    this.listenRunId = 0;
+    this.listenTimer = null;
+    this.listenPauseMs = 3000;
+    this.listenRate = 1.0;
+    this.listenRepeat = 1;
+    this.listenBlind = false;
+    this.listenHideVi = true;
+    this.listenShuffle = false;
+    this.listenCurrentRevealed = false;
   }
 
   async init() {
@@ -91,6 +108,7 @@ class AppController {
     this.bindCustomWordModal();
     this.bindQuizEvents();
     this.bindSettingsEvents();
+    this.bindListeningPlayerEvents();
     this.updateHeaderStreak();
     this.renderHome();
 
@@ -107,8 +125,8 @@ class AppController {
   }
 
   registerServiceWorker() {
-    const CACHE_VER = 'english-pwa-cache-v29';
-    const BUILD_TAG = 'v29';
+    const CACHE_VER = 'english-pwa-cache-v30';
+    const BUILD_TAG = 'v30';
 
     if (typeof window !== 'undefined' && 'caches' in window) {
       caches.keys().then(keys => {
@@ -395,6 +413,12 @@ class AppController {
     }
 
     // 1. Modals
+    const listenModal = document.getElementById('modal-listening-player');
+    if (listenModal && !listenModal.classList.contains('hidden')) {
+      this.closeListeningPlayer();
+      return true;
+    }
+
     const lockscreenModal = document.getElementById('lockscreen-fullscreen-modal');
     if (lockscreenModal && !lockscreenModal.classList.contains('hidden')) {
       this.closeLockScreenFullscreen();
@@ -3274,6 +3298,524 @@ class AppController {
     if (this.vocabularies.length === 0) return null;
     const randomIndex = Math.floor(Math.random() * this.vocabularies.length);
     return this.vocabularies[randomIndex];
+  }
+
+  // =========================================================================
+  // LISTENING & MENTAL TRANSLATION PLAYER (WORDS vs EXAMPLES - SEPARATE)
+  // =========================================================================
+
+  populateListeningTopicSelect() {
+    const select = document.getElementById('listen-topic-select');
+    if (!select) return;
+    select.innerHTML = '';
+
+    const addOpt = (val, label) => {
+      const opt = document.createElement('option');
+      opt.value = val;
+      opt.textContent = label;
+      opt.className = 'text-slate-900';
+      select.appendChild(opt);
+    };
+
+    addOpt('all', `Tất cả chủ đề (${this.vocabularies.length})`);
+
+    const groups = this.topics.filter(t => t.is_group);
+    groups.forEach(g => {
+      const children = this.topics.filter(c => c.parent_id === g.id);
+      const childIds = new Set(children.map(c => c.id));
+      const gCount = this.vocabularies.filter(v => childIds.has(v.topic_id)).length;
+      addOpt(g.id, `${g.icon || ''} ${g.title_vi} (${gCount})`.trim());
+
+      children.forEach(c => {
+        const cCount = this.vocabularies.filter(v => v.topic_id === c.id).length;
+        addOpt(c.id, `  └ ${c.title_vi} (${cCount})`);
+      });
+    });
+
+    const validIds = new Set(['all', ...this.topics.map(t => t.id)]);
+    if (!validIds.has(this.listenTopicId)) {
+      this.listenTopicId = 'all';
+    }
+    select.value = this.listenTopicId;
+  }
+
+  getListeningBaseWords() {
+    if (this.listenSource === 'saved') {
+      return this.vocabularies.filter(
+        w => Storage.isWordBookmarked(w.id) || Storage.getWordNote(w.id).trim().length > 0
+      );
+    }
+
+    if (!this.listenTopicId || this.listenTopicId === 'all') {
+      return [...this.vocabularies];
+    }
+
+    const topicObj = this.topics.find(t => t.id === this.listenTopicId);
+    if (topicObj?.is_group) {
+      const childIds = new Set(this.topics.filter(c => c.parent_id === topicObj.id).map(c => c.id));
+      return this.vocabularies.filter(v => childIds.has(v.topic_id));
+    }
+
+    return this.vocabularies.filter(v => v.topic_id === this.listenTopicId);
+  }
+
+  buildListeningQueue() {
+    const baseWords = this.getListeningBaseWords();
+    let items = [];
+
+    if (this.listenMode === 'words') {
+      // CHẾ ĐỘ 1: CHỈ ĐỌC TỪ VỰNG (hoàn toàn tách biệt với ví dụ)
+      items = baseWords
+        .filter(w => w && w.word && String(w.word).trim().length > 0)
+        .map(w => ({
+          wordObj: w,
+          textToSpeak: String(w.word).trim(),
+          subText: w.ipa || '',
+          meaningVi: w.meaning_vi || '',
+          extraVi: w.explanation_vi || '',
+          pos: w.part_of_speech || 'word'
+        }));
+    } else {
+      // CHẾ ĐỘ 2: CHỈ ĐỌC CÂU VÍ DỤ (hoàn toàn tách biệt với từ vựng đơn lẻ)
+      for (const w of baseWords) {
+        if (!w || !Array.isArray(w.examples) || w.examples.length === 0) continue;
+        for (const ex of w.examples) {
+          const enText = String(ex?.en || '').trim();
+          if (!enText) continue;
+          items.push({
+            wordObj: w,
+            textToSpeak: enText,
+            subText: `Từ gốc: ${w.word}${w.ipa ? ' ' + w.ipa : ''}`,
+            meaningVi: String(ex?.vi || '').trim() || w.meaning_vi || '',
+            extraVi: `${w.word}: ${w.meaning_vi || ''}`,
+            pos: w.part_of_speech || 'example'
+          });
+        }
+      }
+    }
+
+    if (this.listenShuffle && items.length > 1) {
+      for (let i = items.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [items[i], items[j]] = [items[j], items[i]];
+      }
+    }
+
+    this.listenQueue = items;
+    this.listenIndex = 0;
+    this.listenCurrentRevealed = false;
+  }
+
+  updateListeningModeAndSourceUI() {
+    const badge = document.getElementById('listen-mode-badge');
+    const subtitle = document.getElementById('listen-source-subtitle');
+    const tabWords = document.getElementById('btn-listen-tab-words');
+    const tabExamples = document.getElementById('btn-listen-tab-examples');
+    const srcTopicBtn = document.getElementById('btn-listen-src-topic');
+    const srcSavedBtn = document.getElementById('btn-listen-src-saved');
+    const topicSelect = document.getElementById('listen-topic-select');
+
+    const isWords = this.listenMode === 'words';
+    if (badge) {
+      badge.textContent = isWords ? '🔊 ĐỌC TỪ VỰNG' : '🎧 ĐỌC VÍ DỤ';
+      badge.className = isWords
+        ? 'inline-block px-2.5 py-0.5 rounded-full bg-brand-600 text-white text-[10px] font-extrabold uppercase tracking-wider'
+        : 'inline-block px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold uppercase tracking-wider';
+    }
+
+    if (tabWords && tabExamples) {
+      if (isWords) {
+        tabWords.className = 'py-1.5 rounded-lg bg-brand-600 text-white transition';
+        tabExamples.className = 'py-1.5 rounded-lg text-slate-300 hover:text-white transition';
+      } else {
+        tabExamples.className = 'py-1.5 rounded-lg bg-emerald-600 text-white transition';
+        tabWords.className = 'py-1.5 rounded-lg text-slate-300 hover:text-white transition';
+      }
+    }
+
+    const isSaved = this.listenSource === 'saved';
+    if (srcTopicBtn && srcSavedBtn) {
+      if (isSaved) {
+        srcSavedBtn.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-white text-slate-900 transition';
+        srcTopicBtn.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-slate-300 hover:text-white transition';
+      } else {
+        srcTopicBtn.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-white text-slate-900 transition';
+        srcSavedBtn.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-slate-300 hover:text-white transition';
+      }
+    }
+
+    if (topicSelect) {
+      topicSelect.disabled = isSaved;
+      topicSelect.classList.toggle('opacity-40', isSaved);
+    }
+
+    if (subtitle) {
+      if (isSaved) {
+        subtitle.textContent = `Từ đã lưu trong Sổ tay (${this.listenQueue.length} ${isWords ? 'từ' : 'câu ví dụ'})`;
+      } else if (!this.listenTopicId || this.listenTopicId === 'all') {
+        subtitle.textContent = `Tất cả chủ đề (${this.listenQueue.length} ${isWords ? 'từ' : 'câu ví dụ'})`;
+      } else {
+        const t = this.topics.find(x => x.id === this.listenTopicId);
+        subtitle.textContent = `${t ? t.title_vi : this.listenTopicId} (${this.listenQueue.length} ${isWords ? 'từ' : 'câu ví dụ'})`;
+      }
+    }
+  }
+
+  renderListeningCard() {
+    const counterEl = document.getElementById('listen-counter');
+    const progressEl = document.getElementById('listen-progress-bar');
+    const posEl = document.getElementById('listen-item-pos');
+    const mainEl = document.getElementById('listen-english-main');
+    const subEl = document.getElementById('listen-english-sub');
+    const revealBtn = document.getElementById('btn-listen-reveal');
+    const revealedBox = document.getElementById('listen-meaning-revealed');
+    const meaningViEl = document.getElementById('listen-meaning-vi');
+    const extraEl = document.getElementById('listen-meaning-extra');
+    const bookmarkBtn = document.getElementById('btn-listen-bookmark');
+    const playPauseBtn = document.getElementById('btn-listen-play-pause');
+
+    if (playPauseBtn) {
+      playPauseBtn.textContent = this.listenPlaying ? '⏸ Tạm dừng' : '▶ Phát';
+    }
+
+    const total = this.listenQueue.length;
+    if (total === 0) {
+      if (counterEl) counterEl.textContent = '0 / 0';
+      if (progressEl) progressEl.style.width = '0%';
+      if (posEl) posEl.textContent = 'trống';
+      if (mainEl) {
+        mainEl.className = 'text-base font-bold text-slate-300 leading-snug';
+        mainEl.textContent = this.listenSource === 'saved'
+          ? 'Bạn chưa có từ nào được lưu trong Sổ tay ghi nhớ (🔖).'
+          : 'Không có mục nào trong chủ đề này.';
+      }
+      if (subEl) subEl.textContent = '';
+      revealBtn?.classList.add('hidden');
+      revealedBox?.classList.add('hidden');
+      return;
+    }
+
+    const idx = Math.max(0, Math.min(this.listenIndex, total - 1));
+    this.listenIndex = idx;
+    const item = this.listenQueue[idx];
+
+    if (counterEl) counterEl.textContent = `${idx + 1} / ${total}`;
+    if (progressEl) progressEl.style.width = `${Math.round(((idx + 1) / total) * 100)}%`;
+    if (posEl) posEl.textContent = item.pos || 'word';
+
+    if (mainEl) {
+      if (this.listenBlind && !this.listenCurrentRevealed) {
+        mainEl.className = 'text-base font-bold text-slate-400 italic leading-snug';
+        mainEl.textContent = this.listenMode === 'words'
+          ? '🎧 Đang ẩn từ tiếng Anh — Nghe & dịch trong đầu (chạm để hiện)'
+          : '🎧 Đang ẩn câu ví dụ — Nghe & dịch trong đầu (chạm để hiện)';
+      } else {
+        mainEl.className = this.listenMode === 'words'
+          ? 'text-3xl font-black text-white leading-tight break-words'
+          : 'text-lg font-extrabold text-white leading-relaxed break-words';
+        mainEl.textContent = item.textToSpeak;
+      }
+    }
+
+    if (subEl) {
+      subEl.textContent = (this.listenBlind && !this.listenCurrentRevealed) ? '' : (item.subText || '');
+    }
+
+    const shouldShowMeaning = !this.listenHideVi || this.listenCurrentRevealed;
+    if (shouldShowMeaning) {
+      revealBtn?.classList.add('hidden');
+      revealedBox?.classList.remove('hidden');
+      if (meaningViEl) meaningViEl.textContent = item.meaningVi || '';
+      if (extraEl) extraEl.textContent = item.extraVi || '';
+    } else {
+      revealBtn?.classList.remove('hidden');
+      revealedBox?.classList.add('hidden');
+    }
+
+    if (bookmarkBtn && item.wordObj) {
+      const saved = Storage.isWordBookmarked(item.wordObj.id);
+      bookmarkBtn.className = saved
+        ? 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-600 text-white text-[10px] font-bold transition'
+        : 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 text-[10px] font-bold transition';
+      bookmarkBtn.textContent = saved ? '✓ Đã lưu 🔖' : '🔖 Đánh dấu';
+    }
+  }
+
+  stopListeningPlayback(statusMessage = 'Đã tạm dừng') {
+    this.listenPlaying = false;
+    this.listenRunId++;
+    if (this.listenTimer) {
+      clearTimeout(this.listenTimer);
+      this.listenTimer = null;
+    }
+    AudioPlayer.stop();
+
+    const statusEl = document.getElementById('listen-status-text');
+    if (statusEl && statusMessage) statusEl.textContent = statusMessage;
+    const playPauseBtn = document.getElementById('btn-listen-play-pause');
+    if (playPauseBtn) playPauseBtn.textContent = '▶ Phát';
+  }
+
+  async playListeningCurrent() {
+    if (this.listenQueue.length === 0) {
+      this.stopListeningPlayback('Danh sách trống');
+      return;
+    }
+
+    if (this.dailyLockScreenPlaying) {
+      this.stopDailyLockScreenPlayer();
+    }
+
+    this.listenPlaying = true;
+    const runId = ++this.listenRunId;
+    if (this.listenTimer) {
+      clearTimeout(this.listenTimer);
+      this.listenTimer = null;
+    }
+
+    const statusEl = document.getElementById('listen-status-text');
+    const playPauseBtn = document.getElementById('btn-listen-play-pause');
+    if (playPauseBtn) playPauseBtn.textContent = '⏸ Tạm dừng';
+
+    const sleepCancellable = (ms) => new Promise(resolve => {
+      this.listenTimer = setTimeout(() => {
+        this.listenTimer = null;
+        resolve();
+      }, ms);
+    });
+
+    while (this.listenPlaying && runId === this.listenRunId && this.listenIndex < this.listenQueue.length) {
+      this.listenCurrentRevealed = false;
+      this.renderListeningCard();
+      const item = this.listenQueue[this.listenIndex];
+      const lang = Storage.getSettings().speech_voice || 'en-US';
+
+      if (statusEl) {
+        statusEl.textContent = this.listenMode === 'words'
+          ? '🔊 Đang đọc từ...'
+          : '🎧 Đang đọc câu ví dụ...';
+      }
+
+      for (let r = 0; r < this.listenRepeat; r++) {
+        if (!this.listenPlaying || runId !== this.listenRunId) return;
+        await AudioPlayer.speak(item.textToSpeak, lang, this.listenRate);
+        if (!this.listenPlaying || runId !== this.listenRunId) return;
+        if (r < this.listenRepeat - 1) {
+          await sleepCancellable(700);
+        }
+      }
+
+      if (!this.listenPlaying || runId !== this.listenRunId) return;
+
+      // Khoảng nghỉ để người dùng dịch trong đầu
+      const secLabel = (this.listenPauseMs / 1000).toFixed(this.listenPauseMs % 1000 === 0 ? 0 : 1);
+      if (statusEl) {
+        statusEl.textContent = `💭 Nghỉ ${secLabel}s — Dịch trong đầu...`;
+      }
+      await sleepCancellable(this.listenPauseMs);
+
+      if (!this.listenPlaying || runId !== this.listenRunId) return;
+
+      if (this.listenIndex + 1 < this.listenQueue.length) {
+        this.listenIndex++;
+      } else {
+        this.stopListeningPlayback('✓ Đã đọc hết danh sách!');
+        return;
+      }
+    }
+  }
+
+  stepListening(delta = 1) {
+    if (this.listenQueue.length === 0) return;
+    const wasPlaying = this.listenPlaying;
+    this.stopListeningPlayback(wasPlaying ? 'Đang chuyển...' : 'Sẵn sàng phát');
+    const total = this.listenQueue.length;
+    this.listenIndex = (this.listenIndex + delta + total) % total;
+    this.listenCurrentRevealed = false;
+    this.renderListeningCard();
+    if (wasPlaying) {
+      this.playListeningCurrent();
+    }
+  }
+
+  openListeningPlayer({ mode = 'words', source = 'topic', topicId = 'all', autoPlay = false } = {}) {
+    this.stopListeningPlayback('Sẵn sàng phát');
+    if (this.dailyLockScreenPlaying) {
+      this.stopDailyLockScreenPlayer();
+    }
+
+    this.listenMode = mode === 'examples' ? 'examples' : 'words';
+    this.listenSource = source === 'saved' ? 'saved' : 'topic';
+    this.listenTopicId = topicId || 'all';
+
+    // Default speech rate from app settings
+    const savedRate = parseFloat(Storage.getSettings().speech_rate) || 1.0;
+    this.listenRate = savedRate;
+    const rateSel = document.getElementById('listen-rate-select');
+    if (rateSel) {
+      const closest = ['0.75', '0.9', '1.0', '1.2'].includes(String(savedRate)) ? String(savedRate) : '1.0';
+      rateSel.value = closest;
+      this.listenRate = parseFloat(closest);
+    }
+
+    this.populateListeningTopicSelect();
+    this.buildListeningQueue();
+    this.updateListeningModeAndSourceUI();
+    this.renderListeningCard();
+
+    document.getElementById('modal-listening-player')?.classList.remove('hidden');
+
+    if (autoPlay && this.listenQueue.length > 0) {
+      this.playListeningCurrent();
+    }
+  }
+
+  closeListeningPlayer() {
+    this.stopListeningPlayback('Sẵn sàng phát');
+    document.getElementById('modal-listening-player')?.classList.add('hidden');
+  }
+
+  bindListeningPlayerEvents() {
+    // Home entry buttons (strictly separate: Words vs Examples)
+    document.getElementById('btn-home-listen-words')?.addEventListener('click', () => {
+      this.openListeningPlayer({
+        mode: 'words',
+        source: 'topic',
+        topicId: this.activeParentTopicId || 'all',
+        autoPlay: false
+      });
+    });
+
+    document.getElementById('btn-home-listen-examples')?.addEventListener('click', () => {
+      this.openListeningPlayer({
+        mode: 'examples',
+        source: 'topic',
+        topicId: this.activeParentTopicId || 'all',
+        autoPlay: false
+      });
+    });
+
+    // Study view entry buttons (reads current topic or saved tab immediately)
+    const openFromStudy = (mode) => {
+      const isSavedTab = this.listFilter === 'noted' || this.currentStudyTopic?.id === 'notes';
+      this.openListeningPlayer({
+        mode,
+        source: isSavedTab ? 'saved' : 'topic',
+        topicId: isSavedTab ? 'all' : (this.currentStudyTopic?.id || 'all'),
+        autoPlay: true
+      });
+    };
+
+    document.getElementById('btn-study-listen-words')?.addEventListener('click', () => openFromStudy('words'));
+    document.getElementById('btn-study-listen-examples')?.addEventListener('click', () => openFromStudy('examples'));
+
+    // Modal close
+    document.getElementById('btn-close-listen-modal')?.addEventListener('click', () => {
+      this.closeListeningPlayer();
+    });
+
+    // Mode tabs (Words vs Examples — rebuilds queue completely separately)
+    const switchMode = (newMode) => {
+      if (this.listenMode === newMode) return;
+      this.stopListeningPlayback('Sẵn sàng phát');
+      this.listenMode = newMode;
+      this.buildListeningQueue();
+      this.updateListeningModeAndSourceUI();
+      this.renderListeningCard();
+    };
+    document.getElementById('btn-listen-tab-words')?.addEventListener('click', () => switchMode('words'));
+    document.getElementById('btn-listen-tab-examples')?.addEventListener('click', () => switchMode('examples'));
+
+    // Source tabs (By Topic vs Saved Words)
+    const switchSource = (newSource) => {
+      if (this.listenSource === newSource) return;
+      this.stopListeningPlayback('Sẵn sàng phát');
+      this.listenSource = newSource;
+      this.buildListeningQueue();
+      this.updateListeningModeAndSourceUI();
+      this.renderListeningCard();
+    };
+    document.getElementById('btn-listen-src-topic')?.addEventListener('click', () => switchSource('topic'));
+    document.getElementById('btn-listen-src-saved')?.addEventListener('click', () => switchSource('saved'));
+
+    // Topic dropdown
+    document.getElementById('listen-topic-select')?.addEventListener('change', (e) => {
+      this.stopListeningPlayback('Sẵn sàng phát');
+      this.listenTopicId = e.target.value || 'all';
+      this.buildListeningQueue();
+      this.updateListeningModeAndSourceUI();
+      this.renderListeningCard();
+    });
+
+    // Reveal meaning / English text on tap
+    const revealCurrent = () => {
+      this.listenCurrentRevealed = true;
+      this.renderListeningCard();
+    };
+    document.getElementById('btn-listen-reveal')?.addEventListener('click', revealCurrent);
+    document.getElementById('listen-english-box')?.addEventListener('click', () => {
+      if (this.listenBlind && !this.listenCurrentRevealed) {
+        revealCurrent();
+      }
+    });
+
+    // Bookmark current word right from listening player
+    document.getElementById('btn-listen-bookmark')?.addEventListener('click', () => {
+      const item = this.listenQueue[this.listenIndex];
+      if (!item?.wordObj) return;
+      Storage.toggleWordBookmark(item.wordObj.id);
+      this.renderListeningCard();
+      this.renderHome();
+    });
+
+    // Settings controls
+    document.getElementById('listen-pause-select')?.addEventListener('change', (e) => {
+      this.listenPauseMs = parseInt(e.target.value, 10) || 3000;
+    });
+    document.getElementById('listen-rate-select')?.addEventListener('change', (e) => {
+      this.listenRate = parseFloat(e.target.value) || 1.0;
+    });
+    document.getElementById('listen-repeat-select')?.addEventListener('change', (e) => {
+      this.listenRepeat = parseInt(e.target.value, 10) || 1;
+    });
+    document.getElementById('listen-toggle-blind')?.addEventListener('change', (e) => {
+      this.listenBlind = Boolean(e.target.checked);
+      this.renderListeningCard();
+    });
+    document.getElementById('listen-toggle-hide-vi')?.addEventListener('change', (e) => {
+      this.listenHideVi = Boolean(e.target.checked);
+      this.renderListeningCard();
+    });
+    document.getElementById('listen-toggle-shuffle')?.addEventListener('change', (e) => {
+      const wasPlaying = this.listenPlaying;
+      this.stopListeningPlayback('Sẵn sàng phát');
+      this.listenShuffle = Boolean(e.target.checked);
+      this.buildListeningQueue();
+      this.updateListeningModeAndSourceUI();
+      this.renderListeningCard();
+      if (wasPlaying) this.playListeningCurrent();
+    });
+
+    // Playback controls
+    document.getElementById('btn-listen-play-pause')?.addEventListener('click', () => {
+      if (this.listenPlaying) {
+        this.stopListeningPlayback('Đã tạm dừng');
+      } else {
+        this.playListeningCurrent();
+      }
+    });
+    document.getElementById('btn-listen-prev')?.addEventListener('click', () => this.stepListening(-1));
+    document.getElementById('btn-listen-next')?.addEventListener('click', () => this.stepListening(1));
+    document.getElementById('btn-listen-replay')?.addEventListener('click', () => {
+      const item = this.listenQueue[this.listenIndex];
+      if (!item) return;
+      if (this.listenPlaying) {
+        this.playListeningCurrent();
+      } else {
+        const lang = Storage.getSettings().speech_voice || 'en-US';
+        AudioPlayer.speak(item.textToSpeak, lang, this.listenRate);
+      }
+    });
   }
 }
 

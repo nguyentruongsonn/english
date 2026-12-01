@@ -91,6 +91,28 @@
           </button>
         </div>
 
+        <!-- Listening & Mental Translation (2 Separate Modes: Words vs Examples) -->
+        <div class="rounded-2xl p-3 bg-slate-200/75 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs font-bold text-slate-900">Luyện nghe & dịch trong đầu</p>
+            <span class="text-[10px] text-slate-500 font-semibold">2 chế độ tách biệt</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btn-home-listen-words" type="button" class="rounded-xl p-2.5 bg-white hover:bg-brand-50 text-left shadow-xs active:scale-98 transition">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-xs font-extrabold text-slate-900">🔊 Đọc từ vựng</span>
+              </div>
+              <p class="text-[10px] text-slate-500 mt-0.5">Đọc từng từ • Chủ đề / Đã lưu</p>
+            </button>
+            <button id="btn-home-listen-examples" type="button" class="rounded-xl p-2.5 bg-white hover:bg-brand-50 text-left shadow-xs active:scale-98 transition">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-xs font-extrabold text-slate-900">🎧 Đọc ví dụ</span>
+              </div>
+              <p class="text-[10px] text-slate-500 mt-0.5">Đọc từng câu • Chủ đề / Đã lưu</p>
+            </button>
+          </div>
+        </div>
+
         <!-- Live Lock Screen Mini Controller (Only shown while playing) -->
         <div id="daily-lockscreen-status" class="hidden rounded-2xl bg-[#061529] text-white p-3 space-y-2 shadow-sm">
           <div class="flex items-center justify-between gap-2">
@@ -198,6 +220,16 @@
             </div>
             <button id="btn-fetch-topic-online" type="button" class="hidden px-2 py-1 rounded-xl text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition shrink-0" title="Tải thêm từ online">
               Tải thêm
+            </button>
+          </div>
+
+          <!-- Separate Listening Actions for Current Topic / Saved List -->
+          <div class="grid grid-cols-2 gap-1.5">
+            <button id="btn-study-listen-words" type="button" class="py-1.5 px-2.5 rounded-xl bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-800 text-[11px] font-bold transition active:scale-98 flex items-center justify-center gap-1">
+              <span>🔊 Đọc tất cả từ</span>
+            </button>
+            <button id="btn-study-listen-examples" type="button" class="py-1.5 px-2.5 rounded-xl bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-800 text-[11px] font-bold transition active:scale-98 flex items-center justify-center gap-1">
+              <span>🎧 Đọc tất cả ví dụ</span>
             </button>
           </div>
         </div>
@@ -576,6 +608,132 @@
       </div>
     </div>
 
+    <!-- Modal: Listening & Mental Translation Player (Words OR Examples - Strictly Separate) -->
+    <div id="modal-listening-player" class="hidden fixed inset-0 z-50 bg-[#061529] text-white flex flex-col justify-between p-4 pt-safe pb-safe">
+      <!-- Top Bar -->
+      <div class="space-y-2.5 shrink-0">
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <span id="listen-mode-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-brand-600 text-white text-[10px] font-extrabold uppercase tracking-wider">🔊 ĐỌC TỪ VỰNG</span>
+            <p id="listen-source-subtitle" class="text-xs font-semibold text-slate-300 truncate mt-0.5">Tất cả chủ đề</p>
+          </div>
+          <button id="btn-close-listen-modal" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-xs flex items-center justify-center shrink-0">✕</button>
+        </div>
+
+        <!-- Mode Switcher (Strictly Separate: Words vs Examples) -->
+        <div class="grid grid-cols-2 p-1 bg-white/10 rounded-xl text-xs font-bold gap-1">
+          <button id="btn-listen-tab-words" type="button" class="py-1.5 rounded-lg bg-brand-600 text-white transition">🔊 Chỉ đọc từ vựng</button>
+          <button id="btn-listen-tab-examples" type="button" class="py-1.5 rounded-lg text-slate-300 hover:text-white transition">🎧 Chỉ đọc ví dụ</button>
+        </div>
+
+        <!-- Source Selector: By Topic vs Saved Words -->
+        <div class="flex items-center gap-1.5">
+          <div class="flex items-center bg-white/10 p-0.5 rounded-xl gap-0.5 shrink-0">
+            <button id="btn-listen-src-topic" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-white text-slate-900 transition">Chủ đề</button>
+            <button id="btn-listen-src-saved" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-slate-300 hover:text-white transition">Đã lưu 🔖</button>
+          </div>
+          <select id="listen-topic-select" aria-label="Chọn chủ đề nghe" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl bg-white/10 text-white text-[11px] font-bold outline-none border border-white/10">
+            <option value="all" class="text-slate-900">Tất cả chủ đề</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Center Stage: Mental Translation Card -->
+      <div class="my-3 flex-1 flex flex-col justify-center space-y-3 overflow-y-auto no-scrollbar">
+        <!-- Progress & Status -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-[11px] font-bold">
+            <span id="listen-counter" class="text-brand-500">0 / 0</span>
+            <span id="listen-status-text" class="text-slate-300">Sẵn sàng phát</span>
+          </div>
+          <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+            <div id="listen-progress-bar" class="h-full bg-brand-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Main Card -->
+        <div class="rounded-3xl bg-white/5 border border-white/10 p-5 space-y-3 text-center">
+          <div class="flex items-center justify-between gap-2">
+            <span id="listen-item-pos" class="px-2 py-0.5 rounded-full bg-white/10 text-brand-500 text-[10px] font-bold uppercase">noun</span>
+            <button id="btn-listen-bookmark" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 text-[10px] font-bold transition">
+              <span>🔖 Đánh dấu</span>
+            </button>
+          </div>
+
+          <!-- English Prompt (Word OR Example Sentence) -->
+          <div id="listen-english-box" class="py-2 space-y-1.5 cursor-pointer select-text">
+            <p id="listen-english-main" class="text-2xl font-black text-white leading-snug break-words">Chọn nguồn và bấm Phát</p>
+            <p id="listen-english-sub" class="text-xs font-medium text-brand-500"></p>
+          </div>
+
+          <!-- Vietnamese Meaning (Hidden by default for mental translation) -->
+          <div id="listen-meaning-box" class="pt-2 border-t border-white/10">
+            <button id="btn-listen-reveal" type="button" class="w-full py-2.5 px-3 rounded-2xl bg-white/10 hover:bg-white/15 text-slate-200 text-xs font-bold transition">
+              👁 Chạm để hiện nghĩa tiếng Việt (tự kiểm tra)
+            </button>
+            <div id="listen-meaning-revealed" class="hidden space-y-1 py-1">
+              <p id="listen-meaning-vi" class="text-base font-bold text-emerald-300 leading-snug"></p>
+              <p id="listen-meaning-extra" class="text-[11px] text-slate-400"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Listening Settings Strip -->
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-3 space-y-2.5 text-[11px]">
+          <div class="grid grid-cols-3 gap-2">
+            <label class="space-y-1">
+              <span class="block text-[10px] font-bold text-slate-400">Nghỉ dịch</span>
+              <select id="listen-pause-select" class="w-full px-2 py-1.5 rounded-lg bg-white/10 text-white font-bold outline-none">
+                <option value="1500" class="text-slate-900">1.5 giây</option>
+                <option value="3000" selected class="text-slate-900">3 giây</option>
+                <option value="5000" class="text-slate-900">5 giây</option>
+                <option value="7000" class="text-slate-900">7 giây</option>
+              </select>
+            </label>
+            <label class="space-y-1">
+              <span class="block text-[10px] font-bold text-slate-400">Tốc độ</span>
+              <select id="listen-rate-select" class="w-full px-2 py-1.5 rounded-lg bg-white/10 text-white font-bold outline-none">
+                <option value="0.75" class="text-slate-900">0.75x</option>
+                <option value="0.9" class="text-slate-900">0.9x</option>
+                <option value="1.0" selected class="text-slate-900">1.0x</option>
+                <option value="1.2" class="text-slate-900">1.2x</option>
+              </select>
+            </label>
+            <label class="space-y-1">
+              <span class="block text-[10px] font-bold text-slate-400">Lặp lại</span>
+              <select id="listen-repeat-select" class="w-full px-2 py-1.5 rounded-lg bg-white/10 text-white font-bold outline-none">
+                <option value="1" selected class="text-slate-900">1 lần</option>
+                <option value="2" class="text-slate-900">2 lần</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-white/10">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input id="listen-toggle-blind" type="checkbox" class="rounded accent-brand-500">
+              <span class="text-[11px] font-semibold text-slate-200">Ẩn chữ Anh (chỉ nghe)</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input id="listen-toggle-hide-vi" type="checkbox" checked class="rounded accent-brand-500">
+              <span class="text-[11px] font-semibold text-slate-200">Ẩn nghĩa Việt</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input id="listen-toggle-shuffle" type="checkbox" class="rounded accent-brand-500">
+              <span class="text-[11px] font-semibold text-slate-200">Xáo trộn</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Playback Controls -->
+      <div class="pt-2 grid grid-cols-4 gap-2 shrink-0">
+        <button id="btn-listen-prev" type="button" class="py-3 rounded-2xl bg-white/10 hover:bg-white/20 font-bold text-xs transition active:scale-95">‹ Trước</button>
+        <button id="btn-listen-replay" type="button" class="py-3 rounded-2xl bg-white/10 hover:bg-white/20 font-bold text-xs transition active:scale-95">↻ Nghe lại</button>
+        <button id="btn-listen-play-pause" type="button" class="py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-xs shadow transition active:scale-95">▶ Phát</button>
+        <button id="btn-listen-next" type="button" class="py-3 rounded-2xl bg-white/10 hover:bg-white/20 font-bold text-xs transition active:scale-95">Tiếp ›</button>
+      </div>
+    </div>
+
     <!-- Modal: Phóng to Ghi chú cá nhân (Click note to zoom) -->
     <div id="modal-note-zoom" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
       <div class="bg-white w-full max-w-lg rounded-3xl p-5 shadow-2xl border border-slate-100 flex flex-col space-y-3 max-h-[85vh]">
@@ -608,6 +766,6 @@
   </div>
 
   <!-- Register PWA Service Worker & Load Main App Module -->
-  <script type="module" src="js/app.js?v=29"></script>
+  <script type="module" src="js/app.js?v=30"></script>
 </body>
 </html>

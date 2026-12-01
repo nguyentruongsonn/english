@@ -27,6 +27,15 @@ export const AudioPlayer = {
     });
   },
 
+  stop() {
+    if (!this.isSupported()) return;
+    try {
+      window.speechSynthesis.cancel();
+    } catch (err) {
+      console.warn('Failed to cancel speech:', err);
+    }
+  },
+
   async speak(text, lang = 'en-US', rate = 1.0) {
     if (!text) return;
     if (!this.isSupported()) {
