@@ -126,8 +126,8 @@ class AppController {
   }
 
   registerServiceWorker() {
-    const CACHE_VER = 'english-pwa-cache-v32';
-    const BUILD_TAG = 'v32';
+    const CACHE_VER = 'english-pwa-cache-v33';
+    const BUILD_TAG = 'v33';
 
     if (typeof window !== 'undefined' && 'caches' in window) {
       caches.keys().then(keys => {
@@ -1800,7 +1800,8 @@ class AppController {
       detailMeta.appendChild(markLearnedBtn);
       drawer.appendChild(detailMeta);
 
-      if (word.explanation_vi || word.usage_notes || collocationsText || ex) {
+      const isGrammarItem = String(word.topic_id || '').startsWith('grammar');
+      if (isGrammarItem && (word.explanation_vi || word.usage_notes || collocationsText || ex)) {
         const extraBox = document.createElement('div');
         extraBox.className = 'text-[11px] text-slate-600 bg-white p-2.5 rounded-xl space-y-1 leading-relaxed';
         if (word.explanation_vi) {
@@ -1836,7 +1837,7 @@ class AppController {
         drawer.appendChild(extraBox);
       }
 
-      // Synonyms, Antonyms, Word Family & Memory Tip (Offline instant + lazy online TTL cache)
+      // Oxford-style Detailed Senses, Usage Tips & Synonyms/Antonyms/Word Family with VI meanings
       const enrichBox = document.createElement('div');
       this.renderWordEnrichmentSection(enrichBox, word);
       drawer.appendChild(enrichBox);
@@ -1912,18 +1913,21 @@ class AppController {
         commitItemNote(true);
       });
 
-      // Click word text -> toggle full detail drawer (and lazy-fetch online synonyms/antonyms once)
+      // Click word text -> toggle full detail drawer (and lazy-fetch online senses & relations once)
       let onlineEnrichLoaded = false;
       infoCol.addEventListener('click', () => {
         const willOpen = drawer.classList.contains('hidden');
         drawer.classList.toggle('hidden');
         if (willOpen && !onlineEnrichLoaded) {
           onlineEnrichLoaded = true;
+          this.renderWordEnrichmentSection(enrichBox, word, { isLoadingOnline: true });
           WordEnrichment.fetchOnlineRelations(word, { ttlMs: this.getCacheTtlMs() })
             .then((updated) => {
-              if (updated) this.renderWordEnrichmentSection(enrichBox, word, { data: updated });
+              this.renderWordEnrichmentSection(enrichBox, word, { data: updated || undefined, isLoadingOnline: false });
             })
-            .catch(() => {});
+            .catch(() => {
+              this.renderWordEnrichmentSection(enrichBox, word, { isLoadingOnline: false });
+            });
         }
       });
 
@@ -3182,31 +3186,32 @@ class AppController {
 
       resultEl.appendChild(header);
       resultEl.appendChild(meaningEl);
-      if (entry.explanation_vi) resultEl.appendChild(expEl);
-      if (ex) resultEl.appendChild(exEl);
 
-      // Synonyms, Antonyms, Word Family & Memory Tip in Quick Lookup
+      // Oxford-style Detailed Senses, Usage Tips & Synonyms/Antonyms/Word Family with VI meanings
       const lookupEnrichBox = document.createElement('div');
+      const handleLookupChip = (clickedWord) => {
+        input.value = clickedWord;
+        executeLookup(clickedWord);
+      };
       this.renderWordEnrichmentSection(lookupEnrichBox, entry, {
-        onChipClick: (clickedWord) => {
-          input.value = clickedWord;
-          executeLookup(clickedWord);
-        }
+        onChipClick: handleLookupChip,
+        isLoadingOnline: true
       });
       resultEl.appendChild(lookupEnrichBox);
       WordEnrichment.fetchOnlineRelations(entry, { ttlMs: this.getCacheTtlMs() })
         .then((updated) => {
-          if (updated) {
-            this.renderWordEnrichmentSection(lookupEnrichBox, entry, {
-              data: updated,
-              onChipClick: (clickedWord) => {
-                input.value = clickedWord;
-                executeLookup(clickedWord);
-              }
-            });
-          }
+          this.renderWordEnrichmentSection(lookupEnrichBox, entry, {
+            data: updated || undefined,
+            onChipClick: handleLookupChip,
+            isLoadingOnline: false
+          });
         })
-        .catch(() => {});
+        .catch(() => {
+          this.renderWordEnrichmentSection(lookupEnrichBox, entry, {
+            onChipClick: handleLookupChip,
+            isLoadingOnline: false
+          });
+        });
 
       resultEl.appendChild(noteSection);
 
@@ -3363,7 +3368,7 @@ class AppController {
     });
   }
 
-  renderWordEnrichmentSection(container, wordObj, { data = null, onChipClick = null } = {}) {
+  renderWordEnrichmentSection(container, wordObj, { data = null, onChipClick = null, isLoadingOnline = false } = {}) {
     if (!container || !wordObj) return;
     if (String(wordObj.topic_id || '').startsWith('grammar')) {
       container.innerHTML = '';
@@ -3372,60 +3377,159 @@ class AppController {
     }
 
     const enriched = data || WordEnrichment.getEnrichmentSync(wordObj);
-    const { synonyms = [], antonyms = [], family = [], tip = '' } = enriched || {};
+    const { synonyms = [], antonyms = [], family = [], tip = '', senses = [] } = enriched || {};
 
-    if (synonyms.length === 0 && antonyms.length === 0 && family.length === 0 && !tip) {
+    if (senses.length === 0 && synonyms.length === 0 && antonyms.length === 0 && family.length === 0 && !tip) {
       container.innerHTML = '';
       container.className = 'hidden';
       return;
     }
 
-    container.className = 'bg-white p-2.5 rounded-xl space-y-2 text-[11px]';
+    container.className = 'bg-white p-3 rounded-xl border border-slate-100 space-y-3 text-[11px]';
     container.innerHTML = '';
 
     const rate = () => parseFloat(Storage.getSettings().speech_rate) || 1.0;
 
-    // Inline preview bar when tapping a chip inside Study view
-    const previewBar = document.createElement('div');
-    previewBar.className = 'hidden text-[10px] text-slate-600 bg-slate-50 px-2.5 py-1.5 rounded-lg flex items-center justify-between gap-2';
+    // 1. Oxford-Style Detailed Meanings, Structures & Examples per Usage Case
+    if (senses.length > 0) {
+      const sensesWrap = document.createElement('div');
+      sensesWrap.className = 'space-y-2.5';
 
-    const buildChipRow = (label, items, chipClass, isFamily = false) => {
+      senses.forEach((sense) => {
+        const block = document.createElement('div');
+        block.className = 'sense-block space-y-1.5';
+
+        // Badge (CEFR Level or POS) + Bold Vietnamese definition
+        const defRow = document.createElement('div');
+        defRow.className = 'leading-snug';
+        const badgeLabel = sense.level || (sense.pos ? sense.pos.toUpperCase() : '');
+        if (badgeLabel) {
+          const badge = document.createElement('span');
+          badge.className = 'sense-badge mr-1.5 align-middle';
+          badge.textContent = badgeLabel;
+          defRow.appendChild(badge);
+        }
+        const defText = document.createElement('span');
+        defText.className = 'text-xs font-bold text-slate-900 align-middle';
+        defText.textContent = sense.definition_vi || sense.definition_en;
+        defRow.appendChild(defText);
+        block.appendChild(defRow);
+
+        // CẤU TRÚC:
+        if (sense.structure) {
+          const structRow = document.createElement('p');
+          structRow.className = 'text-[11px] text-slate-600 leading-snug';
+          structRow.innerHTML = `<span class="sense-meta-label mr-1">CẤU TRÚC:</span> `;
+          const structVal = document.createElement('span');
+          structVal.className = 'font-semibold text-slate-700';
+          structVal.textContent = sense.structure;
+          structRow.appendChild(structVal);
+          block.appendChild(structRow);
+        }
+
+        // VÍ DỤ: Vertical left bar + English (tap to speak) + Italic Vietnamese
+        if (Array.isArray(sense.examples) && sense.examples.length > 0) {
+          const exSection = document.createElement('div');
+          exSection.className = 'space-y-1.5 pt-0.5';
+
+          const exLabel = document.createElement('p');
+          exLabel.className = 'sense-meta-label';
+          exLabel.textContent = 'VÍ DỤ';
+          exSection.appendChild(exLabel);
+
+          sense.examples.forEach((ex) => {
+            if (!ex || !ex.en) return;
+            const quote = document.createElement('div');
+            quote.className = 'example-quote space-y-0.5';
+
+            const enRow = document.createElement('div');
+            enRow.className = 'flex items-start justify-between gap-2';
+
+            const enP = document.createElement('p');
+            enP.className = 'text-[11px] font-medium text-slate-800 leading-snug flex-1 cursor-pointer hover:text-brand-700';
+            enP.textContent = ex.en;
+            enP.title = 'Bấm để nghe phát âm câu ví dụ';
+            enP.addEventListener('click', (e) => {
+              e.stopPropagation();
+              AudioPlayer.speak(ex.en, 'en-US', rate());
+            });
+
+            const speakExBtn = document.createElement('button');
+            speakExBtn.type = 'button';
+            speakExBtn.className = 'text-[10px] font-bold text-brand-600 hover:underline shrink-0';
+            speakExBtn.textContent = '🔊';
+            speakExBtn.title = 'Nghe câu ví dụ';
+            speakExBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              AudioPlayer.speak(ex.en, 'en-US', rate());
+            });
+
+            enRow.appendChild(enP);
+            enRow.appendChild(speakExBtn);
+            quote.appendChild(enRow);
+
+            if (ex.vi) {
+              const viP = document.createElement('p');
+              viP.className = 'text-[11px] italic text-slate-500 leading-snug';
+              viP.textContent = ex.vi;
+              quote.appendChild(viP);
+            }
+
+            exSection.appendChild(quote);
+          });
+
+          block.appendChild(exSection);
+        }
+
+        sensesWrap.appendChild(block);
+      });
+
+      container.appendChild(sensesWrap);
+    }
+
+    // 2. Practical Usage Tip & Watch-outs (Khi nào dùng / Lưu ý quan trọng)
+    if (tip) {
+      const tipEl = document.createElement('div');
+      tipEl.className = 'tip-box px-2.5 py-2 rounded-xl text-[11px] leading-relaxed';
+      tipEl.innerHTML = `<span class="font-extrabold">💡 Lưu ý & Mẹo dùng:</span> `;
+      const tipText = document.createElement('span');
+      tipText.textContent = tip;
+      tipEl.appendChild(tipText);
+      container.appendChild(tipEl);
+    }
+
+    // 3. Synonyms, Antonyms & Word Family — showing Vietnamese meanings directly!
+    const buildRelationRow = (label, items, chipClass, isFamily = false) => {
       if (!items || items.length === 0) return null;
       const row = document.createElement('div');
-      row.className = 'space-y-1';
+      row.className = 'space-y-1.5 pt-1 border-t border-slate-100';
 
       const title = document.createElement('p');
-      title.className = 'text-[10px] font-bold text-slate-500 uppercase tracking-wide';
+      title.className = 'sense-meta-label';
       title.textContent = label;
       row.appendChild(title);
 
       const wrap = document.createElement('div');
-      wrap.className = 'flex flex-wrap gap-1';
+      wrap.className = 'flex flex-wrap gap-1.5';
 
       items.forEach(item => {
         const wText = typeof item === 'string' ? item : item.word;
         const posText = isFamily && item.pos ? ` (${item.pos})` : '';
-        const meaningText = typeof item === 'object' ? (item.meaning_vi || '') : '';
+        const local = WordEnrichment.lookupLocalWord(wText);
+        const meaningText = (typeof item === 'object' && item.meaning_vi) ? item.meaning_vi : (local?.meaning_vi || '');
+        const shortMeaning = meaningText ? meaningText.split(/[;()]/)[0].trim().slice(0, 32) : '';
 
         const chip = document.createElement('button');
         chip.type = 'button';
-        chip.className = `${chipClass} px-2 py-0.5 rounded-lg text-[10px] font-semibold transition active:scale-95`;
-        chip.textContent = `${wText}${posText}`;
-        if (meaningText) chip.title = `${wText}: ${meaningText}`;
+        chip.className = `${chipClass} px-2 py-1 rounded-lg text-[10px] leading-tight text-left transition active:scale-95 inline-flex items-center gap-1 flex-wrap`;
+        chip.innerHTML = `<strong class="font-bold">${wText}${posText}</strong>${shortMeaning ? `<span class="rel-meaning-text">— ${shortMeaning}</span>` : ''}`;
+        if (meaningText) chip.title = `${wText}${posText}: ${meaningText}`;
 
         chip.addEventListener('click', (e) => {
           e.stopPropagation();
           AudioPlayer.speak(wText, 'en-US', rate());
           if (typeof onChipClick === 'function') {
             onChipClick(wText);
-          } else {
-            const local = WordEnrichment.lookupLocalWord(wText);
-            const resolvedMeaning = meaningText || local?.meaning_vi || '';
-            const resolvedIpa = local?.ipa ? ` ${local.ipa}` : '';
-            previewBar.innerHTML = `
-              <span class="truncate"><strong class="text-slate-900">${wText}</strong>${resolvedIpa}${resolvedMeaning ? ` — ${resolvedMeaning}` : ' (đang phát âm 🔊)'}</span>
-            `;
-            previewBar.classList.remove('hidden');
           }
         });
 
@@ -3436,23 +3540,19 @@ class AppController {
       return row;
     };
 
-    const synRow = buildChipRow('Đồng nghĩa (Synonyms)', synonyms, 'chip-syn', false);
-    const antRow = buildChipRow('Trái nghĩa (Antonyms)', antonyms, 'chip-ant', false);
-    const famRow = buildChipRow('Họ từ (Word Family)', family, 'chip-fam', true);
+    const synRow = buildRelationRow('Đồng nghĩa (Synonyms)', synonyms, 'chip-syn', false);
+    const antRow = buildRelationRow('Trái nghĩa (Antonyms)', antonyms, 'chip-ant', false);
+    const famRow = buildRelationRow('Họ từ (Word Family)', family, 'chip-fam', true);
 
     if (synRow) container.appendChild(synRow);
     if (antRow) container.appendChild(antRow);
     if (famRow) container.appendChild(famRow);
-    if (synRow || antRow || famRow) container.appendChild(previewBar);
 
-    if (tip) {
-      const tipEl = document.createElement('div');
-      tipEl.className = 'tip-box px-2.5 py-1.5 rounded-xl text-[11px] leading-relaxed';
-      tipEl.innerHTML = `<span class="font-bold">💡 Mẹo nhớ:</span> `;
-      const tipText = document.createElement('span');
-      tipText.textContent = tip;
-      tipEl.appendChild(tipText);
-      container.appendChild(tipEl);
+    if (isLoadingOnline && typeof navigator !== 'undefined' && navigator.onLine !== false) {
+      const loadingHint = document.createElement('p');
+      loadingHint.className = 'text-[10px] text-slate-400 italic';
+      loadingHint.textContent = 'Đang tải thêm nghĩa chi tiết, ví dụ & nghĩa từ liên quan...';
+      container.appendChild(loadingHint);
     }
   }
 

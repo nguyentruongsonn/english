@@ -434,14 +434,50 @@ async function fetchJsonWithTimeout(url, timeoutMs = 4500, fetcher = globalThis.
   }
 }
 
+async function translateEnToVi(text, fetcher = globalThis.fetch) {
+  const clean = String(text || '').trim();
+  if (!clean) return '';
+  const key = `tr_vi:${clean.toLowerCase().slice(0, 140)}`;
+  const cached = TTLCache.get(key, { allowStale: true });
+  if (cached && typeof cached.data === 'string' && cached.data) {
+    return cached.data;
+  }
+  try {
+    const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean.slice(0, 260))}&langpair=en|vi`;
+    const data = await fetchJsonWithTimeout(url, 4000, fetcher);
+    const translated = data?.responseData?.translatedText;
+    if (translated && typeof translated === 'string' && !translated.toUpperCase().includes('MYMEMORY WARNING')) {
+      const result = translated.trim();
+      TTLCache.set(key, result, 7 * 24 * 60 * 60 * 1000, { type: 'tr_vi' });
+      return result;
+    }
+  } catch {
+    // Graceful offline fallback
+  }
+  return '';
+}
+
+function inferLevelBadge(wordObj) {
+  if (!wordObj) return '';
+  if (wordObj.level) return String(wordObj.level).toUpperCase();
+  const tid = String(wordObj.topic_id || '').toLowerCase();
+  const m = tid.match(/oxford_(a1|a2|b1|b2|c1|c2)/i);
+  if (m) return m[1].toUpperCase();
+  if (tid.startsWith('ielts_')) return 'IELTS';
+  if (tid.startsWith('toeic_')) return 'TOEIC';
+  return '';
+}
+
 export const WordEnrichment = {
   wordMap: new Map(),
+  wordEntriesMap: new Map(),
   stemGroups: new Map(),
   meaningGroups: new Map(),
   initialized: false,
 
   init(vocabularies = []) {
     this.wordMap.clear();
+    this.wordEntriesMap.clear();
     this.stemGroups.clear();
     this.meaningGroups.clear();
 
@@ -457,6 +493,10 @@ export const WordEnrichment = {
       if (!this.wordMap.has(lower)) {
         this.wordMap.set(lower, v);
       }
+      if (!this.wordEntriesMap.has(lower)) {
+        this.wordEntriesMap.set(lower, []);
+      }
+      this.wordEntriesMap.get(lower).push(v);
 
       if (isSimpleEnglishWord(lower)) {
         const stem = computeStem(lower);
@@ -488,6 +528,19 @@ export const WordEnrichment = {
     return this.wordMap.get(String(wordStr || '').trim().toLowerCase()) || null;
   },
 
+  resolveMeaningVi(wordStr = '', fallbackMeaning = '') {
+    const clean = String(wordStr || '').trim().toLowerCase();
+    if (!clean) return fallbackMeaning || '';
+    const local = this.wordMap.get(clean);
+    if (local?.meaning_vi) return local.meaning_vi;
+    if (fallbackMeaning) return fallbackMeaning;
+    const trCached = TTLCache.get(`tr_vi:${clean}`, { allowStale: true });
+    if (trCached && typeof trCached.data === 'string' && trCached.data) {
+      return trCached.data;
+    }
+    return '';
+  },
+
   getWordFamily(wordObj) {
     if (!wordObj || !wordObj.word) return [];
     if (String(wordObj.topic_id || '').startsWith('grammar')) return [];
@@ -503,7 +556,7 @@ export const WordEnrichment = {
       resultMap.set(key, {
         word: local?.word || clean,
         pos: formatPosShort(local?.part_of_speech || pos),
-        meaning_vi: local?.meaning_vi || meaning || ''
+        meaning_vi: this.resolveMeaningVi(key, meaning)
       });
     };
 
@@ -568,7 +621,7 @@ export const WordEnrichment = {
       const local = this.wordMap.get(key);
       results.push({
         word: local?.word || clean,
-        meaning_vi: local?.meaning_vi || ''
+        meaning_vi: this.resolveMeaningVi(key)
       });
     };
 
@@ -620,7 +673,7 @@ export const WordEnrichment = {
       const local = this.wordMap.get(key);
       results.push({
         word: local?.word || clean,
-        meaning_vi: local?.meaning_vi || ''
+        meaning_vi: this.resolveMeaningVi(key)
       });
     };
 
@@ -663,6 +716,72 @@ export const WordEnrichment = {
     return results.slice(0, 6);
   },
 
+  getSensesSync(wordObj) {
+    if (!wordObj || !wordObj.word) return [];
+    if (String(wordObj.topic_id || '').startsWith('grammar')) return [];
+
+    const selfLower = String(wordObj.word).trim().toLowerCase();
+    const senses = [];
+    const seenDefKeys = new Set();
+
+    const pushSense = (s) => {
+      if (!s || (!s.definition_vi && !s.definition_en)) return;
+      const key = removeVietnameseTones(s.definition_vi || s.definition_en).slice(0, 60);
+      if (key && seenDefKeys.has(key)) return;
+      if (key) seenDefKeys.add(key);
+      senses.push({
+        level: s.level || '',
+        pos: s.pos || '',
+        definition_vi: s.definition_vi || '',
+        definition_en: s.definition_en || '',
+        structure: s.structure || '',
+        examples: Array.isArray(s.examples) ? s.examples.filter(e => e && e.en) : []
+      });
+    };
+
+    // 1. Explicit senses array on wordObj if provided
+    if (Array.isArray(wordObj.senses)) {
+      wordObj.senses.forEach(pushSense);
+    }
+
+    // 2. Primary sense from current wordObj (showing ALL examples & collocations as structure)
+    const primaryStructure = Array.isArray(wordObj.collocations) && wordObj.collocations.length > 0
+      ? wordObj.collocations.slice(0, 3).join(' • ')
+      : '';
+    pushSense({
+      level: inferLevelBadge(wordObj),
+      pos: formatPosShort(wordObj.part_of_speech),
+      definition_vi: wordObj.explanation_vi || wordObj.meaning_vi || '',
+      structure: primaryStructure,
+      examples: Array.isArray(wordObj.examples) ? wordObj.examples : []
+    });
+
+    // 3. Merge other local entries of the exact same word (e.g. different meanings / POS across topics)
+    const otherEntries = this.wordEntriesMap.get(selfLower) || [];
+    for (const other of otherEntries) {
+      if (other.id === wordObj.id) continue;
+      const otherDef = other.explanation_vi || other.meaning_vi || '';
+      const otherStruct = Array.isArray(other.collocations) && other.collocations.length > 0
+        ? other.collocations.slice(0, 3).join(' • ')
+        : '';
+      pushSense({
+        level: inferLevelBadge(other),
+        pos: formatPosShort(other.part_of_speech),
+        definition_vi: otherDef,
+        structure: otherStruct,
+        examples: Array.isArray(other.examples) ? other.examples : []
+      });
+    }
+
+    // 4. Merge cached online detailed senses (from Free Dictionary API + Vietnamese translation)
+    const cachedSenses = TTLCache.get(`senses:${selfLower}`, { allowStale: true });
+    if (cachedSenses && Array.isArray(cachedSenses.data)) {
+      cachedSenses.data.forEach(pushSense);
+    }
+
+    return senses.slice(0, 5);
+  },
+
   getMemoryTip(wordObj, family = [], synonyms = [], antonyms = []) {
     if (!wordObj || !wordObj.word) return '';
     if (wordObj.memory_tip && String(wordObj.memory_tip).trim()) {
@@ -671,57 +790,63 @@ export const WordEnrichment = {
     if (String(wordObj.topic_id || '').startsWith('grammar')) return '';
 
     const w = String(wordObj.word).trim();
-    const lower = w.toLowerCase();
-    const hints = [];
+    const pos = String(wordObj.part_of_speech || '').toLowerCase();
+    const tips = [];
 
-    if (isSimpleEnglishWord(lower)) {
-      // Check prefix
-      for (const { p, meaning } of PREFIX_TIPS) {
-        if (lower.startsWith(p) && lower.length - p.length >= 4) {
-          const rest = lower.slice(p.length);
-          if (this.wordMap.has(rest) || p.length >= 3) {
-            hints.push(`Tiền tố "${p}-" (${meaning}) + "${rest}"`);
-            break;
+    // 1. Practical usage note (when to use, grammar structure, prepositions)
+    const rawUsage = String(wordObj.usage_notes || '').trim();
+    if (rawUsage && !rawUsage.includes('Dữ liệu tra cứu Online') && !rawUsage.includes('chỉnh sửa ghi chú')) {
+      tips.push(rawUsage);
+    }
+
+    // 2. Part-of-speech & collocation usage warning
+    if (pos.includes('noun') && pos.includes('verb')) {
+      tips.push(`"${w}" dùng được cả làm danh từ lẫn động từ — chú ý vị trí trong câu để dịch đúng nghĩa.`);
+    } else if (Array.isArray(wordObj.collocations) && wordObj.collocations.length > 0 && tips.length === 0) {
+      tips.push(`Thường đi theo cụm tự nhiên: "${wordObj.collocations.slice(0, 2).join('", "')}" (nên học cả cụm thay vì dịch từng từ rời).`);
+    }
+
+    // 3. Contrast with antonym or distinguish with synonym
+    if (antonyms.length > 0 && tips.length < 2) {
+      const ant = antonyms[0];
+      const antVi = ant.meaning_vi ? ` (${ant.meaning_vi})` : '';
+      tips.push(`Chú ý nghĩa trái ngược với "${ant.word}"${antVi}.`);
+    } else if (synonyms.length > 0 && tips.length < 2) {
+      const syn = synonyms[0];
+      const synVi = syn.meaning_vi ? ` (${syn.meaning_vi})` : '';
+      tips.push(`Có thể thay thế linh hoạt bằng "${syn.word}"${synVi} tùy ngữ cảnh.`);
+    }
+
+    // 4. Fallback: word-family / prefix-suffix cue if still empty
+    if (tips.length === 0) {
+      const lower = w.toLowerCase();
+      if (isSimpleEnglishWord(lower)) {
+        for (const { p, meaning } of PREFIX_TIPS) {
+          if (lower.startsWith(p) && lower.length - p.length >= 4) {
+            const rest = lower.slice(p.length);
+            if (this.wordMap.has(rest) || p.length >= 3) {
+              tips.push(`Chú ý tiền tố "${p}-" (${meaning}) ghép với "${rest}".`);
+              break;
+            }
           }
         }
       }
-      // Check suffix
-      for (const { s, meaning } of SUFFIX_TIPS) {
-        if (lower.endsWith(s) && lower.length - s.length >= 3) {
-          hints.push(`Đuôi "-${s}" → ${meaning}`);
-          break;
-        }
+      if (tips.length === 0 && family.length > 0) {
+        const sample = family.slice(0, 2).map(f => `${f.word} (${f.pos})`).join(', ');
+        tips.push(`Chú ý chia đúng từ loại theo vị trí câu: ${sample}.`);
       }
     }
 
-    if (hints.length > 0) {
-      return `${hints.join(' • ')}.`;
-    }
-
-    // Fallback smart association tips
-    if (antonyms.length > 0) {
-      return `Nhớ theo cặp trái nghĩa: "${w}" ↔ "${antonyms[0].word}".`;
-    }
-    if (family.length > 0) {
-      const sample = family.slice(0, 2).map(f => `${f.word} (${f.pos})`).join(', ');
-      return `Học theo cụm họ từ: ${w} → ${sample}.`;
-    }
-    if (Array.isArray(wordObj.collocations) && wordObj.collocations.length > 0) {
-      return `Nhớ gắn liền cụm tự nhiên: "${wordObj.collocations[0]}".`;
-    }
-    if (synonyms.length > 0) {
-      return `Liên tưởng cùng từ đồng nghĩa quen thuộc: "${synonyms[0].word}".`;
-    }
-
-    return '';
+    return tips.join(' ');
   },
 
   getEnrichmentSync(wordObj) {
     const family = this.getWordFamily(wordObj);
     const synonyms = this.getOfflineSynonyms(wordObj);
     const antonyms = this.getOfflineAntonyms(wordObj);
+    const senses = this.getSensesSync(wordObj);
     const tip = this.getMemoryTip(wordObj, family, synonyms, antonyms);
-    return { synonyms, antonyms, family, tip };
+    return { synonyms, antonyms, family, tip, senses };
   },
 
   async fetchOnlineRelations(wordObj, { ttlMs = DEFAULT_TTL_MS, fetcher = globalThis.fetch } = {}) {
@@ -731,9 +856,12 @@ export const WordEnrichment = {
     const cleanWord = String(wordObj.word).trim().toLowerCase();
     if (!isSimpleEnglishWord(cleanWord)) return null;
 
-    const cacheKey = `rel:${cleanWord}`;
-    const cached = TTLCache.get(cacheKey);
-    if (cached && cached.fresh) {
+    const relCacheKey = `rel:${cleanWord}`;
+    const sensesCacheKey = `senses:${cleanWord}`;
+    const cachedRel = TTLCache.get(relCacheKey);
+    const cachedSenses = TTLCache.get(sensesCacheKey);
+
+    if (cachedRel?.fresh && cachedSenses?.fresh) {
       return this.getEnrichmentSync(wordObj);
     }
 
@@ -742,19 +870,94 @@ export const WordEnrichment = {
     }
 
     try {
-      const [synRes, antRes] = await Promise.all([
-        fetchJsonWithTimeout(`https://api.datamuse.com/words?rel_syn=${encodeURIComponent(cleanWord)}&max=6`, 4000, fetcher).catch(() => []),
-        fetchJsonWithTimeout(`https://api.datamuse.com/words?rel_ant=${encodeURIComponent(cleanWord)}&max=6`, 4000, fetcher).catch(() => [])
+      const [dictRes, synRes, antRes] = await Promise.all([
+        cachedSenses?.fresh
+          ? Promise.resolve(null)
+          : fetchJsonWithTimeout(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(cleanWord)}`, 5000, fetcher).catch(() => null),
+        cachedRel?.fresh
+          ? Promise.resolve(null)
+          : fetchJsonWithTimeout(`https://api.datamuse.com/words?rel_syn=${encodeURIComponent(cleanWord)}&max=5`, 4000, fetcher).catch(() => []),
+        cachedRel?.fresh
+          ? Promise.resolve(null)
+          : fetchJsonWithTimeout(`https://api.datamuse.com/words?rel_ant=${encodeURIComponent(cleanWord)}&max=5`, 4000, fetcher).catch(() => [])
       ]);
 
-      const synonyms = Array.isArray(synRes)
-        ? synRes.map(x => String(x.word || '').trim()).filter(w => w && w.toLowerCase() !== cleanWord).slice(0, 6)
-        : [];
-      const antonyms = Array.isArray(antRes)
-        ? antRes.map(x => String(x.word || '').trim()).filter(w => w && w.toLowerCase() !== cleanWord).slice(0, 6)
-        : [];
+      // 1. Parse detailed senses (definitions + examples) from Free Dictionary API
+      const dictSyn = [];
+      const dictAnt = [];
+      if (Array.isArray(dictRes) && dictRes.length > 0) {
+        const rawCases = [];
+        for (const entry of dictRes.slice(0, 2)) {
+          for (const meaning of (entry.meanings || [])) {
+            const posShort = formatPosShort(meaning.partOfSpeech);
+            if (Array.isArray(meaning.synonyms)) dictSyn.push(...meaning.synonyms);
+            if (Array.isArray(meaning.antonyms)) dictAnt.push(...meaning.antonyms);
 
-      TTLCache.set(cacheKey, { synonyms, antonyms }, ttlMs, { type: 'relations', word: cleanWord });
+            for (const def of (meaning.definitions || [])) {
+              if (!def.definition) continue;
+              if (Array.isArray(def.synonyms)) dictSyn.push(...def.synonyms);
+              if (Array.isArray(def.antonyms)) dictAnt.push(...def.antonyms);
+              rawCases.push({
+                pos: posShort,
+                definition_en: String(def.definition).trim(),
+                example_en: def.example ? String(def.example).trim() : ''
+              });
+            }
+          }
+        }
+
+        // Prioritize definitions that have real example sentences, limit to 4 cases
+        rawCases.sort((a, b) => (b.example_en ? 1 : 0) - (a.example_en ? 1 : 0));
+        const pickedCases = rawCases.slice(0, 4);
+
+        const translatedSenses = await Promise.all(
+          pickedCases.map(async (c) => {
+            const [defVi, exVi] = await Promise.all([
+              translateEnToVi(c.definition_en, fetcher),
+              c.example_en ? translateEnToVi(c.example_en, fetcher) : Promise.resolve('')
+            ]);
+            return {
+              level: '',
+              pos: c.pos,
+              definition_vi: defVi || c.definition_en,
+              definition_en: c.definition_en,
+              structure: '',
+              examples: c.example_en ? [{ en: c.example_en, vi: exVi || '' }] : []
+            };
+          })
+        );
+
+        TTLCache.set(sensesCacheKey, translatedSenses, ttlMs, { type: 'senses', word: cleanWord });
+      }
+
+      // 2. Merge & cache synonyms/antonyms
+      if (!cachedRel?.fresh) {
+        const dmSyn = Array.isArray(synRes) ? synRes.map(x => String(x.word || '').trim()) : [];
+        const dmAnt = Array.isArray(antRes) ? antRes.map(x => String(x.word || '').trim()) : [];
+        const synonyms = Array.from(new Set([...dictSyn, ...dmSyn]))
+          .filter(w => w && w.toLowerCase() !== cleanWord && !w.includes(' '))
+          .slice(0, 6);
+        const antonyms = Array.from(new Set([...dictAnt, ...dmAnt]))
+          .filter(w => w && w.toLowerCase() !== cleanWord && !w.includes(' '))
+          .slice(0, 6);
+        TTLCache.set(relCacheKey, { synonyms, antonyms }, ttlMs, { type: 'relations', word: cleanWord });
+      }
+
+      // 3. Translate Vietnamese meanings for any synonym/antonym/word-family item missing a local meaning
+      const current = this.getEnrichmentSync(wordObj);
+      const missingWords = [
+        ...current.synonyms,
+        ...current.antonyms,
+        ...current.family
+      ]
+        .filter(item => item && item.word && !item.meaning_vi)
+        .map(item => item.word.toLowerCase());
+
+      const uniqueMissing = Array.from(new Set(missingWords)).slice(0, 8);
+      if (uniqueMissing.length > 0) {
+        await Promise.all(uniqueMissing.map(w => translateEnToVi(w, fetcher)));
+      }
+
       return this.getEnrichmentSync(wordObj);
     } catch {
       return null;

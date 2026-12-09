@@ -149,3 +149,40 @@ html, body {
   color: #C2410C;
   border: 1px solid #FED7AA;
 }
+
+/* Oxford-Style Detailed Senses & Example Blocks */
+.sense-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  background-color: #CCFBF1;
+  color: #0F766E;
+}
+
+.sense-block + .sense-block {
+  padding-top: 10px;
+  border-top: 1px solid #F1F5F9;
+}
+
+.sense-meta-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #94A3B8;
+}
+
+.example-quote {
+  border-left: 2px solid #99F6E4;
+  padding-left: 10px;
+  margin-top: 6px;
+}
+
+.rel-meaning-text {
+  color: #475569;
+  font-weight: 400;
+}
