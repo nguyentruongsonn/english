@@ -841,6 +841,56 @@ async function fetchJsonWithTimeout(url, timeoutMs = 2800, fetcher = globalThis.
   }
 }
 
+function stripHtmlTags(raw = '') {
+  return String(raw || '')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&amp;/g, '&')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+const COMMON_PREPS = ['about', 'against', 'as', 'at', 'by', 'for', 'from', 'in', 'into', 'of', 'on', 'over', 'to', 'with'];
+
+function extractUsagePattern(word = '', defEn = '', examples = []) {
+  const w = String(word || '').trim().toLowerCase();
+  if (!w) return '';
+  const escaped = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+  // 1. Check examples for clear "word(+ed/ing/s) [something] + preposition" patterns
+  const prepCounts = new Map();
+  for (const ex of examples) {
+    const s = String(ex || '').toLowerCase();
+    // Direct preposition: "engage in", "characteristic of", "apply for"
+    const directRe = new RegExp(`\\b${escaped}(?:s|es|ed|ing|d)?\\s+(${COMMON_PREPS.join('|')})\\b`, 'i');
+    const dm = s.match(directRe);
+    if (dm) {
+      const p = dm[1].toLowerCase();
+      prepCounts.set(`${w} ${p} something`, (prepCounts.get(`${w} ${p} something`) || 0) + 2);
+    }
+    // Transitive + preposition: "cover X with Y", "protect X from Y"
+    const transRe = new RegExp(`\\b${escaped}(?:s|es|ed|ing|d)?\\s+(?:the\\s+|a\\s+|an\\s+|his\\s+|her\\s+|my\\s+|their\\s+|our\\s+|your\\s+|this\\s+|that\\s+)?[a-z]+\\s+(with|from|for|to|into|against|in|on|of)\\b`, 'i');
+    const tm = s.match(transRe);
+    if (tm) {
+      const p = tm[1].toLowerCase();
+      prepCounts.set(`${w} something ${p} something`, (prepCounts.get(`${w} something ${p} something`) || 0) + 1);
+    }
+  }
+
+  if (prepCounts.size > 0) {
+    const best = Array.from(prepCounts.entries()).sort((a, b) => b[1] - a[1])[0][0];
+    return best;
+  }
+
+  // 2. Check definition for "(transitive)" / "something" pattern
+  if (/\btransitive\b/i.test(defEn) || /^to\s+\w+\s+something/i.test(defEn)) {
+    return `${w} something`;
+  }
+  return '';
+}
+
 async function translateBatchEnToVi(texts = [], fetcher = globalThis.fetch) {
   const cleanList = texts.map(t => String(t || '').trim()).filter(Boolean);
   if (cleanList.length === 0) return {};
@@ -860,12 +910,12 @@ async function translateBatchEnToVi(texts = [], fetcher = globalThis.fetch) {
 
   if (toFetch.length === 0) return result;
 
-  // Group into chunks of <= 380 chars so each chunk translates in ONE single fast HTTP call
+  // Group into chunks of <= 400 chars so each chunk translates in ONE single fast HTTP call
   const chunks = [];
   let currentChunk = [];
   let currentLen = 0;
   for (const item of toFetch) {
-    if (currentChunk.length > 0 && currentLen + item.length + 3 > 380) {
+    if (currentChunk.length > 0 && currentLen + item.length + 3 > 400) {
       chunks.push(currentChunk);
       currentChunk = [item];
       currentLen = item.length;
@@ -876,11 +926,11 @@ async function translateBatchEnToVi(texts = [], fetcher = globalThis.fetch) {
   }
   if (currentChunk.length > 0) chunks.push(currentChunk);
 
-  await Promise.all(chunks.slice(0, 2).map(async (chunk) => {
+  await Promise.all(chunks.slice(0, 5).map(async (chunk) => {
     try {
       const joined = chunk.join(' | ');
       const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(joined)}&langpair=en|vi`;
-      const data = await fetchJsonWithTimeout(url, 2800, fetcher);
+      const data = await fetchJsonWithTimeout(url, 3200, fetcher);
       const translated = data?.responseData?.translatedText;
       if (translated && typeof translated === 'string' && !translated.toUpperCase().includes('MYMEMORY WARNING')) {
         const parts = translated.split(/\s*\|\s*/);
@@ -1251,13 +1301,13 @@ export const WordEnrichment = {
       });
     }
 
-    // 4. Merge cached online detailed senses (v2: only senses with real examples)
-    const cachedSenses = TTLCache.get(`senses_v2:${selfLower}`, { allowStale: true });
+    // 4. Merge cached online detailed senses (v3: Wiktionary + Free Dictionary multi-example senses)
+    const cachedSenses = TTLCache.get(`senses_v3:${selfLower}`, { allowStale: true });
     if (cachedSenses && Array.isArray(cachedSenses.data)) {
       cachedSenses.data.forEach(pushSense);
     }
 
-    return { summary: '', senses: senses.slice(0, 4) };
+    return { summary: '', senses: senses.slice(0, 8) };
   },
 
   getMemoryTip(wordObj, family = [], synonyms = [], antonyms = []) {
@@ -1318,7 +1368,7 @@ export const WordEnrichment = {
 
     const hasCuratedCases = Boolean(CURATED_USAGE_CASES[cleanWord]);
     const relCacheKey = `rel:${cleanWord}`;
-    const sensesCacheKey = `senses_v2:${cleanWord}`;
+    const sensesCacheKey = `senses_v3:${cleanWord}`;
     const cachedRel = TTLCache.get(relCacheKey);
     const cachedSenses = TTLCache.get(sensesCacheKey);
 
@@ -1331,25 +1381,63 @@ export const WordEnrichment = {
     }
 
     try {
-      // PHASE 1 (~250-400ms): Fast parallel fetch of Free Dictionary + Datamuse with POS tags (md=p)
-      const [dictRes, synRes, antRes] = await Promise.all([
-        (hasCuratedCases || cachedSenses?.fresh)
-          ? Promise.resolve(null)
-          : fetchJsonWithTimeout(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(cleanWord)}`, 2800, fetcher).catch(() => null),
+      // PHASE 1 (~300-500ms): Parallel fetch Wiktionary (rich multi-sense + multi-example) + Free Dictionary + Datamuse POS
+      const needSenses = !hasCuratedCases && !cachedSenses?.fresh;
+      const [wikiRes, dictRes, synRes, antRes] = await Promise.all([
+        needSenses
+          ? fetchJsonWithTimeout(`https://en.wiktionary.org/api/rest_v1/page/definition/${encodeURIComponent(cleanWord)}`, 3200, fetcher).catch(() => null)
+          : Promise.resolve(null),
+        needSenses
+          ? fetchJsonWithTimeout(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(cleanWord)}`, 2800, fetcher).catch(() => null)
+          : Promise.resolve(null),
         cachedRel?.fresh
           ? Promise.resolve(null)
-          : fetchJsonWithTimeout(`https://api.datamuse.com/words?rel_syn=${encodeURIComponent(cleanWord)}&md=p&max=5`, 2500, fetcher).catch(() => []),
+          : fetchJsonWithTimeout(`https://api.datamuse.com/words?rel_syn=${encodeURIComponent(cleanWord)}&md=p&max=6`, 2500, fetcher).catch(() => []),
         cachedRel?.fresh
           ? Promise.resolve(null)
-          : fetchJsonWithTimeout(`https://api.datamuse.com/words?rel_ant=${encodeURIComponent(cleanWord)}&md=p&max=5`, 2500, fetcher).catch(() => [])
+          : fetchJsonWithTimeout(`https://api.datamuse.com/words?rel_ant=${encodeURIComponent(cleanWord)}&md=p&max=6`, 2500, fetcher).catch(() => [])
       ]);
 
       const dictSyn = [];
       const dictAnt = [];
-      let pickedCases = [];
+      const rawCases = [];
 
+      // 1A. Parse Wiktionary REST API (richest source: multiple examples per sense!)
+      if (wikiRes && Array.isArray(wikiRes.en)) {
+        for (const section of wikiRes.en) {
+          const posShort = formatPosShort(section.partOfSpeech);
+          for (const def of (section.definitions || [])) {
+            const defText = stripHtmlTags(def.definition || '').replace(/^\([^)]+\)\s*/, '').trim();
+            if (!defText || defText.length < 6) continue;
+
+            const rawExs = [];
+            if (Array.isArray(def.parsedExamples)) {
+              for (const pe of def.parsedExamples) {
+                const exTxt = stripHtmlTags(pe?.example || '');
+                if (exTxt && exTxt.length >= 12 && exTxt.length <= 200) rawExs.push(exTxt);
+              }
+            } else if (Array.isArray(def.examples)) {
+              for (const ex of def.examples) {
+                const exTxt = stripHtmlTags(ex || '');
+                if (exTxt && exTxt.length >= 12 && exTxt.length <= 200) rawExs.push(exTxt);
+              }
+            }
+
+            if (rawExs.length > 0) {
+              const uniqueExs = Array.from(new Set(rawExs)).slice(0, 3);
+              rawCases.push({
+                pos: posShort,
+                definition_en: defText,
+                structure: extractUsagePattern(cleanWord, defText, uniqueExs),
+                examples_en: uniqueExs
+              });
+            }
+          }
+        }
+      }
+
+      // 1B. Parse Free Dictionary API (great for extra examples + synonyms/antonyms)
       if (Array.isArray(dictRes) && dictRes.length > 0) {
-        const rawCases = [];
         for (const entry of dictRes.slice(0, 2)) {
           for (const meaning of (entry.meanings || [])) {
             const posShort = formatPosShort(meaning.partOfSpeech);
@@ -1368,27 +1456,32 @@ export const WordEnrichment = {
               if (Array.isArray(def.antonyms)) {
                 def.antonyms.forEach(w => dictAnt.push({ word: String(w).trim(), pos: posShort }));
               }
-              rawCases.push({
-                pos: posShort,
-                definition_en: String(def.definition).trim(),
-                example_en: def.example ? String(def.example).trim() : ''
-              });
+              const exTxt = def.example ? String(def.example).trim() : '';
+              if (exTxt && exTxt.length >= 12 && exTxt.length <= 200) {
+                const defText = String(def.definition).trim();
+                rawCases.push({
+                  pos: posShort,
+                  definition_en: defText,
+                  structure: extractUsagePattern(cleanWord, defText, [exTxt]),
+                  examples_en: [exTxt]
+                });
+              }
             }
           }
         }
-
-        // Only keep online senses that have REAL example sentences (never show bare example-less definitions)
-        // Prefer natural concise examples (<= 160 chars) over overly long academic quotes
-        const withExamples = rawCases
-          .filter(c => c.example_en && c.example_en.length >= 10)
-          .sort((a, b) => {
-            const aGood = a.example_en.length <= 160 ? 1 : 0;
-            const bGood = b.example_en.length <= 160 ? 1 : 0;
-            if (bGood !== aGood) return bGood - aGood;
-            return a.example_en.length - b.example_en.length;
-          });
-        pickedCases = withExamples.slice(0, 3);
       }
+
+      // Deduplicate & rank: prioritize senses with 2+ examples and natural length
+      const seenDefs = new Set();
+      const pickedCases = rawCases
+        .sort((a, b) => (b.examples_en.length - a.examples_en.length) || ((b.structure ? 1 : 0) - (a.structure ? 1 : 0)))
+        .filter(c => {
+          const k = c.definition_en.toLowerCase().slice(0, 45);
+          if (seenDefs.has(k)) return false;
+          seenDefs.add(k);
+          return true;
+        })
+        .slice(0, 6);
 
       // Save POS-tagged synonyms/antonyms immediately
       if (!cachedRel?.fresh) {
@@ -1418,28 +1511,28 @@ export const WordEnrichment = {
         }, ttlMs, { type: 'relations', word: cleanWord });
       }
 
-      // Save raw English senses immediately so Phase 1 can render right away
+      // Save raw English senses immediately so Phase 1 renders right away!
       if (pickedCases.length > 0) {
         const rawSenses = pickedCases.map(c => ({
           level: '',
           pos: c.pos,
           definition_vi: c.definition_en,
           definition_en: c.definition_en,
-          structure: '',
-          examples: c.example_en ? [{ en: c.example_en, vi: '' }] : []
+          structure: c.structure || '',
+          examples: c.examples_en.map(en => ({ en, vi: '' }))
         }));
         TTLCache.set(sensesCacheKey, rawSenses, ttlMs, { type: 'senses', word: cleanWord });
       } else if (!cachedSenses?.fresh && !hasCuratedCases) {
         TTLCache.set(sensesCacheKey, [], ttlMs, { type: 'senses', word: cleanWord });
       }
 
-      // Notify UI immediately after Phase 1 (~300ms) so user doesn't wait for translation!
+      // Notify UI immediately after Phase 1 (~400ms)
       const phase1Data = this.getEnrichmentSync(wordObj);
       if (typeof onProgress === 'function') {
         onProgress(phase1Data);
       }
 
-      // PHASE 2 (~350ms): At most 2 batched translation calls (1 for missing relation words, 1 for senses)
+      // PHASE 2 (~500ms): Parallel batched Vietnamese translation for definitions, examples & missing relation meanings
       const missingRelWords = Array.from(new Set(
         [...phase1Data.synonyms, ...phase1Data.antonyms, ...phase1Data.family]
           .filter(item => item && item.word && !item.meaning_vi)
@@ -1449,7 +1542,7 @@ export const WordEnrichment = {
       const senseTexts = [];
       pickedCases.forEach(c => {
         if (c.definition_en) senseTexts.push(c.definition_en);
-        if (c.example_en) senseTexts.push(c.example_en);
+        c.examples_en.forEach(en => senseTexts.push(en));
       });
 
       const [, senseTrMap] = await Promise.all([
@@ -1463,8 +1556,8 @@ export const WordEnrichment = {
           pos: c.pos,
           definition_vi: senseTrMap[c.definition_en] || c.definition_en,
           definition_en: c.definition_en,
-          structure: '',
-          examples: c.example_en ? [{ en: c.example_en, vi: senseTrMap[c.example_en] || '' }] : []
+          structure: c.structure || '',
+          examples: c.examples_en.map(en => ({ en, vi: senseTrMap[en] || '' }))
         }));
         TTLCache.set(sensesCacheKey, translatedSenses, ttlMs, { type: 'senses', word: cleanWord });
       }
