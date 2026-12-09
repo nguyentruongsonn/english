@@ -72,3 +72,37 @@ html, body {
 .hidden {
   display: none !important;
 }
+
+/* Word Enrichment Chips (Synonyms, Antonyms, Word Family, Memory Tip) */
+.chip-syn {
+  background-color: #ECFDF5;
+  color: #047857;
+  border: 1px solid #A7F3D0;
+}
+.chip-syn:hover {
+  background-color: #D1FAE5;
+}
+
+.chip-ant {
+  background-color: #FFF1F2;
+  color: #BE123C;
+  border: 1px solid #FECDD3;
+}
+.chip-ant:hover {
+  background-color: #FFE4E6;
+}
+
+.chip-fam {
+  background-color: #EFF6FF;
+  color: #1D4ED8;
+  border: 1px solid #BFDBFE;
+}
+.chip-fam:hover {
+  background-color: #DBEAFE;
+}
+
+.tip-box {
+  background-color: #FFFBEB;
+  color: #92400E;
+  border: 1px solid #FDE68A;
+}

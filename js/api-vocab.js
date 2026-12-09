@@ -343,6 +343,19 @@ export const VocabApiService = {
         firstDef.example ? translateToVietnamese(firstDef.example, fetcher) : Promise.resolve('')
       ]);
 
+      const allSynonyms = [];
+      const allAntonyms = [];
+      for (const m of (first.meanings || [])) {
+        if (Array.isArray(m.synonyms)) allSynonyms.push(...m.synonyms);
+        if (Array.isArray(m.antonyms)) allAntonyms.push(...m.antonyms);
+        for (const d of (m.definitions || [])) {
+          if (Array.isArray(d.synonyms)) allSynonyms.push(...d.synonyms);
+          if (Array.isArray(d.antonyms)) allAntonyms.push(...d.antonyms);
+        }
+      }
+      const uniqueSynonyms = Array.from(new Set(allSynonyms.map(s => String(s).trim()).filter(Boolean))).slice(0, 6);
+      const uniqueAntonyms = Array.from(new Set(allAntonyms.map(s => String(s).trim()).filter(Boolean))).slice(0, 6);
+
       const normalized = {
         id: `api_dict_${cleanWord.replace(/[^a-z0-9]+/g, '_')}`,
         topic_id: 'daily_life',
@@ -352,7 +365,9 @@ export const VocabApiService = {
         meaning_vi: viWord || defEn,
         explanation_vi: viDef ? `${viDef} (${defEn})` : defEn,
         usage_notes: 'Dữ liệu tra cứu Online (Free Dictionary API), đã lưu vào bộ nhớ đệm TTL để dùng lại offline.',
-        collocations: (firstMeaning.synonyms || []).slice(0, 4),
+        collocations: uniqueSynonyms.slice(0, 4),
+        synonyms: uniqueSynonyms,
+        antonyms: uniqueAntonyms,
         examples: [
           {
             en: exampleEn,

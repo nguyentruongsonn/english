@@ -9,6 +9,7 @@ import { NotificationManager } from './notifications.js';
 import { generateQuizQuestions, generateFillQuestions, normalizeFillAnswer } from './quiz-engine.js';
 import { TTLCache, formatRemainingTTL } from './cache.js';
 import { VocabApiService, removeVietnameseTones, isVietnameseText, searchLocalVocabularies } from './api-vocab.js';
+import { WordEnrichment } from './word-enrichment.js';
 
 export function paginateList(items = [], requestedPage = 1, pageSize = 25) {
   const safeSize = Math.max(1, Number(pageSize) || 25);
@@ -125,8 +126,8 @@ class AppController {
   }
 
   registerServiceWorker() {
-    const CACHE_VER = 'english-pwa-cache-v30';
-    const BUILD_TAG = 'v30';
+    const CACHE_VER = 'english-pwa-cache-v31';
+    const BUILD_TAG = 'v31';
 
     if (typeof window !== 'undefined' && 'caches' in window) {
       caches.keys().then(keys => {
@@ -236,6 +237,9 @@ class AppController {
         const uniqueCustom = customVocabs.filter(v => v && v.id && !existingIds.has(v.id));
         this.vocabularies = [...this.vocabularies, ...uniqueCustom];
       }
+
+      // Build offline index for Synonyms, Antonyms, Word Family & Memory Tips
+      WordEnrichment.init(this.vocabularies);
     } catch (e) {
       console.error('Failed to load initial JSON data:', e);
     }
@@ -1824,6 +1828,11 @@ class AppController {
         drawer.appendChild(extraBox);
       }
 
+      // Synonyms, Antonyms, Word Family & Memory Tip (Offline instant + lazy online TTL cache)
+      const enrichBox = document.createElement('div');
+      this.renderWordEnrichmentSection(enrichBox, word);
+      drawer.appendChild(enrichBox);
+
       const noteSection = document.createElement('div');
       noteSection.className = `p-2.5 rounded-xl space-y-1.5 ${existingNote ? 'bg-brand-50/70' : 'bg-white'}`;
 
@@ -1895,9 +1904,19 @@ class AppController {
         commitItemNote(true);
       });
 
-      // Click word text -> toggle full detail drawer
+      // Click word text -> toggle full detail drawer (and lazy-fetch online synonyms/antonyms once)
+      let onlineEnrichLoaded = false;
       infoCol.addEventListener('click', () => {
+        const willOpen = drawer.classList.contains('hidden');
         drawer.classList.toggle('hidden');
+        if (willOpen && !onlineEnrichLoaded) {
+          onlineEnrichLoaded = true;
+          WordEnrichment.fetchOnlineRelations(word, { ttlMs: this.getCacheTtlMs() })
+            .then((updated) => {
+              if (updated) this.renderWordEnrichmentSection(enrichBox, word, { data: updated });
+            })
+            .catch(() => {});
+        }
       });
 
       // Click bookmark button -> toggle bookmark / mark for next study session
@@ -3157,6 +3176,30 @@ class AppController {
       resultEl.appendChild(meaningEl);
       if (entry.explanation_vi) resultEl.appendChild(expEl);
       if (ex) resultEl.appendChild(exEl);
+
+      // Synonyms, Antonyms, Word Family & Memory Tip in Quick Lookup
+      const lookupEnrichBox = document.createElement('div');
+      this.renderWordEnrichmentSection(lookupEnrichBox, entry, {
+        onChipClick: (clickedWord) => {
+          input.value = clickedWord;
+          executeLookup(clickedWord);
+        }
+      });
+      resultEl.appendChild(lookupEnrichBox);
+      WordEnrichment.fetchOnlineRelations(entry, { ttlMs: this.getCacheTtlMs() })
+        .then((updated) => {
+          if (updated) {
+            this.renderWordEnrichmentSection(lookupEnrichBox, entry, {
+              data: updated,
+              onChipClick: (clickedWord) => {
+                input.value = clickedWord;
+                executeLookup(clickedWord);
+              }
+            });
+          }
+        })
+        .catch(() => {});
+
       resultEl.appendChild(noteSection);
 
       // Related matches carousel / pills nếu có nhiều từ tiếng Anh cùng mang nghĩa tiếng Việt này
@@ -3258,12 +3301,25 @@ class AppController {
       const explanation = (document.getElementById('input-word-explanation')?.value || '').trim();
       const exEn = (document.getElementById('input-word-ex-en')?.value || '').trim();
       const exVi = (document.getElementById('input-word-ex-vi')?.value || '').trim();
+      const rawSyn = (document.getElementById('input-word-synonyms')?.value || '').trim();
+      const rawAnt = (document.getElementById('input-word-antonyms')?.value || '').trim();
+      const rawFam = (document.getElementById('input-word-family')?.value || '').trim();
+      const memoryTip = (document.getElementById('input-word-tip')?.value || '').trim();
       const userNote = (document.getElementById('input-word-note')?.value || '').trim();
 
       if (!word || !meaning) {
         alert('Vui lòng nhập Từ tiếng Anh và Nghĩa tiếng Việt.');
         return;
       }
+
+      const splitCsv = (txt) => txt ? txt.split(/[,;]+/).map(s => s.trim()).filter(Boolean) : [];
+      const synonyms = splitCsv(rawSyn);
+      const antonyms = splitCsv(rawAnt);
+      const word_family = splitCsv(rawFam).map(entryStr => {
+        const m = entryStr.match(/^([^(]+?)(?:\s*\(([^)]+)\))?$/);
+        if (m) return { word: m[1].trim(), pos: (m[2] || '').trim() };
+        return entryStr;
+      });
 
       const examples = exEn ? [{ en: exEn, vi: exVi || meaning }] : [];
       const created = Storage.addCustomVocabulary({
@@ -3274,11 +3330,16 @@ class AppController {
         meaning_vi: meaning,
         explanation_vi: explanation || 'Từ vựng cá nhân bạn tự thêm.',
         usage_notes: 'Bạn có thể chỉnh sửa ghi chú riêng bên dưới.',
+        synonyms,
+        antonyms,
+        word_family,
+        memory_tip: memoryTip,
         examples,
         user_note: userNote
       });
 
       this.vocabularies.push(created);
+      WordEnrichment.init(this.vocabularies);
       form.reset();
       this.closeAddWordModal();
       this.renderHome();
@@ -3292,6 +3353,99 @@ class AppController {
         this.renderTopicWordsList();
       }
     });
+  }
+
+  renderWordEnrichmentSection(container, wordObj, { data = null, onChipClick = null } = {}) {
+    if (!container || !wordObj) return;
+    if (String(wordObj.topic_id || '').startsWith('grammar')) {
+      container.innerHTML = '';
+      container.className = 'hidden';
+      return;
+    }
+
+    const enriched = data || WordEnrichment.getEnrichmentSync(wordObj);
+    const { synonyms = [], antonyms = [], family = [], tip = '' } = enriched || {};
+
+    if (synonyms.length === 0 && antonyms.length === 0 && family.length === 0 && !tip) {
+      container.innerHTML = '';
+      container.className = 'hidden';
+      return;
+    }
+
+    container.className = 'bg-white p-2.5 rounded-xl space-y-2 text-[11px]';
+    container.innerHTML = '';
+
+    const rate = () => parseFloat(Storage.getSettings().speech_rate) || 1.0;
+
+    // Inline preview bar when tapping a chip inside Study view
+    const previewBar = document.createElement('div');
+    previewBar.className = 'hidden text-[10px] text-slate-600 bg-slate-50 px-2.5 py-1.5 rounded-lg flex items-center justify-between gap-2';
+
+    const buildChipRow = (label, items, chipClass, isFamily = false) => {
+      if (!items || items.length === 0) return null;
+      const row = document.createElement('div');
+      row.className = 'space-y-1';
+
+      const title = document.createElement('p');
+      title.className = 'text-[10px] font-bold text-slate-500 uppercase tracking-wide';
+      title.textContent = label;
+      row.appendChild(title);
+
+      const wrap = document.createElement('div');
+      wrap.className = 'flex flex-wrap gap-1';
+
+      items.forEach(item => {
+        const wText = typeof item === 'string' ? item : item.word;
+        const posText = isFamily && item.pos ? ` (${item.pos})` : '';
+        const meaningText = typeof item === 'object' ? (item.meaning_vi || '') : '';
+
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = `${chipClass} px-2 py-0.5 rounded-lg text-[10px] font-semibold transition active:scale-95`;
+        chip.textContent = `${wText}${posText}`;
+        if (meaningText) chip.title = `${wText}: ${meaningText}`;
+
+        chip.addEventListener('click', (e) => {
+          e.stopPropagation();
+          AudioPlayer.speak(wText, 'en-US', rate());
+          if (typeof onChipClick === 'function') {
+            onChipClick(wText);
+          } else {
+            const local = WordEnrichment.lookupLocalWord(wText);
+            const resolvedMeaning = meaningText || local?.meaning_vi || '';
+            const resolvedIpa = local?.ipa ? ` ${local.ipa}` : '';
+            previewBar.innerHTML = `
+              <span class="truncate"><strong class="text-slate-900">${wText}</strong>${resolvedIpa}${resolvedMeaning ? ` — ${resolvedMeaning}` : ' (đang phát âm 🔊)'}</span>
+            `;
+            previewBar.classList.remove('hidden');
+          }
+        });
+
+        wrap.appendChild(chip);
+      });
+
+      row.appendChild(wrap);
+      return row;
+    };
+
+    const synRow = buildChipRow('Đồng nghĩa (Synonyms)', synonyms, 'chip-syn', false);
+    const antRow = buildChipRow('Trái nghĩa (Antonyms)', antonyms, 'chip-ant', false);
+    const famRow = buildChipRow('Họ từ (Word Family)', family, 'chip-fam', true);
+
+    if (synRow) container.appendChild(synRow);
+    if (antRow) container.appendChild(antRow);
+    if (famRow) container.appendChild(famRow);
+    if (synRow || antRow || famRow) container.appendChild(previewBar);
+
+    if (tip) {
+      const tipEl = document.createElement('div');
+      tipEl.className = 'tip-box px-2.5 py-1.5 rounded-xl text-[11px] leading-relaxed';
+      tipEl.innerHTML = `<span class="font-bold">💡 Mẹo nhớ:</span> `;
+      const tipText = document.createElement('span');
+      tipText.textContent = tip;
+      tipEl.appendChild(tipText);
+      container.appendChild(tipEl);
+    }
   }
 
   getRandomWord() {

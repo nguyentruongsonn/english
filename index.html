@@ -16,7 +16,7 @@
 
   <!-- Standalone Offline CSS & Local Compiled Tailwind CSS (100% Offline Ready) -->
   <link rel="stylesheet" href="css/tailwind.min.css?v=22">
-  <link rel="stylesheet" href="css/style.css?v=22">
+  <link rel="stylesheet" href="css/style.css?v=31">
 </head>
 <body class="app-viewport-shell bg-slate-50 text-slate-800 font-sans antialiased select-none flex flex-col justify-between">
 
@@ -595,6 +595,27 @@
             <input id="input-word-ex-vi" type="text" placeholder="Nghĩa tiếng Việt của câu ví dụ (tùy chọn)" class="w-full px-3 py-2 rounded-xl border border-slate-200 outline-none focus:border-brand-500">
           </div>
 
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="input-word-synonyms" class="block font-bold text-slate-700 mb-1">Đồng nghĩa</label>
+              <input id="input-word-synonyms" type="text" placeholder="vd: strength, toughness" class="w-full px-3 py-2 rounded-xl border border-slate-200 outline-none focus:border-brand-500">
+            </div>
+            <div>
+              <label for="input-word-antonyms" class="block font-bold text-slate-700 mb-1">Trái nghĩa</label>
+              <input id="input-word-antonyms" type="text" placeholder="vd: fragility, weakness" class="w-full px-3 py-2 rounded-xl border border-slate-200 outline-none focus:border-brand-500">
+            </div>
+          </div>
+
+          <div>
+            <label for="input-word-family" class="block font-bold text-slate-700 mb-1">Họ từ (cách nhau bởi dấu phẩy)</label>
+            <input id="input-word-family" type="text" placeholder="vd: resilient (adj), resiliently (adv)" class="w-full px-3 py-2 rounded-xl border border-slate-200 outline-none focus:border-brand-500">
+          </div>
+
+          <div>
+            <label for="input-word-tip" class="block font-bold text-slate-700 mb-1">Mẹo nhớ (Memory Tip)</label>
+            <input id="input-word-tip" type="text" placeholder="vd: re- (lại) + silire (bật lên) → bật dậy sau khó khăn" class="w-full px-3 py-2 rounded-xl border border-slate-200 outline-none focus:border-brand-500">
+          </div>
+
           <div>
             <label for="input-word-note" class="block font-bold text-slate-700 mb-1">Ghi chú cá nhân ban đầu</label>
             <textarea id="input-word-note" rows="2" placeholder="Mẹo nhớ nhanh hoặc ngữ cảnh bạn gặp từ này..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 outline-none focus:border-brand-500 resize-none"></textarea>
@@ -766,6 +787,6 @@
   </div>
 
   <!-- Register PWA Service Worker & Load Main App Module -->
-  <script type="module" src="js/app.js?v=30"></script>
+  <script type="module" src="js/app.js?v=31"></script>
 </body>
 </html>

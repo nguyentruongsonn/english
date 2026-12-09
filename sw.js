@@ -4,7 +4,7 @@
  * tự động fallback về CacheStorage khi offline hoàn toàn.
  */
 
-const CACHE_NAME = 'english-pwa-cache-v30';
+const CACHE_NAME = 'english-pwa-cache-v31';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -19,6 +19,7 @@ const ASSETS_TO_CACHE = [
   './js/storage.js',
   './js/cache.js',
   './js/api-vocab.js',
+  './js/word-enrichment.js',
   './js/audio.js',
   './js/notifications.js',
   './js/quiz-engine.js',

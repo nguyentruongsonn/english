@@ -315,6 +315,10 @@ export const Storage = {
       explanation_vi: String(entry.explanation_vi || '').trim(),
       usage_notes: String(entry.usage_notes || '').trim(),
       collocations: Array.isArray(entry.collocations) ? entry.collocations : [],
+      synonyms: Array.isArray(entry.synonyms) ? entry.synonyms : [],
+      antonyms: Array.isArray(entry.antonyms) ? entry.antonyms : [],
+      word_family: Array.isArray(entry.word_family) ? entry.word_family : [],
+      memory_tip: String(entry.memory_tip || '').trim(),
       examples: Array.isArray(entry.examples) ? entry.examples : []
     };
 
