@@ -126,8 +126,8 @@ class AppController {
   }
 
   registerServiceWorker() {
-    const CACHE_VER = 'english-pwa-cache-v36';
-    const BUILD_TAG = 'v36';
+    const CACHE_VER = 'english-pwa-cache-v37';
+    const BUILD_TAG = 'v37';
 
     if (typeof window !== 'undefined' && 'caches' in window) {
       caches.keys().then(keys => {
@@ -1704,70 +1704,61 @@ class AppController {
       }
 
       const item = document.createElement('div');
-      item.className = 'surface-card rounded-2xl p-3.5 space-y-2.5';
+      item.className = 'surface-card rounded-2xl p-4 space-y-2.5';
 
-      // 1. Header Row: Number + Word + (POS) + /IPA/ | Sound + Bookmark + Mastered
+      // 1. Header Row (TOEIC Exam Store layout):
+      //    Left: Plain number stacked above Headword (pos) and /IPA/ on its own line
+      //    Right: Ghost Bookmark + Circular Outlined Speaker + Mastered Check
       const mainRow = document.createElement('div');
-      mainRow.className = 'flex items-start justify-between gap-2';
+      mainRow.className = 'flex items-start justify-between gap-2.5';
 
       const infoCol = document.createElement('div');
       infoCol.className = 'min-w-0 flex-1 space-y-1';
 
-      const wordLine = document.createElement('div');
-      wordLine.className = 'flex items-center flex-wrap gap-1.5';
+      const numLine = document.createElement('p');
+      numLine.className = 'text-[11px] font-medium text-slate-500 leading-none';
+      numLine.textContent = String(wordNumber);
 
-      const numBadge = document.createElement('span');
-      numBadge.className = 'word-index-badge';
-      numBadge.textContent = String(wordNumber);
+      const wordLine = document.createElement('div');
+      wordLine.className = 'flex items-baseline flex-wrap gap-x-2 gap-y-0.5';
 
       const wordHeading = document.createElement('h4');
-      wordHeading.className = 'text-base font-black text-slate-900 leading-tight';
+      wordHeading.className = 'text-lg font-extrabold text-slate-900 leading-snug';
       wordHeading.textContent = word.word;
 
       const posBadge = document.createElement('span');
-      posBadge.className = 'px-1.5 py-0.5 rounded-md bg-brand-50 text-brand-700 text-[10px] font-bold';
+      posBadge.className = 'text-xs font-normal text-slate-500';
       posBadge.textContent = `(${word.part_of_speech || 'word'})`;
 
-      wordLine.appendChild(numBadge);
       wordLine.appendChild(wordHeading);
       wordLine.appendChild(posBadge);
 
+      infoCol.appendChild(numLine);
+      infoCol.appendChild(wordLine);
+
       if (word.ipa) {
-        const ipaText = document.createElement('span');
-        ipaText.className = 'text-xs text-slate-400 font-medium';
-        ipaText.textContent = word.ipa;
-        wordLine.appendChild(ipaText);
+        const ipaLine = document.createElement('p');
+        ipaLine.className = 'text-xs text-slate-500 leading-none';
+        ipaLine.textContent = word.ipa;
+        infoCol.appendChild(ipaLine);
       }
 
       // 2. Meaning & Short Explanation (always visible right on the card)
       const meaningDiv = document.createElement('p');
-      meaningDiv.className = 'text-sm font-extrabold text-brand-600 leading-snug';
+      meaningDiv.className = 'text-sm font-semibold text-slate-900 leading-snug pt-1.5';
       meaningDiv.textContent = word.meaning_vi;
-
-      infoCol.appendChild(wordLine);
       infoCol.appendChild(meaningDiv);
 
       if (word.explanation_vi) {
         const expP = document.createElement('p');
-        expP.className = 'text-[11px] text-slate-500 leading-relaxed';
+        expP.className = 'text-xs text-slate-600 leading-relaxed';
         expP.textContent = word.explanation_vi;
         infoCol.appendChild(expP);
       }
 
-      // Right Action Buttons: Sound + Bookmark + Mastered
+      // Right Action Buttons: Bookmark + Outlined Speaker + Mastered
       const actionsCol = document.createElement('div');
-      actionsCol.className = 'flex items-center gap-1 shrink-0';
-
-      const speakBtn = document.createElement('button');
-      speakBtn.type = 'button';
-      speakBtn.className = 'w-8 h-8 rounded-full bg-slate-100 text-brand-600 hover:bg-brand-50 flex items-center justify-center transition active:scale-90';
-      speakBtn.title = 'Nghe phát âm';
-      speakBtn.setAttribute('aria-label', `Phát âm ${word.word}`);
-      speakBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" /></svg>`;
-      speakBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        AudioPlayer.speak(word.word, 'en-US', getSpeechRate());
-      });
+      actionsCol.className = 'flex items-center gap-1.5 shrink-0 pt-1';
 
       const noteToggleBtn = document.createElement('button');
       noteToggleBtn.type = 'button';
@@ -1777,14 +1768,23 @@ class AppController {
           : 'Đánh dấu học lại lần sau';
         noteToggleBtn.setAttribute('aria-label', `Đánh dấu học lại ${word.word}`);
         noteToggleBtn.setAttribute('aria-pressed', isBookmarked ? 'true' : 'false');
-        noteToggleBtn.className = `w-8 h-8 rounded-full flex items-center justify-center transition active:scale-90 ${
-          isBookmarked
-            ? 'bg-brand-600 text-white'
-            : 'bg-slate-100 text-slate-400 hover:bg-slate-200'
+        noteToggleBtn.className = `w-9 h-9 rounded-full flex items-center justify-center transition active:scale-90 ${
+          isBookmarked ? 'icon-btn-ghost-active' : 'icon-btn-ghost'
         }`;
-        noteToggleBtn.innerHTML = `<svg class="w-3.5 h-3.5" fill="${isBookmarked ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" /></svg>`;
+        noteToggleBtn.innerHTML = `<svg class="w-4 h-4" fill="${isBookmarked ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" /></svg>`;
       };
       applyBookmarkStyle();
+
+      const speakBtn = document.createElement('button');
+      speakBtn.type = 'button';
+      speakBtn.className = 'w-9 h-9 rounded-full icon-btn-outline flex items-center justify-center transition active:scale-90';
+      speakBtn.title = 'Nghe phát âm';
+      speakBtn.setAttribute('aria-label', `Phát âm ${word.word}`);
+      speakBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" /></svg>`;
+      speakBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        AudioPlayer.speak(word.word, 'en-US', getSpeechRate());
+      });
 
       const wordProg = Storage.getWordProgress(word.id);
       const isLearned = wordProg && wordProg.level >= 2;
@@ -1792,21 +1792,19 @@ class AppController {
       markLearnedBtn.type = 'button';
       markLearnedBtn.title = isLearned ? 'Đã thuộc' : 'Đánh dấu đã thuộc';
       markLearnedBtn.className = `w-8 h-8 rounded-full flex items-center justify-center text-xs font-black transition active:scale-90 ${
-        isLearned
-          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-          : 'bg-slate-100 text-slate-400 hover:bg-emerald-50 hover:text-emerald-700'
+        isLearned ? 'icon-btn-learned' : 'icon-btn-ghost'
       }`;
       markLearnedBtn.textContent = '✓';
       markLearnedBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         Storage.saveWordRating(word.id, 'easy');
         this.updateHeaderStreak();
-        markLearnedBtn.className = 'w-8 h-8 rounded-full flex items-center justify-center text-xs font-black bg-emerald-50 text-emerald-700 border border-emerald-200';
+        markLearnedBtn.className = 'w-8 h-8 rounded-full flex items-center justify-center text-xs font-black icon-btn-learned';
         markLearnedBtn.title = 'Đã thuộc';
       });
 
-      actionsCol.appendChild(speakBtn);
       actionsCol.appendChild(noteToggleBtn);
+      actionsCol.appendChild(speakBtn);
       actionsCol.appendChild(markLearnedBtn);
 
       mainRow.appendChild(infoCol);
@@ -1911,31 +1909,33 @@ class AppController {
       renderInlineRelations(syncEnrich);
       item.appendChild(inlineRelWrap);
 
-      // 5. Footer Accordion Toggle: "Nghĩa chi tiết, mẹo dùng & ghi chú ▾"
+      // 5. Minimal Mint Text Toggle Button (exact TOEIC Exam Store style: "⌄ Nghĩa chi tiết & ví dụ" / "⌃ Thu gọn")
       const expandBtn = document.createElement('button');
       expandBtn.type = 'button';
-      expandBtn.className = 'detail-toggle-btn w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-[11px] font-bold transition';
+      expandBtn.className = 'detail-toggle-link';
+      expandBtn.setAttribute('aria-expanded', 'false');
       const setExpandBtnLabel = (isOpen) => {
-        const noteTag = existingNote ? ' · 📝 Có ghi chú' : '';
+        expandBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        const noteTag = existingNote ? ' · 📝' : '';
         expandBtn.innerHTML = `
-          <span>Nghĩa chi tiết, mẹo dùng & ghi chú${noteTag}</span>
-          <span class="text-xs">${isOpen ? '▴' : '▾'}</span>
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7" /></svg>
+          <span>${isOpen ? 'Thu gọn' : `Nghĩa chi tiết & ví dụ${noteTag}`}</span>
         `;
       };
       setExpandBtnLabel(false);
       item.appendChild(expandBtn);
 
-      // 6. Expandable Detail Drawer (Detailed numbered senses, Usage Tip, Personal Note)
+      // 6. Expandable Detail Drawer (TOEIC Exam Store .word-detail inline accordion)
       const drawer = document.createElement('div');
-      drawer.className = 'hidden pt-2 border-t border-slate-100 space-y-2.5';
+      drawer.className = 'hidden detail-divider pt-3 mt-1 space-y-3';
 
-      // Oxford-style Detailed Senses & Practical Usage Tip (without repeating inline relations)
+      // Oxford / TOEIC Exam Store Detailed Senses & Practical Usage Tip
       const enrichBox = document.createElement('div');
       this.renderWordEnrichmentSection(enrichBox, word, { hideRelations: true });
       drawer.appendChild(enrichBox);
 
       const noteSection = document.createElement('div');
-      noteSection.className = `p-2.5 rounded-xl space-y-1.5 ${existingNote ? 'bg-brand-50/70' : 'bg-slate-50 border border-slate-100'}`;
+      noteSection.className = 'surface-inset p-2.5 rounded-xl space-y-1.5';
 
       const noteHeader = document.createElement('div');
       noteHeader.className = 'flex items-center justify-between';
@@ -3492,7 +3492,7 @@ class AppController {
       return;
     }
 
-    container.className = 'bg-white p-3 rounded-xl border border-slate-100 space-y-3 text-[11px]';
+    container.className = 'space-y-3 text-[11px]';
     container.innerHTML = '';
 
     const rate = () => parseFloat(Storage.getSettings().speech_rate) || 1.0;
