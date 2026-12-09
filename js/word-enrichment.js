@@ -1053,7 +1053,7 @@ export const WordEnrichment = {
 
     const p = (async () => {
       try {
-        const res = await fetcher(`./data/details/${ch}.json?v=40`).catch(() => fetcher(`./data/details/${ch}.json`));
+        const res = await fetcher(`./data/details/${ch}.json?v=42`).catch(() => fetcher(`./data/details/${ch}.json`));
         if (res && res.ok) {
           const data = await res.json();
           if (data && typeof data === 'object') {
