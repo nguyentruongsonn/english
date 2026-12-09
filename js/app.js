@@ -126,8 +126,8 @@ class AppController {
   }
 
   registerServiceWorker() {
-    const CACHE_VER = 'english-pwa-cache-v33';
-    const BUILD_TAG = 'v33';
+    const CACHE_VER = 'english-pwa-cache-v34';
+    const BUILD_TAG = 'v34';
 
     if (typeof window !== 'undefined' && 'caches' in window) {
       caches.keys().then(keys => {
@@ -1913,7 +1913,7 @@ class AppController {
         commitItemNote(true);
       });
 
-      // Click word text -> toggle full detail drawer (and lazy-fetch online senses & relations once)
+      // Click word text -> toggle full detail drawer (progressive fast online fetch)
       let onlineEnrichLoaded = false;
       infoCol.addEventListener('click', () => {
         const willOpen = drawer.classList.contains('hidden');
@@ -1921,7 +1921,12 @@ class AppController {
         if (willOpen && !onlineEnrichLoaded) {
           onlineEnrichLoaded = true;
           this.renderWordEnrichmentSection(enrichBox, word, { isLoadingOnline: true });
-          WordEnrichment.fetchOnlineRelations(word, { ttlMs: this.getCacheTtlMs() })
+          WordEnrichment.fetchOnlineRelations(word, {
+            ttlMs: this.getCacheTtlMs(),
+            onProgress: (partial) => {
+              this.renderWordEnrichmentSection(enrichBox, word, { data: partial, isLoadingOnline: true });
+            }
+          })
             .then((updated) => {
               this.renderWordEnrichmentSection(enrichBox, word, { data: updated || undefined, isLoadingOnline: false });
             })
@@ -3198,7 +3203,16 @@ class AppController {
         isLoadingOnline: true
       });
       resultEl.appendChild(lookupEnrichBox);
-      WordEnrichment.fetchOnlineRelations(entry, { ttlMs: this.getCacheTtlMs() })
+      WordEnrichment.fetchOnlineRelations(entry, {
+        ttlMs: this.getCacheTtlMs(),
+        onProgress: (partial) => {
+          this.renderWordEnrichmentSection(lookupEnrichBox, entry, {
+            data: partial,
+            onChipClick: handleLookupChip,
+            isLoadingOnline: true
+          });
+        }
+      })
         .then((updated) => {
           this.renderWordEnrichmentSection(lookupEnrichBox, entry, {
             data: updated || undefined,
@@ -3377,7 +3391,7 @@ class AppController {
     }
 
     const enriched = data || WordEnrichment.getEnrichmentSync(wordObj);
-    const { synonyms = [], antonyms = [], family = [], tip = '', senses = [] } = enriched || {};
+    const { synonyms = [], antonyms = [], family = [], tip = '', senseSummary = '', senses = [] } = enriched || {};
 
     if (senses.length === 0 && synonyms.length === 0 && antonyms.length === 0 && family.length === 0 && !tip) {
       container.innerHTML = '';
@@ -3390,18 +3404,35 @@ class AppController {
 
     const rate = () => parseFloat(Storage.getSettings().speech_rate) || 1.0;
 
-    // 1. Oxford-Style Detailed Meanings, Structures & Examples per Usage Case
+    // 1. Oxford-Style Detailed Meanings, Numbered Usage Cases & Examples
     if (senses.length > 0) {
       const sensesWrap = document.createElement('div');
       sensesWrap.className = 'space-y-2.5';
 
-      senses.forEach((sense) => {
+      if (senseSummary) {
+        const sumEl = document.createElement('p');
+        sumEl.className = 'text-[11px] font-semibold text-slate-600 bg-slate-50 px-2.5 py-1.5 rounded-lg leading-relaxed';
+        sumEl.textContent = senseSummary;
+        sensesWrap.appendChild(sumEl);
+      }
+
+      const showNumbers = senses.length > 1;
+
+      senses.forEach((sense, idx) => {
         const block = document.createElement('div');
         block.className = 'sense-block space-y-1.5';
 
-        // Badge (CEFR Level or POS) + Bold Vietnamese definition
+        // Header line: Number + CEFR/POS Badge + Structure (if multi-case) or Definition
         const defRow = document.createElement('div');
         defRow.className = 'leading-snug';
+
+        if (showNumbers) {
+          const numSpan = document.createElement('span');
+          numSpan.className = 'font-black text-brand-700 mr-1 align-middle';
+          numSpan.textContent = `${idx + 1}.`;
+          defRow.appendChild(numSpan);
+        }
+
         const badgeLabel = sense.level || (sense.pos ? sense.pos.toUpperCase() : '');
         if (badgeLabel) {
           const badge = document.createElement('span');
@@ -3409,22 +3440,43 @@ class AppController {
           badge.textContent = badgeLabel;
           defRow.appendChild(badge);
         }
-        const defText = document.createElement('span');
-        defText.className = 'text-xs font-bold text-slate-900 align-middle';
-        defText.textContent = sense.definition_vi || sense.definition_en;
-        defRow.appendChild(defText);
-        block.appendChild(defRow);
+        if (sense.level && sense.pos) {
+          const posTag = document.createElement('span');
+          posTag.className = 'pos-mini-badge mr-1.5 align-middle';
+          posTag.textContent = sense.pos;
+          defRow.appendChild(posTag);
+        }
 
-        // CẤU TRÚC:
-        if (sense.structure) {
-          const structRow = document.createElement('p');
-          structRow.className = 'text-[11px] text-slate-600 leading-snug';
-          structRow.innerHTML = `<span class="sense-meta-label mr-1">CẤU TRÚC:</span> `;
-          const structVal = document.createElement('span');
-          structVal.className = 'font-semibold text-slate-700';
-          structVal.textContent = sense.structure;
-          structRow.appendChild(structVal);
-          block.appendChild(structRow);
+        if (sense.structure && showNumbers) {
+          const structTitle = document.createElement('span');
+          structTitle.className = 'text-xs font-extrabold text-slate-900 align-middle';
+          structTitle.textContent = sense.structure;
+          defRow.appendChild(structTitle);
+          block.appendChild(defRow);
+
+          if (sense.definition_vi || sense.definition_en) {
+            const subDef = document.createElement('p');
+            subDef.className = 'text-[11px] text-slate-700 leading-relaxed';
+            subDef.textContent = sense.definition_vi || sense.definition_en;
+            block.appendChild(subDef);
+          }
+        } else {
+          const defText = document.createElement('span');
+          defText.className = 'text-xs font-bold text-slate-900 align-middle';
+          defText.textContent = sense.definition_vi || sense.definition_en;
+          defRow.appendChild(defText);
+          block.appendChild(defRow);
+
+          if (sense.structure) {
+            const structRow = document.createElement('p');
+            structRow.className = 'text-[11px] text-slate-600 leading-snug';
+            structRow.innerHTML = `<span class="sense-meta-label mr-1">CẤU TRÚC:</span> `;
+            const structVal = document.createElement('span');
+            structVal.className = 'font-semibold text-slate-700';
+            structVal.textContent = sense.structure;
+            structRow.appendChild(structVal);
+            block.appendChild(structRow);
+          }
         }
 
         // VÍ DỤ: Vertical left bar + English (tap to speak) + Italic Vietnamese
@@ -3498,8 +3550,8 @@ class AppController {
       container.appendChild(tipEl);
     }
 
-    // 3. Synonyms, Antonyms & Word Family — showing Vietnamese meanings directly!
-    const buildRelationRow = (label, items, chipClass, isFamily = false) => {
+    // 3. Synonyms, Antonyms & Word Family — showing POS badge + Vietnamese meaning directly!
+    const buildRelationRow = (label, items, chipClass) => {
       if (!items || items.length === 0) return null;
       const row = document.createElement('div');
       row.className = 'space-y-1.5 pt-1 border-t border-slate-100';
@@ -3514,7 +3566,7 @@ class AppController {
 
       items.forEach(item => {
         const wText = typeof item === 'string' ? item : item.word;
-        const posText = isFamily && item.pos ? ` (${item.pos})` : '';
+        const posText = (typeof item === 'object' && item.pos) ? item.pos : '';
         const local = WordEnrichment.lookupLocalWord(wText);
         const meaningText = (typeof item === 'object' && item.meaning_vi) ? item.meaning_vi : (local?.meaning_vi || '');
         const shortMeaning = meaningText ? meaningText.split(/[;()]/)[0].trim().slice(0, 32) : '';
@@ -3522,8 +3574,8 @@ class AppController {
         const chip = document.createElement('button');
         chip.type = 'button';
         chip.className = `${chipClass} px-2 py-1 rounded-lg text-[10px] leading-tight text-left transition active:scale-95 inline-flex items-center gap-1 flex-wrap`;
-        chip.innerHTML = `<strong class="font-bold">${wText}${posText}</strong>${shortMeaning ? `<span class="rel-meaning-text">— ${shortMeaning}</span>` : ''}`;
-        if (meaningText) chip.title = `${wText}${posText}: ${meaningText}`;
+        chip.innerHTML = `<strong class="font-bold">${wText}</strong>${posText ? `<span class="pos-mini-badge">${posText}</span>` : ''}${shortMeaning ? `<span class="rel-meaning-text">— ${shortMeaning}</span>` : ''}`;
+        if (meaningText) chip.title = `${wText}${posText ? ` (${posText})` : ''}: ${meaningText}`;
 
         chip.addEventListener('click', (e) => {
           e.stopPropagation();
@@ -3540,9 +3592,9 @@ class AppController {
       return row;
     };
 
-    const synRow = buildRelationRow('Đồng nghĩa (Synonyms)', synonyms, 'chip-syn', false);
-    const antRow = buildRelationRow('Trái nghĩa (Antonyms)', antonyms, 'chip-ant', false);
-    const famRow = buildRelationRow('Họ từ (Word Family)', family, 'chip-fam', true);
+    const synRow = buildRelationRow('Đồng nghĩa (Synonyms)', synonyms, 'chip-syn');
+    const antRow = buildRelationRow('Trái nghĩa (Antonyms)', antonyms, 'chip-ant');
+    const famRow = buildRelationRow('Họ từ (Word Family)', family, 'chip-fam');
 
     if (synRow) container.appendChild(synRow);
     if (antRow) container.appendChild(antRow);
@@ -3551,7 +3603,7 @@ class AppController {
     if (isLoadingOnline && typeof navigator !== 'undefined' && navigator.onLine !== false) {
       const loadingHint = document.createElement('p');
       loadingHint.className = 'text-[10px] text-slate-400 italic';
-      loadingHint.textContent = 'Đang tải thêm nghĩa chi tiết, ví dụ & nghĩa từ liên quan...';
+      loadingHint.textContent = 'Đang cập nhật nhanh nghĩa & ví dụ...';
       container.appendChild(loadingHint);
     }
   }

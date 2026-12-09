@@ -186,3 +186,15 @@ html, body {
   color: #475569;
   font-weight: 400;
 }
+
+.pos-mini-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0px 5px;
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: lowercase;
+  background-color: rgba(15, 23, 42, 0.08);
+  color: #334155;
+}
