@@ -131,8 +131,8 @@ class AppController {
   }
 
   registerServiceWorker() {
-    const CACHE_VER = 'english-pwa-cache-v40';
-    const BUILD_TAG = 'v40';
+    const CACHE_VER = 'english-pwa-cache-v41';
+    const BUILD_TAG = 'v41';
 
     if (typeof window !== 'undefined' && 'caches' in window) {
       caches.keys().then(keys => {
@@ -3774,36 +3774,22 @@ class AppController {
           defRow.appendChild(posTag);
         }
 
-        if (sense.structure && showNumbers) {
-          const structTitle = document.createElement('span');
-          structTitle.className = 'text-xs font-extrabold text-slate-900 align-middle';
-          structTitle.textContent = sense.structure;
-          defRow.appendChild(structTitle);
-          block.appendChild(defRow);
+        const defText = document.createElement('span');
+        defText.className = 'text-xs font-bold text-slate-900 align-middle';
+        defText.textContent = sense.definition_vi || sense.definition_en;
+        defRow.appendChild(defText);
+        block.appendChild(defRow);
 
-          if (sense.definition_vi || sense.definition_en) {
-            const subDef = document.createElement('p');
-            subDef.className = 'text-[11px] text-slate-700 leading-relaxed';
-            subDef.textContent = sense.definition_vi || sense.definition_en;
-            block.appendChild(subDef);
-          }
-        } else {
-          const defText = document.createElement('span');
-          defText.className = 'text-xs font-bold text-slate-900 align-middle';
-          defText.textContent = sense.definition_vi || sense.definition_en;
-          defRow.appendChild(defText);
-          block.appendChild(defRow);
-
-          if (sense.structure) {
-            const structRow = document.createElement('p');
-            structRow.className = 'text-[11px] text-slate-600 leading-snug';
-            structRow.innerHTML = `<span class="sense-meta-label mr-1">CẤU TRÚC:</span> `;
-            const structVal = document.createElement('span');
-            structVal.className = 'font-semibold text-slate-700';
-            structVal.textContent = sense.structure;
-            structRow.appendChild(structVal);
-            block.appendChild(structRow);
-          }
+        if (sense.structure) {
+          const structRow = document.createElement('p');
+          structRow.className = 'text-[11px] text-slate-600 leading-snug';
+          const structLabel = (sense.pos === 'n' || sense.pos === 'adj') ? 'MẪU CÂU:' : 'CẤU TRÚC:';
+          structRow.innerHTML = `<span class="sense-meta-label mr-1">${structLabel}</span> `;
+          const structVal = document.createElement('span');
+          structVal.className = 'font-semibold text-mint';
+          structVal.textContent = sense.structure;
+          structRow.appendChild(structVal);
+          block.appendChild(structRow);
         }
 
         // VÍ DỤ: Vertical left bar + English (tap to speak) + Italic Vietnamese

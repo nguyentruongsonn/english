@@ -891,6 +891,74 @@ function extractUsagePattern(word = '', defEn = '', examples = []) {
   return '';
 }
 
+function inferStructureForSense(word = '', pos = '', examples = [], existingStructure = '') {
+  if (existingStructure && String(existingStructure).trim()) {
+    return String(existingStructure).trim();
+  }
+  const w = String(word || '').trim().toLowerCase();
+  if (!w) return '';
+  const escaped = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const exTexts = (Array.isArray(examples) ? examples : [])
+    .map(e => (typeof e === 'string' ? e : (e?.en || '')))
+    .filter(Boolean);
+
+  // 1. Try preposition / transitive extraction from examples first
+  const prepPattern = extractUsagePattern(w, '', exTexts);
+  if (prepPattern) return prepPattern;
+
+  const p = String(pos || '').toLowerCase();
+
+  // 2. Verb patterns: + to V / + V-ing / + something
+  if (p === 'v' || p === 'n/v') {
+    for (const ex of exTexts) {
+      if (new RegExp(`\\b${escaped}(?:s|es|ed|ing|d)?\\s+to\\s+[a-z]+`, 'i').test(ex)) {
+        return `${w} to do something`;
+      }
+      if (new RegExp(`\\b${escaped}(?:s|es|ed|ing|d)?\\s+[a-z]+ing\\b`, 'i').test(ex)) {
+        return `${w} + V-ing`;
+      }
+      if (new RegExp(`\\b${escaped}(?:s|es|ed|ing|d)?\\s+(?:the|a|an|his|her|my|their|our|your|this|that|it|them|him|her)\\b`, 'i').test(ex)) {
+        return `${w} + something / somebody`;
+      }
+    }
+    return `${w} + something`;
+  }
+
+  // 3. Adjective patterns: linking verb + adj (become insolvent), adj + noun (insolvent debtor)
+  if (p === 'adj') {
+    for (const ex of exTexts) {
+      const linkMatch = ex.match(new RegExp(`\\b(be|is|are|was|were|become|becoming|became|remain|seem|feel|grow|get|declare|declared)\\s+(?:very\\s+|quite\\s+|increasingly\\s+)?${escaped}\\b`, 'i'));
+      if (linkMatch) {
+        const verb = /^(is|are|was|were|be)$/i.test(linkMatch[1]) ? 'be' : linkMatch[1].toLowerCase().replace(/ing$/, 'e').replace(/^became$/, 'become');
+        return `${verb === 'be' ? 'be' : `be / ${verb}`} + ${w}`;
+      }
+      const adjNounMatch = ex.match(new RegExp(`\\b${escaped}\\s+([a-z]{3,})\\b`, 'i'));
+      if (adjNounMatch && !/^(and|or|but|that|which|when|while|with|for|from|into|than|then)$/i.test(adjNounMatch[1])) {
+        return `${w} + danh từ (${w} ${adjNounMatch[1].toLowerCase()})`;
+      }
+    }
+    return `be + ${w} / ${w} + danh từ`;
+  }
+
+  // 4. Noun patterns: verb + noun, adj + noun, a/the + noun
+  if (p === 'n') {
+    for (const ex of exTexts) {
+      const verbNounMatch = ex.match(new RegExp(`\\b(make|take|have|give|pay|face|sign|meet|reach|raise|file|submit|claim|provide|offer|cover|hold|keep|run|set|draw|issue)\\s+(?:a|an|the|any|some|full|new)?\\s*${escaped}s?\\b`, 'i'));
+      if (verbNounMatch) {
+        return `${verbNounMatch[1].toLowerCase()} + (a/the) ${w}`;
+      }
+    }
+    return `a / the ${w} (+ of something)`;
+  }
+
+  // 5. Adverb patterns
+  if (p === 'adv') {
+    return `Động từ + ${w} / ${w} + Tính từ`;
+  }
+
+  return '';
+}
+
 async function translateBatchEnToVi(texts = [], fetcher = globalThis.fetch) {
   const cleanList = texts.map(t => String(t || '').trim()).filter(Boolean);
   if (cleanList.length === 0) return {};
@@ -1315,7 +1383,7 @@ export const WordEnrichment = {
 
     const selfLower = String(wordObj.word).trim().toLowerCase();
 
-    // Layer 1: Static rich multi-sense dataset (data/word-details.json — 20ms first time, 0ms after)
+    // Layer 1: Static rich multi-sense dataset (data/details/<letter>.json — 20ms first time, 0ms after)
     const staticDetail = this.getStaticDetail(selfLower);
     if (staticDetail && Array.isArray(staticDetail.senses) && staticDetail.senses.length > 0) {
       return {
@@ -1325,7 +1393,7 @@ export const WordEnrichment = {
           pos: s.pos || '',
           definition_vi: s.definition_vi || '',
           definition_en: s.definition_en || '',
-          structure: s.pattern || s.structure || '',
+          structure: inferStructureForSense(selfLower, s.pos || formatPosShort(wordObj.part_of_speech), s.examples, s.pattern || s.structure || ''),
           examples: Array.isArray(s.examples) ? s.examples : []
         }))
       };
@@ -1347,13 +1415,14 @@ export const WordEnrichment = {
       const key = removeVietnameseTones(s.definition_vi || s.definition_en).slice(0, 60);
       if (key && seenDefKeys.has(key)) return;
       if (key) seenDefKeys.add(key);
+      const exList = Array.isArray(s.examples) ? s.examples.filter(e => e && e.en) : [];
       senses.push({
         level: s.level || '',
         pos: s.pos || '',
         definition_vi: s.definition_vi || '',
         definition_en: s.definition_en || '',
-        structure: s.structure || '',
-        examples: Array.isArray(s.examples) ? s.examples.filter(e => e && e.en) : []
+        structure: inferStructureForSense(selfLower, s.pos || formatPosShort(wordObj.part_of_speech), exList, s.pattern || s.structure || ''),
+        examples: exList
       });
     };
 
@@ -1405,19 +1474,38 @@ export const WordEnrichment = {
     if (wordObj.memory_tip && String(wordObj.memory_tip).trim()) {
       return String(wordObj.memory_tip).trim();
     }
+    const isGenericNote = (txt) => !txt ||
+      /Dữ liệu tra cứu Online|chỉnh sửa ghi chú|Từ vựng trọng tâm thường gặp|Thuộc bộ từ vựng chuẩn Oxford|Thuộc nhóm từ vựng|Từ vựng IELTS|Từ vựng TOEIC/i.test(txt);
+
     const staticDetail = this.getStaticDetail(wordObj.word);
-    if (staticDetail?.usage_tip) {
+    if (staticDetail?.usage_tip && !isGenericNote(staticDetail.usage_tip)) {
       return String(staticDetail.usage_tip).trim();
     }
     if (String(wordObj.topic_id || '').startsWith('grammar')) return '';
 
     const w = String(wordObj.word).trim();
+    const lower = w.toLowerCase();
     const pos = String(wordObj.part_of_speech || '').toLowerCase();
     const tips = [];
 
     const rawUsage = String(wordObj.usage_notes || '').trim();
-    if (rawUsage && !rawUsage.includes('Dữ liệu tra cứu Online') && !rawUsage.includes('chỉnh sửa ghi chú')) {
+    if (!isGenericNote(rawUsage)) {
       tips.push(rawUsage);
+    }
+
+    // Prefix / root clue if meaningful (e.g. in- + solvent -> không có khả năng thanh toán)
+    if (isSimpleEnglishWord(lower) && tips.length === 0) {
+      for (const { p, meaning } of PREFIX_TIPS) {
+        if (lower.startsWith(p) && lower.length - p.length >= 4) {
+          const rest = lower.slice(p.length);
+          const restLocal = this.wordMap.get(rest);
+          if (restLocal || p.length >= 3) {
+            const restVi = restLocal?.meaning_vi ? ` (${restLocal.meaning_vi})` : '';
+            tips.push(`Tiền tố "${p}-" (${meaning}) + "${rest}"${restVi}.`);
+            break;
+          }
+        }
+      }
     }
 
     if (pos.includes('noun') && pos.includes('verb')) {
