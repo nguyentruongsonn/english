@@ -126,8 +126,8 @@ class AppController {
   }
 
   registerServiceWorker() {
-    const CACHE_VER = 'english-pwa-cache-v31';
-    const BUILD_TAG = 'v31';
+    const CACHE_VER = 'english-pwa-cache-v32';
+    const BUILD_TAG = 'v32';
 
     if (typeof window !== 'undefined' && 'caches' in window) {
       caches.keys().then(keys => {
@@ -685,17 +685,12 @@ class AppController {
       const spanClass = !parentTopic && visibleTopics.length % 2 === 1 && idx === 0
         ? 'col-span-2 '
         : '';
-      const groupHighlightClass = topic.is_group
-        ? 'bg-slate-200/85 hover:bg-slate-200'
-        : 'bg-slate-100 hover:bg-slate-200/70';
-      card.className = `${spanClass}${groupHighlightClass} rounded-2xl p-3.5 shadow-xs active:scale-98 transition cursor-pointer flex flex-col justify-between`;
+      card.className = `${spanClass}surface-card-interactive rounded-2xl p-3.5 active:scale-98 cursor-pointer flex flex-col justify-between`;
 
       const badgeText = topic.is_group
         ? `${childTopics.length} phần • ${totalInTopic.toLocaleString('vi-VN')}`
         : `${totalInTopic}`;
-      const badgeClass = topic.is_group
-        ? 'bg-white shadow-xs text-slate-800'
-        : 'bg-white shadow-xs text-slate-700';
+      const badgeClass = 'bg-slate-100 text-slate-600';
 
       const categoryTag = topic.is_group
         ? (topic.id === 'oxford' ? 'OXFORD' : topic.id === 'grammar' ? 'NGỮ PHÁP' : topic.id === 'common' ? 'PHỔ THÔNG' : topic.id.toUpperCase())
@@ -704,20 +699,21 @@ class AppController {
       card.innerHTML = `
         <div class="space-y-1.5">
           <div class="flex items-center justify-between gap-1">
-            <span class="text-[10px] font-bold tracking-wide text-brand-600 uppercase">${categoryTag}</span>
-            <div class="flex items-center gap-1">
-              <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md ${badgeClass}">${badgeText}</span>
-            </div>
+            <span class="text-[10px] font-bold tracking-wide text-brand-600 uppercase flex items-center gap-1">
+              <span>${topic.icon || '📘'}</span>
+              <span>${categoryTag}</span>
+            </span>
+            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md ${badgeClass}">${badgeText}</span>
           </div>
-          <h4 class="text-xs font-bold text-slate-900 leading-snug">${topic.title_vi}</h4>
+          <h4 class="text-xs font-extrabold text-slate-900 leading-snug">${topic.title_vi}</h4>
           <p class="text-[10px] text-slate-400 line-clamp-1">${topic.title_en}</p>
         </div>
-        <div class="mt-3 pt-2 border-t border-slate-100/80">
-          <div class="flex items-center ${topic.is_group ? 'justify-end' : 'justify-between'} text-[10px] font-medium text-slate-500 mb-1">
-            ${topic.is_group ? '' : '<span>Tiến độ</span>'}
-            <span>${pct}%</span>
+        <div class="mt-3 pt-2 border-t border-slate-100">
+          <div class="flex items-center justify-between text-[10px] font-medium text-slate-400 mb-1">
+            <span>${topic.is_group ? 'Hoàn thành' : 'Tiến độ'}</span>
+            <span class="font-bold text-slate-600">${pct}%</span>
           </div>
-          <div class="w-full h-1 bg-slate-200/70 rounded-full overflow-hidden">
+          <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
             <div class="h-full bg-brand-600 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
           </div>
         </div>
@@ -1221,7 +1217,13 @@ class AppController {
       } catch (err) {}
     }
     const lockAudioBtn = document.getElementById('btn-daily-lockscreen-audio');
-    if (lockAudioBtn) lockAudioBtn.textContent = 'Màn hình khóa';
+    if (lockAudioBtn) {
+      lockAudioBtn.innerHTML = `
+        <p class="text-sm leading-none">📱</p>
+        <p class="text-[11px] font-bold text-white mt-1.5 leading-tight">Màn hình khóa</p>
+        <p class="text-[9px] text-brand-50 mt-0.5 leading-tight">Now Playing</p>
+      `;
+    }
     document.getElementById('daily-lockscreen-status')?.classList.add('hidden');
     this.closeLockScreenFullscreen();
   }
@@ -1261,7 +1263,13 @@ class AppController {
     this.dailyLockScreenPlaying = true;
 
     const lockAudioBtn = document.getElementById('btn-daily-lockscreen-audio');
-    if (lockAudioBtn) lockAudioBtn.textContent = 'Tắt màn hình khóa';
+    if (lockAudioBtn) {
+      lockAudioBtn.innerHTML = `
+        <p class="text-sm leading-none">⏹</p>
+        <p class="text-[11px] font-bold text-white mt-1.5 leading-tight">Đang phát</p>
+        <p class="text-[9px] text-brand-50 mt-0.5 leading-tight">Bấm để tắt</p>
+      `;
+    }
 
     const statusCard = document.getElementById('daily-lockscreen-status');
     statusCard?.classList.remove('hidden');
