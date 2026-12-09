@@ -1,0 +1,1084 @@
+{
+  "engage": {
+    "summary": "Từ \"engage\" được dùng phổ biến nhất qua 4 cấu trúc đi kèm giới từ và tân ngữ tùy thuộc vào đối tượng tác động.",
+    "usage_tip": "Phân biệt: \"engage in\" (+ hoạt động/V-ing) khác \"engage with\" (+ người/nội dung). Ở dạng bị động \"be engaged to\" nghĩa là đính hôn.",
+    "synonyms": [
+      { "word": "participate", "pos": "v", "meaning_vi": "tham gia" },
+      { "word": "involve", "pos": "v", "meaning_vi": "lôi cuốn, liên quan" },
+      { "word": "attract", "pos": "v", "meaning_vi": "thu hút" },
+      { "word": "hire", "pos": "v", "meaning_vi": "thuê, tuyển dụng" }
+    ],
+    "antonyms": [
+      { "word": "disengage", "pos": "v", "meaning_vi": "tách rời, rút lui" },
+      { "word": "ignore", "pos": "v", "meaning_vi": "phớt lờ" },
+      { "word": "bore", "pos": "v", "meaning_vi": "làm chán nản" }
+    ],
+    "word_family": [
+      { "word": "engagement", "pos": "n", "meaning_vi": "sự tham gia, sự tương tác, lễ đính hôn" },
+      { "word": "engaging", "pos": "adj", "meaning_vi": "cuốn hút, thú vị" },
+      { "word": "engaged", "pos": "adj", "meaning_vi": "đã đính hôn, đang bận" }
+    ],
+    "senses": [
+      {
+        "level": "B2",
+        "pos": "v",
+        "pattern": "engage in + Danh từ / V-ing",
+        "definition_vi": "Tham gia vào việc gì — dùng khi ai đó chủ động tham gia hoặc dấn thân vào một hoạt động, cuộc thảo luận hay sự kiện.",
+        "examples": [
+          { "en": "She likes to engage in volunteer work.", "vi": "Cô ấy thích tham gia công tác tình nguyện." },
+          { "en": "They engaged in a heated debate about climate policy.", "vi": "Họ đã tham gia vào một cuộc tranh luận nảy lửa về chính sách khí hậu." },
+          { "en": "Students are encouraged to engage in extracurricular activities.", "vi": "Sinh viên được khuyến khích tham gia các hoạt động ngoại khóa." }
+        ]
+      },
+      {
+        "level": "B2",
+        "pos": "v",
+        "pattern": "engage with + Người / Nội dung",
+        "definition_vi": "Tương tác, kết nối — thường dùng trong giao tiếp, kinh doanh, giảng dạy hoặc mạng xã hội (tương tác bài viết).",
+        "examples": [
+          { "en": "Teachers should engage with their students actively.", "vi": "Giáo viên nên tương tác, gắn kết tích cực với học sinh của mình." },
+          { "en": "Many users engaged with the post within minutes.", "vi": "Nhiều người dùng đã tương tác với bài đăng đó chỉ trong vài phút." },
+          { "en": "Brands use short videos to engage with younger audiences.", "vi": "Các thương hiệu dùng video ngắn để kết nối với khán giả trẻ." }
+        ]
+      },
+      {
+        "level": "B2",
+        "pos": "v",
+        "pattern": "engage + Tân ngữ (không cần giới từ)",
+        "definition_vi": "Thu hút sự chú ý của khán giả, hoặc thuê người/dịch vụ chuyên môn.",
+        "examples": [
+          { "en": "The speaker engaged the audience from the very first minute.", "vi": "Diễn giả đã thu hút khán giả ngay từ phút đầu tiên." },
+          { "en": "We decided to engage a financial advisor for the merger.", "vi": "Chúng tôi quyết định thuê một cố vấn tài chính cho thương vụ sáp nhập." }
+        ]
+      },
+      {
+        "level": "B1",
+        "pos": "adj",
+        "pattern": "be engaged to + Người",
+        "definition_vi": "Đính hôn với ai — dùng ở dạng bị động với tính từ \"engaged\".",
+        "examples": [
+          { "en": "He is engaged to my best friend.", "vi": "Anh ấy đã đính hôn với bạn thân của tôi." },
+          { "en": "They got engaged after three years of dating.", "vi": "Họ đã đính hôn sau ba năm hẹn hò." }
+        ]
+      }
+    ]
+  },
+  "cover": {
+    "summary": "Động từ \"cover\" là một trong những từ đa nghĩa nhất trong TOEIC & Oxford: che phủ, chi trả chi phí, bao gồm nội dung, đưa tin, làm thay ca và bảo hiểm.",
+    "usage_tip": "Chú ý giới từ đi kèm: \"cover sth with sth\" (phủ cái gì bằng cái gì), \"cover for sb\" (làm thay ai), \"be covered against/for\" (được bảo hiểm cho rủi ro nào).",
+    "synonyms": [
+      { "word": "protect", "pos": "v", "meaning_vi": "bảo vệ" },
+      { "word": "conceal", "pos": "v", "meaning_vi": "che giấu" },
+      { "word": "include", "pos": "v", "meaning_vi": "bao gồm" },
+      { "word": "shelter", "pos": "v", "meaning_vi": "che chở" },
+      { "word": "insure", "pos": "v", "meaning_vi": "bảo hiểm" }
+    ],
+    "antonyms": [
+      { "word": "uncover", "pos": "v", "meaning_vi": "mở ra, phát hiện" },
+      { "word": "reveal", "pos": "v", "meaning_vi": "tiết lộ" },
+      { "word": "expose", "pos": "v", "meaning_vi": "phơi bày" },
+      { "word": "exclude", "pos": "v", "meaning_vi": "loại trừ" }
+    ],
+    "word_family": [
+      { "word": "coverage", "pos": "n", "meaning_vi": "phạm vi bảo hiểm, độ phủ sóng, việc đưa tin" },
+      { "word": "covering", "pos": "n", "meaning_vi": "lớp phủ, vỏ bọc" },
+      { "word": "uncover", "pos": "v", "meaning_vi": "khám phá ra, lật mở" },
+      { "word": "discover", "pos": "v", "meaning_vi": "phát hiện" }
+    ],
+    "senses": [
+      {
+        "level": "A2",
+        "pos": "v",
+        "pattern": "cover something with something",
+        "definition_vi": "Đặt cái gì đó lên trên hoặc phía trước cái gì đó để che giấu, bảo vệ hoặc trang trí nó.",
+        "examples": [
+          { "en": "Cover the chicken loosely with foil.", "vi": "Che gà bằng giấy bạc một cách lỏng lẻo." },
+          { "en": "She covered her face with her hands.", "vi": "Cô ấy che mặt bằng hai tay." },
+          { "en": "He laughed to cover (= hide) his nervousness.", "vi": "Anh ấy cười để che giấu sự lo lắng của mình." }
+        ]
+      },
+      {
+        "level": "A2",
+        "pos": "v",
+        "pattern": "cover something",
+        "definition_vi": "Nằm hoặc trải rộng trên bề mặt, bao phủ một diện tích hoặc quãng đường.",
+        "examples": [
+          { "en": "Snow covered the ground overnight.", "vi": "Tuyết phủ đầy mặt đất chỉ sau một đêm." },
+          { "en": "Much of the country is covered by forest.", "vi": "Phần lớn đất nước được bao phủ bởi rừng." },
+          { "en": "The reserve covers an area of some 1,140 square kilometres.", "vi": "Khu bảo tồn có diện tích khoảng 1.140 km vuông." }
+        ]
+      },
+      {
+        "level": "B1",
+        "pos": "v",
+        "pattern": "cover a topic / material / event",
+        "definition_vi": "Bao gồm, đề cập tới một nội dung (trong khóa học/báo cáo) hoặc đưa tin báo chí về sự kiện.",
+        "examples": [
+          { "en": "The course covers all aspects of business and law.", "vi": "Khóa học bao gồm mọi khía cạnh của kinh doanh và pháp luật." },
+          { "en": "She's covering the party's annual conference for the BBC.", "vi": "Cô ấy đang đưa tin về hội nghị thường niên của đảng cho đài BBC." }
+        ]
+      },
+      {
+        "level": "B2",
+        "pos": "v",
+        "pattern": "cover costs / expenses",
+        "definition_vi": "Đủ tiền để chi trả, trang trải các khoản chi phí hoặc hóa đơn.",
+        "examples": [
+          { "en": "The company will cover all your travel expenses.", "vi": "Công ty sẽ chi trả toàn bộ chi phí đi lại của bạn." },
+          { "en": "$100 should cover the cost of the repairs.", "vi": "100 đô la hẳn là đủ trang trải chi phí sửa chữa." }
+        ]
+      },
+      {
+        "level": "B2",
+        "pos": "v",
+        "pattern": "cover somebody/something (against/for something)",
+        "definition_vi": "Bảo hiểm cho ai/cái gì trước rủi ro mất mát, hư hỏng hoặc tai nạn (rất hay gặp trong TOEIC Warranties).",
+        "examples": [
+          { "en": "Are you fully covered against fire and theft?", "vi": "Bạn có được bảo hiểm đầy đủ trước hỏa hoạn và trộm cắp không?" },
+          { "en": "The warranty covers parts and labour for two years.", "vi": "Chế độ bảo hành bao gồm linh kiện và nhân công trong hai năm." }
+        ]
+      },
+      {
+        "level": "B2",
+        "pos": "v",
+        "pattern": "cover for somebody",
+        "definition_vi": "Làm thay công việc hoặc trực ca hộ ai đó khi họ vắng mặt.",
+        "examples": [
+          { "en": "Can you cover for me while I'm at lunch?", "vi": "Bạn có thể trực thay tôi lúc tôi đi ăn trưa không?" },
+          { "en": "I'm covering the morning shift tomorrow.", "vi": "Ngày mai tôi sẽ làm thay ca sáng." }
+        ]
+      }
+    ]
+  },
+  "consider": {
+    "summary": "Động từ \"consider\" thay đổi cấu trúc theo sắc thái: cân nhắc làm gì (consider + V-ing) vs coi ai/cái gì là (consider + sb/sth + adj/noun).",
+    "usage_tip": "Lỗi kinh điển: KHÔNG dùng \"consider to do\" — sau consider luôn là V-ing (consider buying). Khi dịch \"coi là\", dùng \"consider + O + (to be) + N/Adj\".",
+    "synonyms": [
+      { "word": "contemplate", "pos": "v", "meaning_vi": "suy ngẫm, dự tính" },
+      { "word": "evaluate", "pos": "v", "meaning_vi": "đánh giá" },
+      { "word": "regard", "pos": "v", "meaning_vi": "coi như, xem như" },
+      { "word": "ponder", "pos": "v", "meaning_vi": "cân nhắc kỹ" }
+    ],
+    "antonyms": [
+      { "word": "ignore", "pos": "v", "meaning_vi": "phớt lờ" },
+      { "word": "disregard", "pos": "v", "meaning_vi": "bỏ qua, coi nhẹ" },
+      { "word": "neglect", "pos": "v", "meaning_vi": "sao nhãng" }
+    ],
+    "word_family": [
+      { "word": "consideration", "pos": "n", "meaning_vi": "sự cân nhắc, sự quan tâm" },
+      { "word": "considerable", "pos": "adj", "meaning_vi": "đáng kể, to lớn" },
+      { "word": "considerate", "pos": "adj", "meaning_vi": "chu đáo, biết nghĩ cho người khác" },
+      { "word": "considerably", "pos": "adv", "meaning_vi": "một cách đáng kể" }
+    ],
+    "senses": [
+      {
+        "level": "A2",
+        "pos": "v",
+        "pattern": "consider something / consider doing something",
+        "definition_vi": "Suy nghĩ về điều gì đó một cách cẩn thận, đặc biệt là để đưa ra quyết định.",
+        "examples": [
+          { "en": "We are considering buying a new car.", "vi": "Chúng tôi đang cân nhắc việc mua một chiếc xe mới." },
+          { "en": "Please consider all the options before signing the contract.", "vi": "Vui lòng cân nhắc mọi lựa chọn trước khi ký hợp đồng." },
+          { "en": "a carefully considered response", "vi": "một phản hồi được cân nhắc cẩn thận" }
+        ]
+      },
+      {
+        "level": "B1",
+        "pos": "v",
+        "pattern": "consider somebody/something + noun / adjective",
+        "definition_vi": "Coi, xem ai đó hoặc điều gì đó theo một cách cụ thể.",
+        "examples": [
+          { "en": "He considers himself an expert on the subject.", "vi": "Anh ấy tự coi mình là một chuyên gia về chủ đề này." },
+          { "en": "We consider this matter extremely urgent.", "vi": "Chúng tôi xem vấn đề này là cực kỳ khẩn cấp." },
+          { "en": "She is widely considered to be the best candidate.", "vi": "Cô ấy được rộng rãi công nhận là ứng viên xuất sắc nhất." }
+        ]
+      },
+      {
+        "level": "B1",
+        "pos": "v",
+        "pattern": "consider somebody/something",
+        "definition_vi": "Nghĩ đến cảm xúc, hoàn cảnh của người khác và để điều đó ảnh hưởng đến quyết định của mình.",
+        "examples": [
+          { "en": "You have to consider other people's feelings too.", "vi": "Bạn cũng phải nghĩ đến cảm xúc của người khác nữa." },
+          { "en": "Take time to consider the impact on local residents.", "vi": "Hãy dành thời gian xem xét tác động đối với cư dân địa phương." }
+        ]
+      }
+    ]
+  },
+  "characteristic": {
+    "summary": "Từ \"characteristic\" vừa là danh từ (đặc điểm, nét đặc trưng) vừa là tính từ (điển hình, đặc trưng cho).",
+    "usage_tip": "Khi dùng làm tính từ, \"characteristic\" luôn đi với giới từ \"of\": be characteristic of sth/sb (đặc trưng cho cái gì/ai).",
+    "synonyms": [
+      { "word": "feature", "pos": "n", "meaning_vi": "đặc điểm, tính năng" },
+      { "word": "trait", "pos": "n", "meaning_vi": "nét tính cách, đặc điểm" },
+      { "word": "attribute", "pos": "n", "meaning_vi": "thuộc tính" },
+      { "word": "typical", "pos": "adj", "meaning_vi": "điển hình" }
+    ],
+    "antonyms": [
+      { "word": "uncharacteristic", "pos": "adj", "meaning_vi": "không điển hình, khác thường" },
+      { "word": "defect", "pos": "n", "meaning_vi": "khiếm khuyết" },
+      { "word": "flaw", "pos": "n", "meaning_vi": "lỗi, thiếu sót" }
+    ],
+    "word_family": [
+      { "word": "character", "pos": "n", "meaning_vi": "tính cách, nhân vật" },
+      { "word": "characterize", "pos": "v", "meaning_vi": "mô tả đặc điểm, tiêu biểu cho" },
+      { "word": "characteristically", "pos": "adv", "meaning_vi": "một cách điển hình" }
+    ],
+    "senses": [
+      {
+        "level": "B2",
+        "pos": "n",
+        "pattern": "defining characteristic / key characteristic of something",
+        "definition_vi": "Một đặc điểm hoặc phẩm chất điển hình mà một vật/người nào đó có.",
+        "examples": [
+          { "en": "All human languages share some common characteristics.", "vi": "Tất cả các ngôn ngữ của loài người đều có chung một số đặc điểm chung." },
+          { "en": "genetic characteristics", "vi": "những đặc điểm di truyền" },
+          { "en": "a defining characteristic of contemporary culture", "vi": "một đặc điểm nổi bật của văn hóa đương đại" }
+        ]
+      },
+      {
+        "level": "B2",
+        "pos": "adj",
+        "pattern": "characteristic of something/somebody",
+        "definition_vi": "Rất điển hình, mang nét riêng dễ nhận ra của một người, thương hiệu hay sự vật.",
+        "examples": [
+          { "en": "She spoke with characteristic enthusiasm.", "vi": "Cô ấy nói chuyện với sự nhiệt huyết đặc trưng của mình." },
+          { "en": "The pot has features characteristic of the brand.", "vi": "Chiếc nồi có những nét đặc trưng của thương hiệu đó." }
+        ]
+      }
+    ]
+  },
+  "consequence": {
+    "summary": "Danh từ \"consequence\" thường chỉ hậu quả (hay mang sắc thái tiêu cực) và xuất hiện dày đặc trong cụm nối nguyên nhân – kết quả.",
+    "usage_tip": "Học thuộc 3 cụm nối ăn điểm IELTS/TOEIC: \"as a consequence (of)\" = do hậu quả của; \"in consequence\" = kết quả là; \"face/suffer the consequences\" = gánh chịu hậu quả.",
+    "synonyms": [
+      { "word": "result", "pos": "n", "meaning_vi": "kết quả" },
+      { "word": "outcome", "pos": "n", "meaning_vi": "kết quả cuối cùng" },
+      { "word": "effect", "pos": "n", "meaning_vi": "tác động, ảnh hưởng" },
+      { "word": "aftermath", "pos": "n", "meaning_vi": "hệ lụy sau sự cố" }
+    ],
+    "antonyms": [
+      { "word": "cause", "pos": "n", "meaning_vi": "nguyên nhân" },
+      { "word": "origin", "pos": "n", "meaning_vi": "nguồn gốc" },
+      { "word": "source", "pos": "n", "meaning_vi": "nguồn căn" }
+    ],
+    "word_family": [
+      { "word": "consequent", "pos": "adj", "meaning_vi": "xảy ra như hệ quả" },
+      { "word": "consequently", "pos": "adv", "meaning_vi": "do đó, vì vậy" }
+    ],
+    "senses": [
+      {
+        "level": "B1",
+        "pos": "n",
+        "pattern": "as a consequence of something / face the consequences",
+        "definition_vi": "Kết quả hoặc hậu quả của một hành động hay sự kiện trước đó (thường là điều không mong muốn).",
+        "examples": [
+          { "en": "As a consequence of the delay, we missed the connecting flight.", "vi": "Do hậu quả của sự chậm trễ, chúng tôi đã lỡ chuyến bay nối tiếp." },
+          { "en": "You must be prepared to face the consequences of your decision.", "vi": "Bạn phải sẵn sàng đối mặt với hậu quả từ quyết định của mình." },
+          { "en": "Ignoring safety rules can have fatal consequences.", "vi": "Phớt lờ quy tắc an toàn có thể gây ra hậu quả chết người." }
+        ]
+      },
+      {
+        "level": "C1",
+        "pos": "n",
+        "pattern": "of little / no consequence",
+        "definition_vi": "Tầm quan trọng (thường dùng trong cụm phủ định \"không quan trọng mấy\").",
+        "examples": [
+          { "en": "Whether it rains or not is of no consequence to me.", "vi": "Trời có mưa hay không cũng chẳng quan trọng gì với tôi." }
+        ]
+      }
+    ]
+  },
+  "guide": {
+    "summary": "Từ \"guide\" vừa là danh từ (người hướng dẫn, sách cẩm nang, kim chỉ nam) vừa là động từ (dẫn đường, chỉ dẫn).",
+    "usage_tip": "Chú ý giới từ: \"a guide to + chủ đề/địa điểm\" (cẩm nang về...), \"a guide for + đối tượng người đọc\" (hướng dẫn dành cho...).",
+    "synonyms": [
+      { "word": "mentor", "pos": "n", "meaning_vi": "người cố vấn" },
+      { "word": "manual", "pos": "n", "meaning_vi": "sách hướng dẫn" },
+      { "word": "lead", "pos": "v", "meaning_vi": "dẫn dắt" },
+      { "word": "direct", "pos": "v", "meaning_vi": "chỉ hướng" }
+    ],
+    "antonyms": [
+      { "word": "mislead", "pos": "v", "meaning_vi": "dẫn sai hướng" },
+      { "word": "follow", "pos": "v", "meaning_vi": "đi theo" }
+    ],
+    "word_family": [
+      { "word": "guidance", "pos": "n", "meaning_vi": "sự hướng dẫn, sự chỉ bảo" },
+      { "word": "guideline", "pos": "n", "meaning_vi": "nguyên tắc chỉ đạo, hướng dẫn" },
+      { "word": "guided", "pos": "adj", "meaning_vi": "có người hướng dẫn (guided tour)" }
+    ],
+    "senses": [
+      {
+        "level": "A2",
+        "pos": "n",
+        "pattern": "tour guide / local guide",
+        "definition_vi": "Một người chỉ đường cho người khác, đặc biệt là hướng dẫn viên du lịch dẫn khách tham quan.",
+        "examples": [
+          { "en": "Our tour guide showed us around the old town.", "vi": "Hướng dẫn viên du lịch của chúng tôi đã dẫn chúng tôi đi tham quan khu phố cổ." },
+          { "en": "We hired a local guide to get us across the mountains.", "vi": "Chúng tôi đã thuê một người hướng dẫn địa phương để đưa chúng tôi qua núi." }
+        ]
+      },
+      {
+        "level": "A2",
+        "pos": "n",
+        "pattern": "a guide to something / guide for somebody",
+        "definition_vi": "Một cuốn sách, tạp chí, ứng dụng cung cấp thông tin, trợ giúp hoặc hướng dẫn từng bước.",
+        "examples": [
+          { "en": "Let's have a look at the TV guide and see what's on.", "vi": "Hãy xem lịch chương trình TV và xem có gì phát sóng." },
+          { "en": "a step-by-step guide to creating your own website", "vi": "hướng dẫn từng bước để tạo trang web của riêng bạn" },
+          { "en": "an essential guide for every new parent", "vi": "một cẩm nang cần thiết cho mọi bậc cha mẹ mới" }
+        ]
+      },
+      {
+        "level": "B2",
+        "pos": "n",
+        "pattern": "as a rough guide / spiritual guide",
+        "definition_vi": "Người khuyên bạn cách sống, hoặc tiêu chí giúp ước chừng / đưa ra quyết định.",
+        "examples": [
+          { "en": "As a rough guide, allow half a cup of rice per person.", "vi": "Để ước chừng, hãy tính nửa cốc gạo cho mỗi người." },
+          { "en": "His elder sister had been his guide, counsellor and friend.", "vi": "Chị gái anh ấy là người hướng dẫn, cố vấn và người bạn của anh ấy." }
+        ]
+      }
+    ]
+  },
+  "apply": {
+    "summary": "Động từ \"apply\" đổi nghĩa hoàn toàn theo giới từ đi kèm: \"apply for\" (nộp đơn xin), \"apply to\" (áp dụng cho / nộp vào), và \"apply + N\" (thoa/ứng dụng).",
+    "usage_tip": "Nhớ nhanh: apply FOR + thứ muốn nhận (job, visa, scholarship) | apply TO + nơi nhận đơn hoặc đối tượng bị áp dụng quy định.",
+    "synonyms": [
+      { "word": "request", "pos": "v", "meaning_vi": "yêu cầu, xin" },
+      { "word": "implement", "pos": "v", "meaning_vi": "triển khai, áp dụng" },
+      { "word": "utilize", "pos": "v", "meaning_vi": "sử dụng, vận dụng" }
+    ],
+    "antonyms": [
+      { "word": "withdraw", "pos": "v", "meaning_vi": "rút đơn, rút lui" },
+      { "word": "exempt", "pos": "v", "meaning_vi": "miễn trừ" }
+    ],
+    "word_family": [
+      { "word": "application", "pos": "n", "meaning_vi": "đơn xin việc, ứng dụng" },
+      { "word": "applicant", "pos": "n", "meaning_vi": "ứng viên, người nộp đơn" },
+      { "word": "applicable", "pos": "adj", "meaning_vi": "có thể áp dụng được" }
+    ],
+    "senses": [
+      {
+        "level": "A2",
+        "pos": "v",
+        "pattern": "apply for + công việc / học bổng / visa",
+        "definition_vi": "Nộp đơn chính thức để xin việc làm, học bổng, khoản vay hoặc giấy phép.",
+        "examples": [
+          { "en": "Over 200 candidates applied for the marketing position.", "vi": "Hơn 200 ứng viên đã nộp đơn ứng tuyển vào vị trí marketing." },
+          { "en": "She is applying for a scholarship to study abroad.", "vi": "Cô ấy đang nộp đơn xin học bổng đi du học." }
+        ]
+      },
+      {
+        "level": "B1",
+        "pos": "v",
+        "pattern": "apply to + đối tượng / tổ chức",
+        "definition_vi": "Có hiệu lực/áp dụng cho ai hay trường hợp nào, hoặc nộp hồ sơ vào một trường/công ty.",
+        "examples": [
+          { "en": "This discount only applies to orders over $50.", "vi": "Mức giảm giá này chỉ áp dụng cho đơn hàng trên 50 đô." },
+          { "en": "He applied to three universities in Canada.", "vi": "Anh ấy đã nộp đơn vào ba trường đại học ở Canada." }
+        ]
+      },
+      {
+        "level": "B1",
+        "pos": "v",
+        "pattern": "apply something (to something)",
+        "definition_vi": "Thoa/bôi lên bề mặt (kem, sơn) hoặc vận dụng phương pháp, kiến thức vào thực tế.",
+        "examples": [
+          { "en": "Apply the cream evenly to your skin.", "vi": "Thoa đều kem lên da của bạn." },
+          { "en": "We need to apply AI technology to improve customer service.", "vi": "Chúng ta cần ứng dụng công nghệ AI để cải thiện dịch vụ khách hàng." }
+        ]
+      }
+    ]
+  },
+  "address": {
+    "summary": "Ngoài nghĩa danh từ \"địa chỉ\" (A1), trong TOEIC/IELTS động từ \"address\" cực kỳ hay gặp với nghĩa giải quyết vấn đề hoặc phát biểu.",
+    "usage_tip": "Khi gặp \"address an issue/concern/problem\" trong bài đọc, dịch ngay là \"giải quyết / xử lý vấn đề\" chứ không phải \"địa chỉ\"!",
+    "synonyms": [
+      { "word": "tackle", "pos": "v", "meaning_vi": "xử lý, giải quyết" },
+      { "word": "resolve", "pos": "v", "meaning_vi": "giải quyết dứt điểm" },
+      { "word": "location", "pos": "n", "meaning_vi": "địa điểm" }
+    ],
+    "antonyms": [
+      { "word": "ignore", "pos": "v", "meaning_vi": "làm ngơ" },
+      { "word": "avoid", "pos": "v", "meaning_vi": "né tránh" }
+    ],
+    "word_family": [
+      { "word": "addressee", "pos": "n", "meaning_vi": "người nhận thư" }
+    ],
+    "senses": [
+      {
+        "level": "A1",
+        "pos": "n",
+        "pattern": "home address / email address / shipping address",
+        "definition_vi": "Địa chỉ nhà, cơ quan hoặc địa chỉ email liên lạc.",
+        "examples": [
+          { "en": "Please confirm your shipping address before checkout.", "vi": "Vui lòng xác nhận địa chỉ giao hàng trước khi thanh toán." }
+        ]
+      },
+      {
+        "level": "B2",
+        "pos": "v",
+        "pattern": "address a problem / an issue / concerns",
+        "definition_vi": "Giải quyết, xử lý trực tiếp một vấn đề hoặc mối quan ngại (văn phong trang trọng).",
+        "examples": [
+          { "en": "The committee met to address the budget deficit.", "vi": "Ủy ban đã họp để giải quyết tình trạng thâm hụt ngân sách." },
+          { "en": "We must address customer complaints promptly.", "vi": "Chúng ta phải xử lý khiếu nại của khách hàng kịp thời." }
+        ]
+      },
+      {
+        "level": "B2",
+        "pos": "v",
+        "pattern": "address an audience / a meeting / somebody as...",
+        "definition_vi": "Phát biểu trang trọng trước đám đông hoặc gọi/xưng hô với ai.",
+        "examples": [
+          { "en": "The CEO addressed over 500 employees at the summit.", "vi": "Giám đốc điều hành đã phát biểu trước hơn 500 nhân viên tại hội nghị." },
+          { "en": "How should I address the professor in my email?", "vi": "Tôi nên xưng hô với giáo sư như thế nào trong email?" }
+        ]
+      }
+    ]
+  },
+  "charge": {
+    "summary": "Từ \"charge\" có 4 trường hợp dùng phổ biến nhất: tính phí, sạc pin, phụ trách (in charge of) và buộc tội.",
+    "usage_tip": "Phân biệt: \"free of charge\" (miễn phí) | \"be in charge of + N/V-ing\" (phụ trách việc gì) | \"take charge of\" (đứng ra đảm nhận).",
+    "synonyms": [
+      { "word": "fee", "pos": "n", "meaning_vi": "phí dịch vụ" },
+      { "word": "bill", "pos": "v", "meaning_vi": "tính tiền, xuất hóa đơn" },
+      { "word": "accuse", "pos": "v", "meaning_vi": "buộc tội" }
+    ],
+    "antonyms": [
+      { "word": "refund", "pos": "v", "meaning_vi": "hoàn tiền" },
+      { "word": "acquit", "pos": "v", "meaning_vi": "tuyên trắng án" }
+    ],
+    "word_family": [
+      { "word": "charger", "pos": "n", "meaning_vi": "cục sạc" },
+      { "word": "recharge", "pos": "v", "meaning_vi": "sạc lại, nạp lại năng lượng" },
+      { "word": "rechargeable", "pos": "adj", "meaning_vi": "có thể sạc lại được" }
+    ],
+    "senses": [
+      {
+        "level": "B1",
+        "pos": "v",
+        "pattern": "charge (somebody) + số tiền + for something",
+        "definition_vi": "Tính phí, yêu cầu trả tiền cho một dịch vụ hoặc hàng hóa.",
+        "examples": [
+          { "en": "The restaurant charges a 10% service fee.", "vi": "Nhà hàng tính 10% phí dịch vụ." },
+          { "en": "Delivery is completely free of charge.", "vi": "Giao hàng hoàn toàn miễn phí." }
+        ]
+      },
+      {
+        "level": "A2",
+        "pos": "v",
+        "pattern": "charge a phone / battery",
+        "definition_vi": "Sạc điện cho điện thoại, máy tính bảng hoặc pin.",
+        "examples": [
+          { "en": "I forgot to charge my phone last night.", "vi": "Tối qua tôi quên sạc điện thoại." }
+        ]
+      },
+      {
+        "level": "B1",
+        "pos": "n",
+        "pattern": "be in charge of + N / V-ing",
+        "definition_vi": "Chịu trách nhiệm quản lý, phụ trách một bộ phận hay công việc.",
+        "examples": [
+          { "en": "Who is in charge of organizing the conference?", "vi": "Ai là người phụ trách tổ chức hội nghị?" }
+        ]
+      },
+      {
+        "level": "B2",
+        "pos": "v",
+        "pattern": "charge somebody with something",
+        "definition_vi": "Buộc tội, truy tố chính thức ai đó trước pháp luật.",
+        "examples": [
+          { "en": "Two suspects were charged with tax fraud.", "vi": "Hai nghi phạm đã bị buộc tội gian lận thuế." }
+        ]
+      }
+    ]
+  },
+  "commit": {
+    "summary": "Động từ \"commit\" vừa dùng cho hành vi tiêu cực (phạm tội, mắc lỗi) vừa dùng cho ý nghĩa tích cực (cam kết gắn bó lâu dài).",
+    "usage_tip": "Rất dễ sai ngữ pháp: trong \"commit to\", từ \"to\" là GIỚI TỪ nên theo sau bắt buộc là V-ing hoặc Danh từ (commit to improving, KHÔNG dùng commit to improve).",
+    "synonyms": [
+      { "word": "dedicate", "pos": "v", "meaning_vi": "cống hiến, tận tâm" },
+      { "word": "pledge", "pos": "v", "meaning_vi": "cam kết, hứa" },
+      { "word": "perpetrate", "pos": "v", "meaning_vi": "gây ra (tội ác)" }
+    ],
+    "antonyms": [
+      { "word": "hesitate", "pos": "v", "meaning_vi": "do dự" },
+      { "word": "abandon", "pos": "v", "meaning_vi": "từ bỏ" }
+    ],
+    "word_family": [
+      { "word": "commitment", "pos": "n", "meaning_vi": "sự cam kết, sự tận tụy" },
+      { "word": "committed", "pos": "adj", "meaning_vi": "tận tâm, cam kết mạnh mẽ" }
+    ],
+    "senses": [
+      {
+        "level": "B2",
+        "pos": "v",
+        "pattern": "commit (yourself) to + N / V-ing",
+        "definition_vi": "Cam kết chắc chắn, cống hiến thời gian hoặc nguồn lực cho một mục tiêu.",
+        "examples": [
+          { "en": "The company committed to reducing plastic waste by 50%.", "vi": "Công ty đã cam kết giảm 50% rác thải nhựa." },
+          { "en": "We are fully committed to customer satisfaction.", "vi": "Chúng tôi hoàn toàn cam kết mang lại sự hài lòng cho khách hàng." }
+        ]
+      },
+      {
+        "level": "B1",
+        "pos": "v",
+        "pattern": "commit a crime / fraud / an error",
+        "definition_vi": "Phạm tội hoặc mắc phải một sai lầm nghiêm trọng.",
+        "examples": [
+          { "en": "He admitted committing several financial errors.", "vi": "Ông ấy thừa nhận đã mắc một vài sai sót tài chính." }
+        ]
+      }
+    ]
+  },
+  "deal": {
+    "summary": "Từ \"deal\" cực kỳ phổ biến trong cả giao tiếp lẫn công sở với 3 cấu trúc: \"deal with\" (xử lý), \"make a deal\" (thỏa thuận), và \"a great deal of\" (rất nhiều).",
+    "usage_tip": "\"a great deal of\" CHỈ đi với danh từ không đếm được (time, money, effort), không dùng với danh từ đếm được số nhiều.",
+    "synonyms": [
+      { "word": "handle", "pos": "v", "meaning_vi": "xử lý, xoay xở" },
+      { "word": "agreement", "pos": "n", "meaning_vi": "thỏa thuận" },
+      { "word": "bargain", "pos": "n", "meaning_vi": "món hời" }
+    ],
+    "antonyms": [
+      { "word": "neglect", "pos": "v", "meaning_vi": "bỏ mặc" },
+      { "word": "dispute", "pos": "n", "meaning_vi": "tranh chấp" }
+    ],
+    "word_family": [
+      { "word": "dealer", "pos": "n", "meaning_vi": "đại lý, người buôn bán" },
+      { "word": "dealership", "pos": "n", "meaning_vi": "đại lý ủy quyền (ô tô)" }
+    ],
+    "senses": [
+      {
+        "level": "B1",
+        "pos": "v",
+        "pattern": "deal with + vấn đề / khách hàng",
+        "definition_vi": "Giải quyết, xử lý một tình huống hoặc làm việc với đối tác/khách hàng.",
+        "examples": [
+          { "en": "Our support team deals with hundreds of inquiries daily.", "vi": "Đội hỗ trợ của chúng tôi xử lý hàng trăm yêu cầu mỗi ngày." },
+          { "en": "She knows how to deal with difficult situations calmly.", "vi": "Cô ấy biết cách xử lý các tình huống khó khăn một cách bình tĩnh." }
+        ]
+      },
+      {
+        "level": "B1",
+        "pos": "n",
+        "pattern": "close a deal / sign a deal / a good deal",
+        "definition_vi": "Thương vụ, thỏa thuận kinh doanh hoặc một mức giá hời.",
+        "examples": [
+          { "en": "They finally closed a $2 million deal with the supplier.", "vi": "Cuối cùng họ đã chốt được thương vụ trị giá 2 triệu đô với nhà cung cấp." },
+          { "en": "I got a great deal on this laptop during the sale.", "vi": "Tôi mua được chiếc laptop này với giá cực hời trong đợt giảm giá." }
+        ]
+      },
+      {
+        "level": "B1",
+        "pos": "n",
+        "pattern": "a great deal of + Danh từ không đếm được",
+        "definition_vi": "Một lượng rất lớn (thời gian, tiền bạc, kinh nghiệm...).",
+        "examples": [
+          { "en": "Building a strong brand takes a great deal of effort.", "vi": "Xây dựng một thương hiệu mạnh đòi hỏi rất nhiều nỗ lực." }
+        ]
+      }
+    ]
+  },
+  "issue": {
+    "summary": "Từ \"issue\" có 3 nghĩa chủ chốt trong bài thi TOEIC & IELTS: vấn đề quan trọng (n), số báo/tạp chí (n), và ban hành/cấp phát chính thức (v).",
+    "usage_tip": "Phân biệt: \"issue\" (vấn đề cần thảo luận/giải quyết, trung tính) lịch sự hơn \"problem\" trong email công việc.",
+    "synonyms": [
+      { "word": "matter", "pos": "n", "meaning_vi": "vấn đề, sự việc" },
+      { "word": "problem", "pos": "n", "meaning_vi": "vấn đề khó khăn" },
+      { "word": "release", "pos": "v", "meaning_vi": "phát hành, công bố" },
+      { "word": "publish", "pos": "v", "meaning_vi": "xuất bản" }
+    ],
+    "antonyms": [
+      { "word": "solution", "pos": "n", "meaning_vi": "giải pháp" },
+      { "word": "revoke", "pos": "v", "meaning_vi": "thu hồi, hủy bỏ" }
+    ],
+    "word_family": [
+      { "word": "issuance", "pos": "n", "meaning_vi": "sự phát hành, sự cấp phát" },
+      { "word": "issuer", "pos": "n", "meaning_vi": "đơn vị phát hành (thẻ/cổ phiếu)" }
+    ],
+    "senses": [
+      {
+        "level": "B1",
+        "pos": "n",
+        "pattern": "raise an issue / address an issue / key issue",
+        "definition_vi": "Một vấn đề quan trọng đang được thảo luận hoặc cần giải quyết.",
+        "examples": [
+          { "en": "Data security is a critical issue for online banks.", "vi": "Bảo mật dữ liệu là một vấn đề then chốt đối với ngân hàng trực tuyến." },
+          { "en": "Several staff members raised the issue of flexible working hours.", "vi": "Một vài nhân viên đã nêu ra vấn đề về giờ làm việc linh hoạt." }
+        ]
+      },
+      {
+        "level": "B2",
+        "pos": "v",
+        "pattern": "issue + giấy phép / thẻ / hóa đơn / cảnh báo",
+        "definition_vi": "Cấp phát, ban hành chính thức một văn bản, thẻ, vé hoặc thông báo.",
+        "examples": [
+          { "en": "The bank will issue a replacement card within five business days.", "vi": "Ngân hàng sẽ cấp thẻ thay thế trong vòng năm ngày làm việc." },
+          { "en": "The airline issued a full refund to affected passengers.", "vi": "Hãng hàng không đã hoàn tiền đầy đủ cho hành khách bị ảnh hưởng." }
+        ]
+      },
+      {
+        "level": "B1",
+        "pos": "n",
+        "pattern": "latest issue / March issue",
+        "definition_vi": "Số phát hành định kỳ của tạp chí hoặc báo.",
+        "examples": [
+          { "en": "Her interview appears in the latest issue of Vogue.", "vi": "Bài phỏng vấn của cô ấy xuất hiện trên số mới nhất của tạp chí Vogue." }
+        ]
+      }
+    ]
+  },
+  "account": {
+    "summary": "Từ \"account\" không chỉ là \"tài khoản\" mà còn xuất hiện rất nhiều trong IELTS Writing với cụm \"account for\" (chiếm tỉ lệ / giải thích cho) và \"take into account\" (cân nhắc).",
+    "usage_tip": "3 cụm vàng hay thi nhất: \"account for + %\" (chiếm bao nhiêu %), \"take sth into account\" (tính đến yếu tố gì), \"on account of\" (= because of).",
+    "synonyms": [
+      { "word": "report", "pos": "n", "meaning_vi": "bản tường thuật" },
+      { "word": "explain", "pos": "v", "meaning_vi": "giải thích" },
+      { "word": "constitute", "pos": "v", "meaning_vi": "chiếm, cấu thành" }
+    ],
+    "antonyms": [],
+    "word_family": [
+      { "word": "accountant", "pos": "n", "meaning_vi": "kế toán viên" },
+      { "word": "accounting", "pos": "n", "meaning_vi": "ngành kế toán" },
+      { "word": "accountable", "pos": "adj", "meaning_vi": "chịu trách nhiệm giải trình" },
+      { "word": "accountability", "pos": "n", "meaning_vi": "trách nhiệm giải trình" }
+    ],
+    "senses": [
+      {
+        "level": "A2",
+        "pos": "n",
+        "pattern": "bank account / user account / open an account",
+        "definition_vi": "Tài khoản ngân hàng hoặc tài khoản đăng nhập dịch vụ trực tuyến.",
+        "examples": [
+          { "en": "I opened a savings account at a local bank.", "vi": "Tôi đã mở một tài khoản tiết kiệm tại ngân hàng địa phương." }
+        ]
+      },
+      {
+        "level": "B2",
+        "pos": "v",
+        "pattern": "account for + phần trăm / nguyên nhân",
+        "definition_vi": "Chiếm bao nhiêu phần trăm trong tổng số, hoặc giải thích nguyên nhân của điều gì.",
+        "examples": [
+          { "en": "Online sales now account for 40% of total revenue.", "vi": "Doanh số trực tuyến hiện chiếm 40% tổng doanh thu." },
+          { "en": "How do you account for the sudden drop in traffic?", "vi": "Bạn giải thích thế nào về sự sụt giảm đột ngột lượng truy cập?" }
+        ]
+      },
+      {
+        "level": "B2",
+        "pos": "n",
+        "pattern": "take something into account / on account of",
+        "definition_vi": "Xem xét, tính đến một yếu tố nào đó khi đưa ra quyết định.",
+        "examples": [
+          { "en": "We must take local customs into account when launching the campaign.", "vi": "Chúng ta phải tính đến phong tục địa phương khi triển khai chiến dịch." },
+          { "en": "The flight was delayed on account of heavy fog.", "vi": "Chuyến bay bị hoãn do sương mù dày đặc." }
+        ]
+      }
+    ]
+  },
+  "meet": {
+    "summary": "Ngoài nghĩa \"gặp gỡ\" (A1), trong tiếng Anh công việc \"meet\" là động từ chuẩn để nói \"đáp ứng\" yêu cầu, kỳ vọng hoặc kịp hạn chót.",
+    "usage_tip": "Chú ý: \"meet + deadline / requirements / expectations / demand\" (đáp ứng) — dùng trực tiếp với tân ngữ, KHÔNG thêm giới từ \"with\"!",
+    "synonyms": [
+      { "word": "satisfy", "pos": "v", "meaning_vi": "đáp ứng, làm hài lòng" },
+      { "word": "fulfill", "pos": "v", "meaning_vi": "hoàn thành, đáp ứng" },
+      { "word": "encounter", "pos": "v", "meaning_vi": "gặp phải" }
+    ],
+    "antonyms": [
+      { "word": "miss", "pos": "v", "meaning_vi": "bỏ lỡ, trễ" },
+      { "word": "fail", "pos": "v", "meaning_vi": "thất bại, không đạt" }
+    ],
+    "word_family": [
+      { "word": "meeting", "pos": "n", "meaning_vi": "cuộc họp, buổi gặp mặt" }
+    ],
+    "senses": [
+      {
+        "level": "A1",
+        "pos": "v",
+        "pattern": "meet somebody (at/in + địa điểm)",
+        "definition_vi": "Gặp gỡ ai đó lần đầu hoặc theo lịch hẹn.",
+        "examples": [
+          { "en": "Let's meet in the lobby at 8:30 a.m.", "vi": "Hãy gặp nhau ở sảnh lúc 8 giờ 30 sáng nhé." }
+        ]
+      },
+      {
+        "level": "B2",
+        "pos": "v",
+        "pattern": "meet a deadline / requirements / expectations / demand",
+        "definition_vi": "Đáp ứng đủ tiêu chuẩn, nhu cầu, kỳ vọng hoặc hoàn thành đúng hạn chót.",
+        "examples": [
+          { "en": "The team worked overtime to meet the tight deadline.", "vi": "Cả nhóm đã làm thêm giờ để kịp hạn chót gấp rút." },
+          { "en": "Does this product meet international safety standards?", "vi": "Sản phẩm này có đáp ứng các tiêu chuẩn an toàn quốc tế không?" }
+        ]
+      }
+    ]
+  },
+  "run": {
+    "summary": "\"Run\" có 4 cách dùng cực thông dụng: chạy bộ, điều hành công ty/dự án, vận hành máy móc/chương trình, và cạn kiệt (run out of).",
+    "usage_tip": "Cụm \"in the long run\" (về lâu dài) và \"run out of + N\" (hết sạch) xuất hiện liên tục trong cả giao tiếp lẫn IELTS.",
+    "synonyms": [
+      { "word": "manage", "pos": "v", "meaning_vi": "quản lý" },
+      { "word": "operate", "pos": "v", "meaning_vi": "vận hành" },
+      { "word": "sprint", "pos": "v", "meaning_vi": "chạy nước rút" }
+    ],
+    "antonyms": [
+      { "word": "stop", "pos": "v", "meaning_vi": "dừng lại" },
+      { "word": "halt", "pos": "v", "meaning_vi": "ngừng hẳn" }
+    ],
+    "word_family": [
+      { "word": "runner", "pos": "n", "meaning_vi": "người chạy bộ" },
+      { "word": "running", "pos": "n", "meaning_vi": "việc chạy, sự vận hành" }
+    ],
+    "senses": [
+      {
+        "level": "A1",
+        "pos": "v",
+        "pattern": "run + quãng đường / trạng từ",
+        "definition_vi": "Di chuyển nhanh bằng chân, chạy bộ.",
+        "examples": [
+          { "en": "She runs five kilometers before breakfast every day.", "vi": "Cô ấy chạy bộ năm ki-lô-mét trước bữa sáng mỗi ngày." }
+        ]
+      },
+      {
+        "level": "B1",
+        "pos": "v",
+        "pattern": "run a business / company / campaign / workshop",
+        "definition_vi": "Điều hành, tổ chức và quản lý một doanh nghiệp, cửa hàng hoặc chiến dịch.",
+        "examples": [
+          { "en": "He has successfully run his own bakery for ten years.", "vi": "Anh ấy đã điều hành tiệm bánh của riêng mình thành công suốt mười năm." },
+          { "en": "We are running a special promotion this weekend.", "vi": "Cuối tuần này chúng tôi đang chạy một chương trình khuyến mãi đặc biệt." }
+        ]
+      },
+      {
+        "level": "B1",
+        "pos": "v",
+        "pattern": "run out of + Danh từ",
+        "definition_vi": "Dùng hết sạch, cạn kiệt nguồn cung cấp nào đó.",
+        "examples": [
+          { "en": "We're running out of printer ink.", "vi": "Chúng ta sắp hết mực máy in rồi." },
+          { "en": "Hurry up — we are running out of time!", "vi": "Nhanh lên — chúng ta sắp hết giờ rồi!" }
+        ]
+      }
+    ]
+  },
+  "present": {
+    "summary": "Chú ý trọng âm phân biệt từ loại: /ˈprez.ənt/ (n/adj: món quà, hiện tại, có mặt) ≠ /prɪˈzent/ (v: thuyết trình, trao tặng).",
+    "usage_tip": "Cụm hay dùng: \"at present\" (= currently: hiện tại), \"be present at\" (có mặt tại), \"present sb with sth\" (trao tặng ai cái gì).",
+    "synonyms": [
+      { "word": "gift", "pos": "n", "meaning_vi": "món quà" },
+      { "word": "current", "pos": "adj", "meaning_vi": "hiện tại" },
+      { "word": "deliver", "pos": "v", "meaning_vi": "trình bày, trao" }
+    ],
+    "antonyms": [
+      { "word": "absent", "pos": "adj", "meaning_vi": "vắng mặt" },
+      { "word": "past", "pos": "n", "meaning_vi": "quá khứ" }
+    ],
+    "word_family": [
+      { "word": "presentation", "pos": "n", "meaning_vi": "bài thuyết trình" },
+      { "word": "presenter", "pos": "n", "meaning_vi": "người thuyết trình, MC" },
+      { "word": "presence", "pos": "n", "meaning_vi": "sự có mặt, sự hiện diện" }
+    ],
+    "senses": [
+      {
+        "level": "A1",
+        "pos": "n",
+        "pattern": "birthday present / at present",
+        "definition_vi": "Món quà tặng, hoặc thời điểm hiện tại.",
+        "examples": [
+          { "en": "Thank you for the thoughtful wedding present.", "vi": "Cảm ơn bạn vì món quà cưới chu đáo." },
+          { "en": "At present, the manager is away on a business trip.", "vi": "Hiện tại, người quản lý đang đi công tác xa." }
+        ]
+      },
+      {
+        "level": "B1",
+        "pos": "v",
+        "pattern": "present something (to somebody) / present somebody with something",
+        "definition_vi": "Thuyết trình, trình bày báo cáo hoặc trao giải thưởng chính thức.",
+        "examples": [
+          { "en": "She will present the quarterly sales report to the board.", "vi": "Cô ấy sẽ trình bày báo cáo doanh số quý trước ban giám đốc." },
+          { "en": "The director presented her with an excellence award.", "vi": "Giám đốc đã trao cho cô ấy giải thưởng xuất sắc." }
+        ]
+      },
+      {
+        "level": "B1",
+        "pos": "adj",
+        "pattern": "be present at + sự kiện",
+        "definition_vi": "Có mặt, hiện diện tại một địa điểm hoặc cuộc họp.",
+        "examples": [
+          { "en": "All department heads were present at the briefing.", "vi": "Tất cả trưởng bộ phận đều có mặt tại buổi họp giao ban." }
+        ]
+      }
+    ]
+  },
+  "handle": {
+    "summary": "Từ \"handle\" vừa là động từ (xử lý, xoay xở, cầm nắm) vừa là danh từ (tay nắm cửa, quai ấm).",
+    "usage_tip": "Trong môi trường công việc, \"handle\" đồng nghĩa tự nhiên với \"deal with\" nhưng KHÔNG cần giới từ (handle a complaint, KHÔNG dùng handle with a complaint).",
+    "synonyms": [
+      { "word": "manage", "pos": "v", "meaning_vi": "quản lý, xoay xở" },
+      { "word": "deal", "pos": "v", "meaning_vi": "xử lý (deal with)" },
+      { "word": "grip", "pos": "n", "meaning_vi": "tay cầm" }
+    ],
+    "antonyms": [
+      { "word": "mishandle", "pos": "v", "meaning_vi": "xử lý sai cách" },
+      { "word": "drop", "pos": "v", "meaning_vi": "buông bỏ, làm rơi" }
+    ],
+    "word_family": [
+      { "word": "handling", "pos": "n", "meaning_vi": "cách xử lý, việc vận chuyển/bốc dỡ" }
+    ],
+    "senses": [
+      {
+        "level": "B1",
+        "pos": "v",
+        "pattern": "handle + vấn đề / áp lực / khách hàng",
+        "definition_vi": "Xử lý, kiểm soát hoặc xoay xở một tình huống, công việc hay áp lực.",
+        "examples": [
+          { "en": "She handles high-pressure deadlines remarkably well.", "vi": "Cô ấy xoay xở với những hạn chót áp lực cao cực kỳ tốt." },
+          { "en": "Our customer service team will handle your refund request.", "vi": "Đội chăm sóc khách hàng sẽ xử lý yêu cầu hoàn tiền của bạn." }
+        ]
+      },
+      {
+        "level": "B1",
+        "pos": "n",
+        "pattern": "door handle / heat-resistant handle",
+        "definition_vi": "Tay nắm cửa, quai nồi hoặc phần tay cầm của đồ vật.",
+        "examples": [
+          { "en": "The cooking pot features heat-resistant handles.", "vi": "Chiếc nồi có phần quai cầm chịu nhiệt." }
+        ]
+      }
+    ]
+  },
+  "reserve": {
+    "summary": "Từ \"reserve\" có 3 nghĩa chủ chốt: đặt chỗ trước (v), giữ lại/dự trữ (v/n), và khu bảo tồn thiên nhiên (n).",
+    "usage_tip": "Trong khách sạn/nhà hàng, \"reserve a table/room\" trang trọng hơn \"book a table/room\". Dạng danh từ \"in reserve\" = để dự phòng.",
+    "synonyms": [
+      { "word": "book", "pos": "v", "meaning_vi": "đặt chỗ" },
+      { "word": "retain", "pos": "v", "meaning_vi": "giữ lại" },
+      { "word": "stockpile", "pos": "n", "meaning_vi": "kho dự trữ" }
+    ],
+    "antonyms": [
+      { "word": "cancel", "pos": "v", "meaning_vi": "hủy bỏ" },
+      { "word": "release", "pos": "v", "meaning_vi": "giải phóng, nhả ra" }
+    ],
+    "word_family": [
+      { "word": "reservation", "pos": "n", "meaning_vi": "sự đặt chỗ trước, sự dè dặt" },
+      { "word": "reserved", "pos": "adj", "meaning_vi": "đã đặt trước, kín đáo/dè dặt" }
+    ],
+    "senses": [
+      {
+        "level": "B1",
+        "pos": "v",
+        "pattern": "reserve a table / room / seat (for somebody)",
+        "definition_vi": "Đặt trước chỗ ngồi, phòng khách sạn hoặc bàn ăn để giữ riêng.",
+        "examples": [
+          { "en": "I'd like to reserve a table for four at 7 p.m.", "vi": "Tôi muốn đặt một bàn cho bốn người lúc 7 giờ tối." },
+          { "en": "These seats are reserved for elderly passengers.", "vi": "Những ghế này được dành riêng cho hành khách lớn tuổi." }
+        ]
+      },
+      {
+        "level": "B2",
+        "pos": "n",
+        "pattern": "cash reserves / in reserve / nature reserve",
+        "definition_vi": "Nguồn dự trữ (tiền mặt, năng lượng) hoặc khu bảo tồn thiên nhiên.",
+        "examples": [
+          { "en": "Always keep some cash in reserve for emergencies.", "vi": "Luôn giữ một ít tiền mặt dự phòng cho tình huống khẩn cấp." },
+          { "en": "The wildlife reserve protects endangered species.", "vi": "Khu bảo tồn động vật hoang dã bảo vệ các loài có nguy cơ tuyệt chủng." }
+        ]
+      }
+    ]
+  },
+  "provide": {
+    "summary": "Động từ \"provide\" cực kỳ hay bị nhầm giới từ giữa \"provide sb WITH sth\" và \"provide sth FOR/TO sb\".",
+    "usage_tip": "Công thức vàng tránh sai ngữ pháp: provide NGƯỜI + WITH + VẬT | provide VẬT + FOR/TO + NGƯỜI.",
+    "synonyms": [
+      { "word": "supply", "pos": "v", "meaning_vi": "cung cấp" },
+      { "word": "offer", "pos": "v", "meaning_vi": "đề nghị, cung cấp" },
+      { "word": "furnish", "pos": "v", "meaning_vi": "trang bị, cung cấp" }
+    ],
+    "antonyms": [
+      { "word": "withhold", "pos": "v", "meaning_vi": "giữ lại, không cấp" },
+      { "word": "deprive", "pos": "v", "meaning_vi": "tước đoạt" }
+    ],
+    "word_family": [
+      { "word": "provider", "pos": "n", "meaning_vi": "nhà cung cấp (dịch vụ)" },
+      { "word": "provision", "pos": "n", "meaning_vi": "sự cung cấp, điều khoản (hợp đồng)" }
+    ],
+    "senses": [
+      {
+        "level": "A2",
+        "pos": "v",
+        "pattern": "provide somebody with something / provide something for somebody",
+        "definition_vi": "Cung cấp cho ai đó thứ họ cần hoặc sử dụng.",
+        "examples": [
+          { "en": "The hotel provides guests with complimentary breakfast.", "vi": "Khách sạn cung cấp bữa sáng miễn phí cho khách." },
+          { "en": "This program provides free training for young graduates.", "vi": "Chương trình này cung cấp khóa đào tạo miễn phí cho sinh viên mới tốt nghiệp." }
+        ]
+      },
+      {
+        "level": "B2",
+        "pos": "conj",
+        "pattern": "provided (that) + Mệnh đề",
+        "definition_vi": "Miễn là, với điều kiện là (dùng như liên từ điều kiện tương đương \"if\").",
+        "examples": [
+          { "en": "You can borrow the car, provided that you return it by 6 p.m.", "vi": "Bạn có thể mượn xe, miễn là bạn trả lại trước 6 giờ tối." }
+        ]
+      }
+    ]
+  },
+  "review": {
+    "summary": "Từ \"review\" vừa là động từ vừa là danh từ: xem xét đánh giá, ôn lại bài học, và bài nhận xét sản phẩm/phim.",
+    "usage_tip": "Cụm hay gặp trong công sở: \"under review\" (đang được xem xét đánh giá), \"performance review\" (đánh giá hiệu suất làm việc).",
+    "synonyms": [
+      { "word": "evaluate", "pos": "v", "meaning_vi": "đánh giá" },
+      { "word": "examine", "pos": "v", "meaning_vi": "kiểm tra kỹ" },
+      { "word": "revise", "pos": "v", "meaning_vi": "ôn tập, sửa lại" },
+      { "word": "feedback", "pos": "n", "meaning_vi": "phản hồi" }
+    ],
+    "antonyms": [
+      { "word": "ignore", "pos": "v", "meaning_vi": "phớt lờ" },
+      { "word": "overlook", "pos": "v", "meaning_vi": "bỏ sót" }
+    ],
+    "word_family": [
+      { "word": "reviewer", "pos": "n", "meaning_vi": "người đánh giá, nhà phê bình" }
+    ],
+    "senses": [
+      {
+        "level": "B1",
+        "pos": "v",
+        "pattern": "review a contract / report / policy",
+        "definition_vi": "Xem xét, rà soát cẩn thận tài liệu hoặc quy trình để đánh giá hay chỉnh sửa.",
+        "examples": [
+          { "en": "Our legal team will review the contract before signing.", "vi": "Đội ngũ pháp lý của chúng tôi sẽ rà soát hợp đồng trước khi ký." },
+          { "en": "The company's privacy policy is currently under review.", "vi": "Chính sách bảo mật của công ty hiện đang được xem xét lại." }
+        ]
+      },
+      {
+        "level": "A2",
+        "pos": "n",
+        "pattern": "customer review / positive review / performance review",
+        "definition_vi": "Bài đánh giá, nhận xét của khách hàng hoặc buổi đánh giá năng lực nhân viên.",
+        "examples": [
+          { "en": "Always read customer reviews before buying electronics online.", "vi": "Luôn đọc đánh giá của khách hàng trước khi mua đồ điện tử trực tuyến." },
+          { "en": "She received an outstanding annual performance review.", "vi": "Cô ấy nhận được bản đánh giá hiệu suất thường niên xuất sắc." }
+        ]
+      }
+    ]
+  },
+  "schedule": {
+    "summary": "Từ \"schedule\" vừa là danh từ (lịch trình, thời khóa biểu) vừa là động từ (lên lịch, ấn định thời gian).",
+    "usage_tip": "3 cụm giới từ siêu hay thi TOEIC: \"on schedule\" (đúng tiến độ), \"ahead of schedule\" (trước tiến độ), \"behind schedule\" (trễ tiến độ).",
+    "synonyms": [
+      { "word": "timetable", "pos": "n", "meaning_vi": "thời khóa biểu" },
+      { "word": "itinerary", "pos": "n", "meaning_vi": "lịch trình chuyến đi" },
+      { "word": "arrange", "pos": "v", "meaning_vi": "sắp xếp" }
+    ],
+    "antonyms": [
+      { "word": "cancel", "pos": "v", "meaning_vi": "hủy lịch" },
+      { "word": "postpone", "pos": "v", "meaning_vi": "trì hoãn" }
+    ],
+    "word_family": [
+      { "word": "scheduled", "pos": "adj", "meaning_vi": "đã được lên lịch" },
+      { "word": "reschedule", "pos": "v", "meaning_vi": "dời lịch, xếp lịch lại" },
+      { "word": "unscheduled", "pos": "adj", "meaning_vi": "ngoài lịch trình, đột xuất" }
+    ],
+    "senses": [
+      {
+        "level": "A2",
+        "pos": "n",
+        "pattern": "on schedule / ahead of schedule / tight schedule",
+        "definition_vi": "Lịch trình công việc, kế hoạch thời gian hoặc lịch chạy tàu xe.",
+        "examples": [
+          { "en": "Despite the rain, the construction project finished ahead of schedule.", "vi": "Bất chấp trời mưa, dự án xây dựng vẫn hoàn thành trước tiến độ." },
+          { "en": "I have a very tight schedule this week.", "vi": "Tuần này lịch trình của tôi rất kín." }
+        ]
+      },
+      {
+        "level": "B1",
+        "pos": "v",
+        "pattern": "be scheduled to do something / schedule something for + thời gian",
+        "definition_vi": "Ấn định, lên lịch cho một cuộc họp, chuyến bay hoặc sự kiện.",
+        "examples": [
+          { "en": "The flight is scheduled to depart at 10:15 a.m.", "vi": "Chuyến bay dự kiến khởi hành lúc 10 giờ 15 sáng." },
+          { "en": "Let's schedule the interview for next Tuesday afternoon.", "vi": "Hãy xếp lịch buổi phỏng vấn vào chiều thứ Ba tuần sau nhé." }
+        ]
+      }
+    ]
+  },
+  "support": {
+    "summary": "Từ \"support\" dùng cho cả ủng hộ tinh thần, hỗ trợ kỹ thuật, chu cấp tài chính và nâng đỡ vật lý.",
+    "usage_tip": "Cụm \"in support of\" (= ủng hộ cho) rất hay dùng trong văn viết trang trọng và bài đọc TOEIC/IELTS.",
+    "synonyms": [
+      { "word": "assist", "pos": "v", "meaning_vi": "hỗ trợ" },
+      { "word": "endorse", "pos": "v", "meaning_vi": "ủng hộ, chứng thực" },
+      { "word": "back", "pos": "v", "meaning_vi": "hậu thuẫn" }
+    ],
+    "antonyms": [
+      { "word": "oppose", "pos": "v", "meaning_vi": "phản đối" },
+      { "word": "undermine", "pos": "v", "meaning_vi": "làm suy yếu" }
+    ],
+    "word_family": [
+      { "word": "supporter", "pos": "n", "meaning_vi": "người ủng hộ, cổ động viên" },
+      { "word": "supportive", "pos": "adj", "meaning_vi": "luôn ủng hộ, động viên" }
+    ],
+    "senses": [
+      {
+        "level": "A2",
+        "pos": "v",
+        "pattern": "support somebody / a proposal / a cause",
+        "definition_vi": "Ủng hộ, đồng tình hoặc trợ giúp ai đó về tinh thần lẫn thực tế.",
+        "examples": [
+          { "en": "Most board members supported the expansion plan.", "vi": "Đa số thành viên hội đồng quản trị ủng hộ kế hoạch mở rộng." },
+          { "en": "Thank you for always supporting me through tough times.", "vi": "Cảm ơn bạn đã luôn ủng hộ tôi trong những lúc khó khăn." }
+        ]
+      },
+      {
+        "level": "B1",
+        "pos": "v",
+        "pattern": "support a family / support a claim with evidence",
+        "definition_vi": "Nuôi sống, chu cấp tài chính cho gia đình, hoặc củng cố một luận điểm bằng bằng chứng.",
+        "examples": [
+          { "en": "He works two jobs to support his family.", "vi": "Anh ấy làm hai công việc để nuôi gia đình." },
+          { "en": "Recent data supports the theory.", "vi": "Dữ liệu gần đây củng cố cho giả thuyết này." }
+        ]
+      }
+    ]
+  },
+  "submit": {
+    "summary": "Động từ \"submit\" có 2 nghĩa chính: nộp (hồ sơ/báo cáo) và khuất phục/chấp nhận (submit to).",
+    "usage_tip": "Trong TOEIC, 95% \"submit\" mang nghĩa \"nộp\" (submit a report/application/claim by Friday). Lưu ý gấp đôi chữ \"t\" khi thêm -ed/-ing: submitted, submitting.",
+    "synonyms": [
+      { "word": "hand in", "pos": "v", "meaning_vi": "nộp bài/giấy tờ" },
+      { "word": "file", "pos": "v", "meaning_vi": "nộp đơn chính thức" },
+      { "word": "yield", "pos": "v", "meaning_vi": "nhượng bộ" }
+    ],
+    "antonyms": [
+      { "word": "withdraw", "pos": "v", "meaning_vi": "rút lại" },
+      { "word": "resist", "pos": "v", "meaning_vi": "chống lại" }
+    ],
+    "word_family": [
+      { "word": "submission", "pos": "n", "meaning_vi": "việc nộp hồ sơ, bản đệ trình" },
+      { "word": "submissive", "pos": "adj", "meaning_vi": "dễ phục tùng" }
+    ],
+    "senses": [
+      {
+        "level": "B2",
+        "pos": "v",
+        "pattern": "submit something (to somebody) by + hạn chót",
+        "definition_vi": "Nộp chính thức đơn từ, báo cáo, hóa đơn hoặc đề xuất để xem xét.",
+        "examples": [
+          { "en": "All expense reports must be submitted by Friday afternoon.", "vi": "Mọi báo cáo chi phí phải được nộp trước chiều thứ Sáu." },
+          { "en": "Please submit your resume via our online portal.", "vi": "Vui lòng nộp hồ sơ của bạn qua cổng trực tuyến của chúng tôi." }
+        ]
+      },
+      {
+        "level": "C1",
+        "pos": "v",
+        "pattern": "submit to + quyền lực / áp lực",
+        "definition_vi": "Chấp nhận phục tùng hoặc chịu thua trước áp lực/quy định.",
+        "examples": [
+          { "en": "She refused to submit to unfair demands.", "vi": "Cô ấy từ chối khuất phục trước những yêu cầu bất công." }
+        ]
+      }
+    ]
+  }
+}

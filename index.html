@@ -16,7 +16,7 @@
 
   <!-- Standalone Offline CSS & Local Compiled Tailwind CSS (100% Offline Ready) -->
   <link rel="stylesheet" href="css/tailwind.min.css?v=22">
-  <link rel="stylesheet" href="css/style.css?v=37">
+  <link rel="stylesheet" href="css/style.css?v=39">
 </head>
 <body class="app-viewport-shell font-sans antialiased select-none flex flex-col justify-between">
 
@@ -202,6 +202,19 @@
             </div>
           </div>
 
+          <!-- Mode Tabs (TOEIC Exam Store style: Danh sách | Flashcard | Trò chơi) -->
+          <div id="study-mode-tabs" role="tablist" aria-label="Cách học" class="grid grid-cols-3 bg-slate-100 p-1 rounded-xl gap-1">
+            <button id="btn-study-mode-list" type="button" role="tab" aria-selected="true" class="py-1.5 rounded-lg text-[11px] font-bold bg-white text-brand-600 shadow-xs transition">
+              📋 Danh sách
+            </button>
+            <button id="btn-study-mode-flashcard" type="button" role="tab" aria-selected="false" class="py-1.5 rounded-lg text-[11px] font-semibold text-slate-500 hover:text-slate-900 transition">
+              🃏 Flashcard
+            </button>
+            <button id="btn-study-mode-games" type="button" role="tab" aria-selected="false" class="py-1.5 rounded-lg text-[11px] font-semibold text-slate-500 hover:text-slate-900 transition">
+              🎮 Trò chơi
+            </button>
+          </div>
+
           <!-- Sub-topic pills -->
           <div id="study-topic-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
             <!-- Dynamically populated only with sibling topics -->
@@ -227,7 +240,7 @@
           </div>
 
           <!-- Separate Listening Actions for Current Topic / Saved List -->
-          <div class="grid grid-cols-2 gap-1.5 pt-0.5">
+          <div id="study-listening-bar" class="grid grid-cols-2 gap-1.5 pt-0.5">
             <button id="btn-study-listen-words" type="button" class="py-1.5 px-2.5 rounded-xl bg-slate-50 border border-slate-200/80 hover:bg-brand-50 hover:text-brand-700 text-slate-700 text-[11px] font-bold transition active:scale-98 flex items-center justify-center gap-1">
               <span>🔊 Nghe từ vựng</span>
             </button>
@@ -237,10 +250,56 @@
           </div>
         </div>
 
-        <!-- ALL WORDS LIST IN TOPIC (Compact Rows + Click word for Details + Positional Pagination) -->
+        <!-- ALL WORDS LIST IN TOPIC -->
         <div id="study-list-mode" class="flex-1 overflow-y-auto no-scrollbar space-y-2 pr-0.5 pb-4">
-          <div id="topic-words-container" class="space-y-2">
+          <div id="topic-words-container" class="space-y-2.5">
             <!-- Dynamically populated word list -->
+          </div>
+        </div>
+
+        <!-- FLASHCARD MODE (TOEIC Exam Store style: Flip, Shuffle, Unmastered Filter, Mastered) -->
+        <div id="study-flashcard-mode" class="hidden flex-1 flex flex-col justify-between space-y-3 pb-2">
+          <!-- Flashcard Top Controls -->
+          <div class="flex items-center justify-between gap-2 px-0.5 shrink-0">
+            <span id="fc-counter" class="text-xs font-bold text-slate-600">Thẻ 1 / 1</span>
+            <div class="flex items-center gap-1.5">
+              <button id="btn-fc-unmastered" type="button" class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-600 text-[11px] font-bold transition">
+                Chưa thuộc
+              </button>
+              <button id="btn-fc-shuffle" type="button" class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-600 text-[11px] font-bold transition active:scale-95">
+                🔀 Trộn
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Flip Card -->
+          <div id="fc-card" tabindex="0" role="button" aria-label="Chạm để lật thẻ Flashcard" class="surface-card rounded-3xl p-6 flex-1 flex flex-col justify-center cursor-pointer active:scale-98 transition select-none">
+            <!-- Front Face -->
+            <div id="fc-front" class="text-center space-y-2.5 my-auto">
+              <span id="fc-front-pos" class="sense-badge">noun</span>
+              <h2 id="fc-front-word" class="text-3xl font-black text-slate-900 break-words">characteristic</h2>
+              <p id="fc-front-ipa" class="text-sm text-slate-500">/ˌkærəktəˈrɪstɪk/</p>
+              <p class="text-[11px] text-slate-400 pt-4">Chạm thẻ hoặc nhấn Space để lật xem nghĩa</p>
+            </div>
+
+            <!-- Back Face -->
+            <div id="fc-back" class="hidden space-y-3 my-auto">
+              <div class="text-center space-y-1">
+                <p id="fc-back-head" class="text-xs font-bold text-slate-500">characteristic (noun)</p>
+                <h3 id="fc-back-meaning" class="text-xl font-black text-brand-600 leading-snug">đặc điểm, đặc trưng</h3>
+                <p id="fc-back-exp" class="text-xs text-slate-600 leading-relaxed"></p>
+              </div>
+              <div id="fc-back-example" class="example-quote space-y-0.5 text-left"></div>
+              <div id="fc-back-relations" class="flex flex-wrap justify-center gap-1 pt-1"></div>
+            </div>
+          </div>
+
+          <!-- Flashcard Bottom Controls -->
+          <div class="grid grid-cols-4 gap-2 shrink-0">
+            <button id="btn-fc-prev" type="button" class="py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs active:scale-95 transition">‹ Trước</button>
+            <button id="btn-fc-speak" type="button" class="py-2.5 rounded-xl bg-slate-100 text-brand-600 font-bold text-xs active:scale-95 transition">🔊 Nghe</button>
+            <button id="btn-fc-mastered" type="button" class="py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs active:scale-95 transition">✓ Thuộc</button>
+            <button id="btn-fc-next" type="button" class="py-2.5 rounded-xl bg-brand-600 font-bold text-xs active:scale-95 transition">Tiếp ›</button>
           </div>
         </div>
       </section>
@@ -782,6 +841,6 @@
   </div>
 
   <!-- Register PWA Service Worker & Load Main App Module -->
-  <script type="module" src="js/app.js?v=38"></script>
+  <script type="module" src="js/app.js?v=39"></script>
 </body>
 </html>

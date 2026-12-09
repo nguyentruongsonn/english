@@ -972,7 +972,38 @@ export const WordEnrichment = {
   wordEntriesMap: new Map(),
   stemGroups: new Map(),
   meaningGroups: new Map(),
+  staticDetails: null,
+  staticDetailsPromise: null,
   initialized: false,
+
+  async loadStaticDetails(fetcher = globalThis.fetch) {
+    if (this.staticDetails) return this.staticDetails;
+    if (this.staticDetailsPromise) return this.staticDetailsPromise;
+    if (typeof fetcher !== 'function') return {};
+
+    this.staticDetailsPromise = (async () => {
+      try {
+        const res = await fetcher('./data/word-details.json?v=39', { cache: 'no-store' }).catch(() => fetcher('./data/word-details.json'));
+        if (res && res.ok) {
+          const data = await res.json();
+          if (data && typeof data === 'object') {
+            this.staticDetails = data;
+            return this.staticDetails;
+          }
+        }
+      } catch {
+        // Fallback silently if offline and not yet cached
+      }
+      this.staticDetails = {};
+      return this.staticDetails;
+    })();
+    return this.staticDetailsPromise;
+  },
+
+  getStaticDetail(wordStr = '') {
+    if (!this.staticDetails) return null;
+    return this.staticDetails[String(wordStr || '').trim().toLowerCase()] || null;
+  },
 
   init(vocabularies = []) {
     this.wordMap.clear();
@@ -1059,6 +1090,15 @@ export const WordEnrichment = {
       });
     };
 
+    // 0. Static curated detail file (Layer 1 — highest accuracy)
+    const staticDetail = this.getStaticDetail(selfLower);
+    if (Array.isArray(staticDetail?.word_family)) {
+      for (const item of staticDetail.word_family) {
+        if (typeof item === 'string') addEntry(item);
+        else if (item && item.word) addEntry(item.word, item.pos || item.part_of_speech, item.meaning_vi);
+      }
+    }
+
     // 1. Explicit word_family on object (string[] or {word, pos, meaning_vi}[])
     if (Array.isArray(wordObj.word_family)) {
       for (const item of wordObj.word_family) {
@@ -1125,12 +1165,19 @@ export const WordEnrichment = {
       seen.add(key);
       const local = this.wordMap.get(key);
       const resolvedPos = formatPosShort(local?.part_of_speech || posHint || selfPos);
+      const explicitVi = (typeof entryOrStr === 'object' && entryOrStr?.meaning_vi) ? entryOrStr.meaning_vi : '';
       results.push({
         word: local?.word || clean,
         pos: resolvedPos,
-        meaning_vi: this.resolveMeaningVi(key)
+        meaning_vi: explicitVi || this.resolveMeaningVi(key)
       });
     };
+
+    // 0. Static curated detail file (Layer 1)
+    const staticDetail = this.getStaticDetail(selfLower);
+    if (Array.isArray(staticDetail?.synonyms)) {
+      staticDetail.synonyms.forEach(item => pushWord(item, item?.pos || ''));
+    }
 
     // 1. Explicit synonyms array
     if (Array.isArray(wordObj.synonyms)) {
@@ -1186,12 +1233,19 @@ export const WordEnrichment = {
       seen.add(key);
       const local = this.wordMap.get(key);
       const resolvedPos = formatPosShort(local?.part_of_speech || posHint || selfPos);
+      const explicitVi = (typeof entryOrStr === 'object' && entryOrStr?.meaning_vi) ? entryOrStr.meaning_vi : '';
       results.push({
         word: local?.word || clean,
         pos: resolvedPos,
-        meaning_vi: this.resolveMeaningVi(key)
+        meaning_vi: explicitVi || this.resolveMeaningVi(key)
       });
     };
+
+    // 0. Static curated detail file (Layer 1)
+    const staticDetail = this.getStaticDetail(selfLower);
+    if (Array.isArray(staticDetail?.antonyms)) {
+      staticDetail.antonyms.forEach(item => pushWord(item, item?.pos || ''));
+    }
 
     // 1. Explicit antonyms array
     if (Array.isArray(wordObj.antonyms)) {
@@ -1241,6 +1295,23 @@ export const WordEnrichment = {
     if (String(wordObj.topic_id || '').startsWith('grammar')) return { summary: '', senses: [] };
 
     const selfLower = String(wordObj.word).trim().toLowerCase();
+
+    // Layer 1: Static rich multi-sense dataset (data/word-details.json — 20ms first time, 0ms after)
+    const staticDetail = this.getStaticDetail(selfLower);
+    if (staticDetail && Array.isArray(staticDetail.senses) && staticDetail.senses.length > 0) {
+      return {
+        summary: staticDetail.summary || '',
+        senses: staticDetail.senses.map(s => ({
+          level: s.level || '',
+          pos: s.pos || '',
+          definition_vi: s.definition_vi || '',
+          definition_en: s.definition_en || '',
+          structure: s.pattern || s.structure || '',
+          examples: Array.isArray(s.examples) ? s.examples : []
+        }))
+      };
+    }
+
     const curated = CURATED_USAGE_CASES[selfLower];
     if (curated && Array.isArray(curated.senses) && curated.senses.length > 0) {
       return {
@@ -1315,6 +1386,10 @@ export const WordEnrichment = {
     if (wordObj.memory_tip && String(wordObj.memory_tip).trim()) {
       return String(wordObj.memory_tip).trim();
     }
+    const staticDetail = this.getStaticDetail(wordObj.word);
+    if (staticDetail?.usage_tip) {
+      return String(staticDetail.usage_tip).trim();
+    }
     if (String(wordObj.topic_id || '').startsWith('grammar')) return '';
 
     const w = String(wordObj.word).trim();
@@ -1365,6 +1440,13 @@ export const WordEnrichment = {
 
     const cleanWord = String(wordObj.word).trim().toLowerCase();
     if (!isSimpleEnglishWord(cleanWord)) return null;
+
+    // Layer 1: Ensure static word-details.json is loaded (~20ms once, 0ms thereafter)
+    await this.loadStaticDetails(fetcher);
+    const staticDetail = this.getStaticDetail(cleanWord);
+    if (staticDetail && Array.isArray(staticDetail.senses) && staticDetail.senses.length > 0) {
+      return this.getEnrichmentSync(wordObj);
+    }
 
     const hasCuratedCases = Boolean(CURATED_USAGE_CASES[cleanWord]);
     const relCacheKey = `rel:${cleanWord}`;

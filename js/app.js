@@ -52,9 +52,14 @@ class AppController {
     this.activeParentTopicId = null;
     this.deferredPrompt = null;
 
-    // Study state (Topic List + Positional Pagination, no Flashcard)
+    // Study state (List + Flashcard + Games tabs, Positional Pagination)
     this.studyWords = [];
     this.currentStudyTopic = null;
+    this.studySubMode = 'list'; // 'list' | 'flashcard'
+    this.fcDeck = [];
+    this.fcIndex = 0;
+    this.fcFlipped = false;
+    this.fcOnlyUnmastered = false;
     this.listFilter = 'all'; // 'all' or 'noted'
     this.listSearchQuery = '';
     this.currentPage = 1;
@@ -126,8 +131,8 @@ class AppController {
   }
 
   registerServiceWorker() {
-    const CACHE_VER = 'english-pwa-cache-v38';
-    const BUILD_TAG = 'v38';
+    const CACHE_VER = 'english-pwa-cache-v39';
+    const BUILD_TAG = 'v39';
 
     if (typeof window !== 'undefined' && 'caches' in window) {
       caches.keys().then(keys => {
@@ -238,8 +243,9 @@ class AppController {
         this.vocabularies = [...this.vocabularies, ...uniqueCustom];
       }
 
-      // Build offline index for Synonyms, Antonyms, Word Family & Memory Tips
+      // Build offline index for Synonyms, Antonyms, Word Family & Memory Tips + pre-warm static details JSON
       WordEnrichment.init(this.vocabularies);
+      WordEnrichment.loadStaticDetails().catch(() => {});
     } catch (e) {
       console.error('Failed to load initial JSON data:', e);
     }
@@ -1411,6 +1417,7 @@ class AppController {
     }
     this.studyWords = safeWords;
     this.currentStudyTopic = { id: topicId, title: topicTitle, icon: topicIcon };
+    this.setStudySubMode('list');
     this.listFilter = initialFilter === 'noted' || initialFilter === 'notes' ? 'noted' : 'all';
     this.listSearchQuery = '';
     this.currentPage = 1;
@@ -2141,7 +2148,234 @@ class AppController {
     }
   }
 
+  setStudySubMode(mode = 'list') {
+    if (mode === 'games') {
+      if (this.listFilter === 'noted') {
+        this.startBookmarkedPractice();
+      } else if (this.currentStudyTopic?.id) {
+        this.practiceChapterId = 'all';
+        this.practiceTopicId = this.currentStudyTopic.id;
+        this.switchView('quiz');
+        this.startPractice('standard');
+      } else {
+        this.switchView('quiz');
+        this.startPractice('standard');
+      }
+      return;
+    }
+
+    this.studySubMode = mode === 'flashcard' ? 'flashcard' : 'list';
+    const listWrap = document.getElementById('study-list-mode');
+    const fcWrap = document.getElementById('study-flashcard-mode');
+    const filtersBar = document.getElementById('study-list-filters');
+    const listenBar = document.getElementById('study-listening-bar');
+    const tabList = document.getElementById('btn-study-mode-list');
+    const tabFc = document.getElementById('btn-study-mode-flashcard');
+
+    const activeCls = 'py-1.5 rounded-lg text-[11px] font-bold bg-white text-brand-600 shadow-xs transition';
+    const idleCls = 'py-1.5 rounded-lg text-[11px] font-semibold text-slate-500 hover:text-slate-900 transition';
+
+    if (this.studySubMode === 'flashcard') {
+      listWrap?.classList.add('hidden');
+      filtersBar?.classList.add('hidden');
+      listenBar?.classList.add('hidden');
+      fcWrap?.classList.remove('hidden');
+      if (tabList) { tabList.className = idleCls; tabList.setAttribute('aria-selected', 'false'); }
+      if (tabFc) { tabFc.className = activeCls; tabFc.setAttribute('aria-selected', 'true'); }
+      this.buildFlashcardDeck(false);
+    } else {
+      fcWrap?.classList.add('hidden');
+      listWrap?.classList.remove('hidden');
+      filtersBar?.classList.remove('hidden');
+      listenBar?.classList.remove('hidden');
+      if (tabList) { tabList.className = activeCls; tabList.setAttribute('aria-selected', 'true'); }
+      if (tabFc) { tabFc.className = idleCls; tabFc.setAttribute('aria-selected', 'false'); }
+    }
+  }
+
+  buildFlashcardDeck(shouldShuffle = false) {
+    let pool = Array.isArray(this.studyWords) ? [...this.studyWords] : [];
+    if (this.fcOnlyUnmastered) {
+      const prog = Storage.getProgress();
+      pool = pool.filter(w => {
+        const wp = prog.words?.[w.id];
+        return !(wp && wp.level >= 2);
+      });
+    }
+    if (shouldShuffle && pool.length > 1) {
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+    }
+    this.fcDeck = pool;
+    this.fcIndex = 0;
+    this.fcFlipped = false;
+    this.renderCurrentFlashcard();
+  }
+
+  renderCurrentFlashcard() {
+    const counterEl = document.getElementById('fc-counter');
+    const frontEl = document.getElementById('fc-front');
+    const backEl = document.getElementById('fc-back');
+    const unmasteredBtn = document.getElementById('btn-fc-unmastered');
+
+    if (unmasteredBtn) {
+      unmasteredBtn.className = this.fcOnlyUnmastered
+        ? 'px-2.5 py-1 rounded-xl bg-brand-600 text-[11px] font-bold transition'
+        : 'px-2.5 py-1 rounded-xl bg-slate-100 text-slate-600 text-[11px] font-bold transition';
+    }
+
+    if (!this.fcDeck || this.fcDeck.length === 0) {
+      if (counterEl) counterEl.textContent = 'Thẻ 0 / 0';
+      if (frontEl) {
+        frontEl.classList.remove('hidden');
+        document.getElementById('fc-front-pos').textContent = '✓';
+        document.getElementById('fc-front-word').textContent = this.fcOnlyUnmastered ? 'Bạn đã thuộc hết!' : 'Chưa có từ nào';
+        document.getElementById('fc-front-ipa').textContent = this.fcOnlyUnmastered ? 'Tắt lọc "Chưa thuộc" để ôn lại toàn bộ.' : '';
+      }
+      backEl?.classList.add('hidden');
+      return;
+    }
+
+    if (this.fcIndex < 0) this.fcIndex = this.fcDeck.length - 1;
+    if (this.fcIndex >= this.fcDeck.length) this.fcIndex = 0;
+
+    const w = this.fcDeck[this.fcIndex];
+    if (counterEl) counterEl.textContent = `Thẻ ${this.fcIndex + 1} / ${this.fcDeck.length}`;
+
+    // Front face
+    const posEl = document.getElementById('fc-front-pos');
+    const wordEl = document.getElementById('fc-front-word');
+    const ipaEl = document.getElementById('fc-front-ipa');
+    if (posEl) posEl.textContent = w.part_of_speech || 'word';
+    if (wordEl) wordEl.textContent = w.word || '';
+    if (ipaEl) ipaEl.textContent = w.ipa || '';
+
+    // Back face
+    const backHead = document.getElementById('fc-back-head');
+    const backMeaning = document.getElementById('fc-back-meaning');
+    const backExp = document.getElementById('fc-back-exp');
+    const backEx = document.getElementById('fc-back-example');
+    const backRel = document.getElementById('fc-back-relations');
+
+    if (backHead) backHead.textContent = `${w.word} (${w.part_of_speech || 'word'})`;
+    if (backMeaning) backMeaning.textContent = w.meaning_vi || '';
+    if (backExp) backExp.textContent = w.explanation_vi || '';
+
+    if (backEx) {
+      const ex = Array.isArray(w.examples) && w.examples[0] ? w.examples[0] : null;
+      if (ex && ex.en) {
+        backEx.classList.remove('hidden');
+        backEx.innerHTML = `<p class="text-xs font-medium text-slate-800">${ex.en}</p>${ex.vi ? `<p class="text-[11px] italic text-slate-500">${ex.vi}</p>` : ''}`;
+      } else {
+        backEx.classList.add('hidden');
+        backEx.innerHTML = '';
+      }
+    }
+
+    if (backRel) {
+      backRel.innerHTML = '';
+      const enriched = WordEnrichment.getEnrichmentSync(w);
+      (enriched.synonyms || []).slice(0, 3).forEach(s => {
+        const span = document.createElement('span');
+        span.className = 'chip-syn px-2 py-0.5 text-[10px] font-semibold';
+        span.textContent = `= ${s.word}`;
+        backRel.appendChild(span);
+      });
+      (enriched.antonyms || []).slice(0, 2).forEach(a => {
+        const span = document.createElement('span');
+        span.className = 'chip-ant px-2 py-0.5 text-[10px] font-semibold';
+        span.textContent = `≠ ${a.word}`;
+        backRel.appendChild(span);
+      });
+    }
+
+    // Mastered button state
+    const masteredBtn = document.getElementById('btn-fc-mastered');
+    const wp = Storage.getWordProgress(w.id);
+    const isLearned = wp && wp.level >= 2;
+    if (masteredBtn) {
+      masteredBtn.className = isLearned
+        ? 'py-2.5 rounded-xl icon-btn-learned font-bold text-xs active:scale-95 transition'
+        : 'py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs active:scale-95 transition';
+      masteredBtn.textContent = isLearned ? '✓ Đã thuộc' : '✓ Thuộc';
+    }
+
+    if (this.fcFlipped) {
+      frontEl?.classList.add('hidden');
+      backEl?.classList.remove('hidden');
+    } else {
+      backEl?.classList.add('hidden');
+      frontEl?.classList.remove('hidden');
+    }
+  }
+
   bindStudyEvents() {
+    document.getElementById('btn-study-mode-list')?.addEventListener('click', () => this.setStudySubMode('list'));
+    document.getElementById('btn-study-mode-flashcard')?.addEventListener('click', () => this.setStudySubMode('flashcard'));
+    document.getElementById('btn-study-mode-games')?.addEventListener('click', () => this.setStudySubMode('games'));
+
+    document.getElementById('fc-card')?.addEventListener('click', () => {
+      if (!this.fcDeck || this.fcDeck.length === 0) return;
+      this.fcFlipped = !this.fcFlipped;
+      this.renderCurrentFlashcard();
+    });
+    document.getElementById('btn-fc-prev')?.addEventListener('click', () => {
+      this.fcIndex--;
+      this.fcFlipped = false;
+      this.renderCurrentFlashcard();
+    });
+    document.getElementById('btn-fc-next')?.addEventListener('click', () => {
+      this.fcIndex++;
+      this.fcFlipped = false;
+      this.renderCurrentFlashcard();
+    });
+    document.getElementById('btn-fc-speak')?.addEventListener('click', () => {
+      const w = this.fcDeck[this.fcIndex];
+      if (w) AudioPlayer.speak(w.word, 'en-US', parseFloat(Storage.getSettings().speech_rate) || 1.0);
+    });
+    document.getElementById('btn-fc-mastered')?.addEventListener('click', () => {
+      const w = this.fcDeck[this.fcIndex];
+      if (!w) return;
+      Storage.saveWordRating(w.id, 'easy');
+      this.updateHeaderStreak();
+      if (this.fcOnlyUnmastered) {
+        this.fcDeck.splice(this.fcIndex, 1);
+        this.fcFlipped = false;
+      } else {
+        this.fcIndex++;
+        this.fcFlipped = false;
+      }
+      this.renderCurrentFlashcard();
+    });
+    document.getElementById('btn-fc-shuffle')?.addEventListener('click', () => {
+      this.buildFlashcardDeck(true);
+    });
+    document.getElementById('btn-fc-unmastered')?.addEventListener('click', () => {
+      this.fcOnlyUnmastered = !this.fcOnlyUnmastered;
+      this.buildFlashcardDeck(false);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (this.activeView !== 'study' || this.studySubMode !== 'flashcard') return;
+      const tag = (e.target?.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        this.fcFlipped = !this.fcFlipped;
+        this.renderCurrentFlashcard();
+      } else if (e.key === 'ArrowRight') {
+        this.fcIndex++;
+        this.fcFlipped = false;
+        this.renderCurrentFlashcard();
+      } else if (e.key === 'ArrowLeft') {
+        this.fcIndex--;
+        this.fcFlipped = false;
+        this.renderCurrentFlashcard();
+      }
+    });
+
     document.getElementById('btn-filter-all')?.addEventListener('click', () => {
       this.listFilter = 'all';
       this.currentPage = 1;
