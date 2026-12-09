@@ -131,8 +131,8 @@ class AppController {
   }
 
   registerServiceWorker() {
-    const CACHE_VER = 'english-pwa-cache-v39';
-    const BUILD_TAG = 'v39';
+    const CACHE_VER = 'english-pwa-cache-v40';
+    const BUILD_TAG = 'v40';
 
     if (typeof window !== 'undefined' && 'caches' in window) {
       caches.keys().then(keys => {

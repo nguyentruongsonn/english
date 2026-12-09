@@ -972,32 +972,51 @@ export const WordEnrichment = {
   wordEntriesMap: new Map(),
   stemGroups: new Map(),
   meaningGroups: new Map(),
-  staticDetails: null,
-  staticDetailsPromise: null,
+  staticDetails: {},
+  loadedShards: new Set(),
+  shardPromises: new Map(),
   initialized: false,
 
-  async loadStaticDetails(fetcher = globalThis.fetch) {
-    if (this.staticDetails) return this.staticDetails;
-    if (this.staticDetailsPromise) return this.staticDetailsPromise;
-    if (typeof fetcher !== 'function') return {};
+  async loadLetterShard(letter, fetcher = globalThis.fetch) {
+    const ch = String(letter || '').trim().toLowerCase().slice(0, 1);
+    if (!/^[a-z]$/.test(ch) || typeof fetcher !== 'function') return {};
+    if (this.loadedShards.has(ch)) return this.staticDetails;
+    if (this.shardPromises.has(ch)) return this.shardPromises.get(ch);
 
-    this.staticDetailsPromise = (async () => {
+    const p = (async () => {
       try {
-        const res = await fetcher('./data/word-details.json?v=39', { cache: 'no-store' }).catch(() => fetcher('./data/word-details.json'));
+        const res = await fetcher(`./data/details/${ch}.json?v=40`).catch(() => fetcher(`./data/details/${ch}.json`));
         if (res && res.ok) {
           const data = await res.json();
           if (data && typeof data === 'object') {
-            this.staticDetails = data;
-            return this.staticDetails;
+            Object.assign(this.staticDetails, data);
           }
         }
       } catch {
-        // Fallback silently if offline and not yet cached
+        // Offline or shard unavailable — will fall back to online/TTL cache
+      } finally {
+        this.loadedShards.add(ch);
+        this.shardPromises.delete(ch);
       }
-      this.staticDetails = {};
       return this.staticDetails;
     })();
-    return this.staticDetailsPromise;
+    this.shardPromises.set(ch, p);
+    return p;
+  },
+
+  async loadStaticDetails(fetcher = globalThis.fetch) {
+    // Load base curated fallback + no-op pre-warm; letter shards load on-demand in ~20ms per letter
+    if (typeof fetcher !== 'function') return this.staticDetails;
+    try {
+      const res = await fetcher('./data/word-details.json?v=40').catch(() => null);
+      if (res && res.ok) {
+        const data = await res.json();
+        if (data && typeof data === 'object') {
+          Object.assign(this.staticDetails, data);
+        }
+      }
+    } catch {}
+    return this.staticDetails;
   },
 
   getStaticDetail(wordStr = '') {
@@ -1441,8 +1460,8 @@ export const WordEnrichment = {
     const cleanWord = String(wordObj.word).trim().toLowerCase();
     if (!isSimpleEnglishWord(cleanWord)) return null;
 
-    // Layer 1: Ensure static word-details.json is loaded (~20ms once, 0ms thereafter)
-    await this.loadStaticDetails(fetcher);
+    // Layer 1: Lazy-load letter shard data/details/<letter>.json (~20ms once, 0ms thereafter for all words starting with that letter!)
+    await this.loadLetterShard(cleanWord[0], fetcher);
     const staticDetail = this.getStaticDetail(cleanWord);
     if (staticDetail && Array.isArray(staticDetail.senses) && staticDetail.senses.length > 0) {
       return this.getEnrichmentSync(wordObj);
