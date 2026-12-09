@@ -198,3 +198,29 @@ html, body {
   background-color: rgba(15, 23, 42, 0.08);
   color: #334155;
 }
+
+/* TOEIC Exam Store Style Word Card Utilities */
+.word-index-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 800;
+  background-color: #F1F5F9;
+  color: #475569;
+  flex-shrink: 0;
+}
+
+.detail-toggle-btn {
+  background-color: #F8FAFC;
+  color: #0E7490;
+  border: 1px solid #E2E8F0;
+}
+.detail-toggle-btn:hover {
+  background-color: #ECFEFF;
+  border-color: #A5F3FC;
+}

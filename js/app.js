@@ -126,8 +126,8 @@ class AppController {
   }
 
   registerServiceWorker() {
-    const CACHE_VER = 'english-pwa-cache-v35';
-    const BUILD_TAG = 'v35';
+    const CACHE_VER = 'english-pwa-cache-v36';
+    const BUILD_TAG = 'v36';
 
     if (typeof window !== 'undefined' && 'caches' in window) {
       caches.keys().then(keys => {
@@ -1511,13 +1511,21 @@ class AppController {
     );
     this.currentPage = page;
 
+    // Count mastered words in current displayWords (like TOEIC Exam Store: "13 từ · đã thuộc 0")
+    const progressData = Storage.getProgress();
+    const masteredInList = displayWords.filter(w => {
+      const wp = progressData.words?.[w.id];
+      return wp && wp.level >= 2;
+    }).length;
+
     // Compact Pagination Summary at top of list
     const summaryBar = document.createElement('div');
     summaryBar.className = 'flex items-center justify-between text-[11px] text-slate-500 px-1';
-    summaryBar.innerHTML = `<span>Hiển thị <strong>${startIndex + 1}–${endIndex}</strong> / <strong>${totalItems}</strong> từ</span><span>Trang <strong>${page}</strong> / ${totalPages}</span>`;
+    summaryBar.innerHTML = `<span><strong>${startIndex + 1}–${endIndex}</strong> / <strong>${totalItems}</strong> từ · đã thuộc <strong class="text-brand-600">${masteredInList}</strong></span><span>Trang <strong>${page}</strong>/${totalPages}</span>`;
     container.appendChild(summaryBar);
 
-    pagedWords.forEach((word) => {
+    pagedWords.forEach((word, pageIdx) => {
+      const wordNumber = startIndex + pageIdx + 1;
       const existingNote = Storage.getWordNote(word.id);
       let isBookmarked = Storage.isWordBookmarked(word.id);
       const ex = word.examples && word.examples[0] ? word.examples[0] : null;
@@ -1696,50 +1704,63 @@ class AppController {
       }
 
       const item = document.createElement('div');
-      item.className = 'bg-slate-200/75 rounded-2xl p-3.5 space-y-2';
+      item.className = 'surface-card rounded-2xl p-3.5 space-y-2.5';
 
-      // Compact Main Row: Từ vựng + IPA + Từ loại (POS) + Dịch | Button Sound + Icon Đánh dấu học lại
-      // Ấn vào từ để xem chi tiết
+      // 1. Header Row: Number + Word + (POS) + /IPA/ | Sound + Bookmark + Mastered
       const mainRow = document.createElement('div');
-      mainRow.className = 'flex items-center justify-between gap-2.5';
+      mainRow.className = 'flex items-start justify-between gap-2';
 
       const infoCol = document.createElement('div');
-      infoCol.className = 'min-w-0 flex-1 space-y-0.5 cursor-pointer select-none';
-      infoCol.title = 'Ấn để xem chi tiết từ vựng';
+      infoCol.className = 'min-w-0 flex-1 space-y-1';
 
       const wordLine = document.createElement('div');
-      wordLine.className = 'flex items-baseline flex-wrap gap-x-2 gap-y-0.5';
+      wordLine.className = 'flex items-center flex-wrap gap-1.5';
+
+      const numBadge = document.createElement('span');
+      numBadge.className = 'word-index-badge';
+      numBadge.textContent = String(wordNumber);
 
       const wordHeading = document.createElement('h4');
-      wordHeading.className = 'text-base font-black text-slate-900';
+      wordHeading.className = 'text-base font-black text-slate-900 leading-tight';
       wordHeading.textContent = word.word;
 
-      const ipaText = document.createElement('span');
-      ipaText.className = 'text-xs text-slate-400 font-medium';
-      ipaText.textContent = word.ipa || '';
-
       const posBadge = document.createElement('span');
-      posBadge.className = 'px-2 py-0.5 rounded bg-brand-50 text-brand-700 text-[10px] font-bold uppercase';
-      posBadge.textContent = word.part_of_speech || 'word';
+      posBadge.className = 'px-1.5 py-0.5 rounded-md bg-brand-50 text-brand-700 text-[10px] font-bold';
+      posBadge.textContent = `(${word.part_of_speech || 'word'})`;
 
+      wordLine.appendChild(numBadge);
       wordLine.appendChild(wordHeading);
-      if (word.ipa) wordLine.appendChild(ipaText);
       wordLine.appendChild(posBadge);
 
+      if (word.ipa) {
+        const ipaText = document.createElement('span');
+        ipaText.className = 'text-xs text-slate-400 font-medium';
+        ipaText.textContent = word.ipa;
+        wordLine.appendChild(ipaText);
+      }
+
+      // 2. Meaning & Short Explanation (always visible right on the card)
       const meaningDiv = document.createElement('p');
-      meaningDiv.className = 'text-sm font-bold text-brand-600 leading-snug';
+      meaningDiv.className = 'text-sm font-extrabold text-brand-600 leading-snug';
       meaningDiv.textContent = word.meaning_vi;
 
       infoCol.appendChild(wordLine);
       infoCol.appendChild(meaningDiv);
 
-      // Right Action Buttons: Sound + Đánh dấu học lại lần sau
+      if (word.explanation_vi) {
+        const expP = document.createElement('p');
+        expP.className = 'text-[11px] text-slate-500 leading-relaxed';
+        expP.textContent = word.explanation_vi;
+        infoCol.appendChild(expP);
+      }
+
+      // Right Action Buttons: Sound + Bookmark + Mastered
       const actionsCol = document.createElement('div');
-      actionsCol.className = 'flex items-center space-x-1.5 shrink-0';
+      actionsCol.className = 'flex items-center gap-1 shrink-0';
 
       const speakBtn = document.createElement('button');
       speakBtn.type = 'button';
-      speakBtn.className = 'w-9 h-9 rounded-full bg-white text-brand-600 hover:bg-brand-50 flex items-center justify-center transition active:scale-90';
+      speakBtn.className = 'w-8 h-8 rounded-full bg-slate-100 text-brand-600 hover:bg-brand-50 flex items-center justify-center transition active:scale-90';
       speakBtn.title = 'Nghe phát âm';
       speakBtn.setAttribute('aria-label', `Phát âm ${word.word}`);
       speakBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" /></svg>`;
@@ -1756,94 +1777,165 @@ class AppController {
           : 'Đánh dấu học lại lần sau';
         noteToggleBtn.setAttribute('aria-label', `Đánh dấu học lại ${word.word}`);
         noteToggleBtn.setAttribute('aria-pressed', isBookmarked ? 'true' : 'false');
-        noteToggleBtn.className = `w-9 h-9 rounded-full flex items-center justify-center transition active:scale-90 ${
+        noteToggleBtn.className = `w-8 h-8 rounded-full flex items-center justify-center transition active:scale-90 ${
           isBookmarked
             ? 'bg-brand-600 text-white'
-            : 'bg-white text-slate-400 hover:bg-slate-100'
+            : 'bg-slate-100 text-slate-400 hover:bg-slate-200'
         }`;
-        noteToggleBtn.innerHTML = `<svg class="w-4 h-4" fill="${isBookmarked ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" /></svg>`;
+        noteToggleBtn.innerHTML = `<svg class="w-3.5 h-3.5" fill="${isBookmarked ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" /></svg>`;
       };
       applyBookmarkStyle();
 
+      const wordProg = Storage.getWordProgress(word.id);
+      const isLearned = wordProg && wordProg.level >= 2;
+      const markLearnedBtn = document.createElement('button');
+      markLearnedBtn.type = 'button';
+      markLearnedBtn.title = isLearned ? 'Đã thuộc' : 'Đánh dấu đã thuộc';
+      markLearnedBtn.className = `w-8 h-8 rounded-full flex items-center justify-center text-xs font-black transition active:scale-90 ${
+        isLearned
+          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+          : 'bg-slate-100 text-slate-400 hover:bg-emerald-50 hover:text-emerald-700'
+      }`;
+      markLearnedBtn.textContent = '✓';
+      markLearnedBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        Storage.saveWordRating(word.id, 'easy');
+        this.updateHeaderStreak();
+        markLearnedBtn.className = 'w-8 h-8 rounded-full flex items-center justify-center text-xs font-black bg-emerald-50 text-emerald-700 border border-emerald-200';
+        markLearnedBtn.title = 'Đã thuộc';
+      });
+
       actionsCol.appendChild(speakBtn);
       actionsCol.appendChild(noteToggleBtn);
+      actionsCol.appendChild(markLearnedBtn);
 
       mainRow.appendChild(infoCol);
       mainRow.appendChild(actionsCol);
+      item.appendChild(mainRow);
 
-      // Expandable Detail + Note Drawer (Hidden until clicking word)
-      const drawer = document.createElement('div');
-      drawer.className = 'hidden pt-2.5 mt-1 border-t border-slate-200/70 space-y-2';
+      // 3. Examples directly on the card (TOEIC Exam Store style — up to 2 examples)
+      const cardExamples = Array.isArray(word.examples) ? word.examples.filter(e => e && e.en).slice(0, 2) : [];
+      if (cardExamples.length > 0) {
+        const exList = document.createElement('div');
+        exList.className = 'space-y-1.5';
+        cardExamples.forEach(exItem => {
+          const quote = document.createElement('div');
+          quote.className = 'example-quote space-y-0.5';
 
-      const detailMeta = document.createElement('div');
-      detailMeta.className = 'flex items-center justify-between gap-2';
-      const detailLabel = document.createElement('span');
-      detailLabel.className = 'text-[10px] font-bold uppercase tracking-wider text-slate-400';
-      detailLabel.textContent = isBookmarked ? 'Đã đánh dấu học lại lần sau' : 'Chi tiết từ vựng';
-      const markLearnedBtn = document.createElement('button');
-      markLearnedBtn.type = 'button';
-      const wordProg = Storage.getWordProgress(word.id);
-      const isLearned = wordProg && wordProg.level >= 2;
-      markLearnedBtn.className = `px-2 py-0.5 rounded-lg text-[10px] font-bold transition ${
-        isLearned
-          ? 'bg-brand-600 text-white'
-          : 'bg-white text-slate-600 hover:bg-brand-50 hover:text-brand-700'
-      }`;
-      markLearnedBtn.textContent = isLearned ? '✓ Đã thuộc' : 'Đánh dấu đã thuộc';
-      markLearnedBtn.addEventListener('click', () => {
-        Storage.saveWordRating(word.id, 'easy');
-        this.updateHeaderStreak();
-        markLearnedBtn.className = 'px-2 py-0.5 rounded-lg text-[10px] font-bold bg-brand-600 text-white';
-        markLearnedBtn.textContent = '✓ Đã thuộc';
-      });
-      detailMeta.appendChild(detailLabel);
-      detailMeta.appendChild(markLearnedBtn);
-      drawer.appendChild(detailMeta);
+          const enRow = document.createElement('div');
+          enRow.className = 'flex items-start justify-between gap-2';
 
-      const isGrammarItem = String(word.topic_id || '').startsWith('grammar');
-      if (isGrammarItem && (word.explanation_vi || word.usage_notes || collocationsText || ex)) {
-        const extraBox = document.createElement('div');
-        extraBox.className = 'text-[11px] text-slate-600 bg-white p-2.5 rounded-xl space-y-1 leading-relaxed';
-        if (word.explanation_vi) {
-          const p = document.createElement('p');
-          p.textContent = `Giải thích: ${word.explanation_vi}`;
-          extraBox.appendChild(p);
-        }
-        if (word.usage_notes) {
-          const p = document.createElement('p');
-          p.textContent = `Cách dùng: ${word.usage_notes}`;
-          extraBox.appendChild(p);
-        }
-        if (collocationsText) {
-          const p = document.createElement('p');
-          p.textContent = `Cụm từ đi kèm: ${collocationsText}`;
-          extraBox.appendChild(p);
-        }
-        if (ex) {
-          const exRow = document.createElement('div');
-          exRow.className = 'pt-1 flex items-start justify-between gap-2';
-          const p = document.createElement('p');
-          p.className = 'italic text-slate-700 flex-1';
-          p.textContent = `"${ex.en}" — ${ex.vi}`;
-          const exSpeak = document.createElement('button');
-          exSpeak.type = 'button';
-          exSpeak.className = 'text-[10px] font-bold text-brand-600 shrink-0 hover:underline';
-          exSpeak.textContent = 'Nghe câu';
-          exSpeak.addEventListener('click', () => AudioPlayer.speak(ex.en, 'en-US', getSpeechRate()));
-          exRow.appendChild(p);
-          exRow.appendChild(exSpeak);
-          extraBox.appendChild(exRow);
-        }
-        drawer.appendChild(extraBox);
+          const enP = document.createElement('p');
+          enP.className = 'text-xs font-medium text-slate-800 leading-snug flex-1 cursor-pointer hover:text-brand-700';
+          enP.textContent = exItem.en;
+          enP.addEventListener('click', (e) => {
+            e.stopPropagation();
+            AudioPlayer.speak(exItem.en, 'en-US', getSpeechRate());
+          });
+
+          const exAudioBtn = document.createElement('button');
+          exAudioBtn.type = 'button';
+          exAudioBtn.className = 'text-[10px] text-brand-600 font-bold shrink-0 hover:underline';
+          exAudioBtn.textContent = '🔊';
+          exAudioBtn.title = 'Nghe câu ví dụ';
+          exAudioBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            AudioPlayer.speak(exItem.en, 'en-US', getSpeechRate());
+          });
+
+          enRow.appendChild(enP);
+          enRow.appendChild(exAudioBtn);
+          quote.appendChild(enRow);
+
+          if (exItem.vi) {
+            const viP = document.createElement('p');
+            viP.className = 'text-[11px] italic text-slate-500 leading-snug';
+            viP.textContent = exItem.vi;
+            quote.appendChild(viP);
+          }
+
+          exList.appendChild(quote);
+        });
+        item.appendChild(exList);
       }
 
-      // Oxford-style Detailed Senses, Usage Tips & Synonyms/Antonyms/Word Family with VI meanings
+      // 4. Inline Synonyms, Antonyms & Word Family right on the card (0ms offline!)
+      const syncEnrich = WordEnrichment.getEnrichmentSync(word);
+      const inlineRelWrap = document.createElement('div');
+      const renderInlineRelations = (relData) => {
+        const syns = relData?.synonyms || [];
+        const ants = relData?.antonyms || [];
+        const fams = relData?.family || [];
+        if (syns.length === 0 && ants.length === 0 && fams.length === 0) {
+          inlineRelWrap.className = 'hidden';
+          return;
+        }
+        inlineRelWrap.className = 'space-y-1.5 pt-1';
+        inlineRelWrap.innerHTML = '';
+
+        const addInlineGroup = (label, list, cls) => {
+          if (!list || list.length === 0) return;
+          const row = document.createElement('div');
+          row.className = 'flex items-start gap-1.5 flex-wrap';
+
+          const lbl = document.createElement('span');
+          lbl.className = 'text-[10px] font-bold text-slate-400 shrink-0 pt-0.5';
+          lbl.textContent = `${label}:`;
+          row.appendChild(lbl);
+
+          list.slice(0, 5).forEach(rel => {
+            const wText = typeof rel === 'string' ? rel : rel.word;
+            const posText = (typeof rel === 'object' && rel.pos) ? rel.pos : '';
+            const meaningText = (typeof rel === 'object' && rel.meaning_vi) ? rel.meaning_vi : '';
+            const shortVi = meaningText ? meaningText.split(/[;()]/)[0].trim().slice(0, 24) : '';
+
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = `${cls} px-1.5 py-0.5 rounded-md text-[10px] leading-tight inline-flex items-center gap-1 active:scale-95 transition`;
+            chip.innerHTML = `<strong class="font-bold">${wText}</strong>${posText ? `<span class="pos-mini-badge">${posText}</span>` : ''}${shortVi ? `<span class="rel-meaning-text">· ${shortVi}</span>` : ''}`;
+            chip.title = `${wText}${posText ? ` (${posText})` : ''}${meaningText ? `: ${meaningText}` : ''}`;
+            chip.addEventListener('click', (e) => {
+              e.stopPropagation();
+              AudioPlayer.speak(wText, 'en-US', getSpeechRate());
+            });
+            row.appendChild(chip);
+          });
+
+          inlineRelWrap.appendChild(row);
+        };
+
+        addInlineGroup('Đồng nghĩa', syns, 'chip-syn');
+        addInlineGroup('Trái nghĩa', ants, 'chip-ant');
+        addInlineGroup('Họ từ', fams, 'chip-fam');
+      };
+      renderInlineRelations(syncEnrich);
+      item.appendChild(inlineRelWrap);
+
+      // 5. Footer Accordion Toggle: "Nghĩa chi tiết, mẹo dùng & ghi chú ▾"
+      const expandBtn = document.createElement('button');
+      expandBtn.type = 'button';
+      expandBtn.className = 'detail-toggle-btn w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-[11px] font-bold transition';
+      const setExpandBtnLabel = (isOpen) => {
+        const noteTag = existingNote ? ' · 📝 Có ghi chú' : '';
+        expandBtn.innerHTML = `
+          <span>Nghĩa chi tiết, mẹo dùng & ghi chú${noteTag}</span>
+          <span class="text-xs">${isOpen ? '▴' : '▾'}</span>
+        `;
+      };
+      setExpandBtnLabel(false);
+      item.appendChild(expandBtn);
+
+      // 6. Expandable Detail Drawer (Detailed numbered senses, Usage Tip, Personal Note)
+      const drawer = document.createElement('div');
+      drawer.className = 'hidden pt-2 border-t border-slate-100 space-y-2.5';
+
+      // Oxford-style Detailed Senses & Practical Usage Tip (without repeating inline relations)
       const enrichBox = document.createElement('div');
-      this.renderWordEnrichmentSection(enrichBox, word);
+      this.renderWordEnrichmentSection(enrichBox, word, { hideRelations: true });
       drawer.appendChild(enrichBox);
 
       const noteSection = document.createElement('div');
-      noteSection.className = `p-2.5 rounded-xl space-y-1.5 ${existingNote ? 'bg-brand-50/70' : 'bg-white'}`;
+      noteSection.className = `p-2.5 rounded-xl space-y-1.5 ${existingNote ? 'bg-brand-50/70' : 'bg-slate-50 border border-slate-100'}`;
 
       const noteHeader = document.createElement('div');
       noteHeader.className = 'flex items-center justify-between';
@@ -1913,25 +2005,28 @@ class AppController {
         commitItemNote(true);
       });
 
-      // Click word text -> toggle full detail drawer (progressive fast online fetch)
+      // Toggle expandable detail drawer via accordion button (progressive fast online fetch)
       let onlineEnrichLoaded = false;
-      infoCol.addEventListener('click', () => {
+      expandBtn.addEventListener('click', () => {
         const willOpen = drawer.classList.contains('hidden');
         drawer.classList.toggle('hidden');
+        setExpandBtnLabel(willOpen);
         if (willOpen && !onlineEnrichLoaded) {
           onlineEnrichLoaded = true;
-          this.renderWordEnrichmentSection(enrichBox, word, { isLoadingOnline: true });
+          this.renderWordEnrichmentSection(enrichBox, word, { isLoadingOnline: true, hideRelations: true });
           WordEnrichment.fetchOnlineRelations(word, {
             ttlMs: this.getCacheTtlMs(),
             onProgress: (partial) => {
-              this.renderWordEnrichmentSection(enrichBox, word, { data: partial, isLoadingOnline: true });
+              renderInlineRelations(partial);
+              this.renderWordEnrichmentSection(enrichBox, word, { data: partial, isLoadingOnline: true, hideRelations: true });
             }
           })
             .then((updated) => {
-              this.renderWordEnrichmentSection(enrichBox, word, { data: updated || undefined, isLoadingOnline: false });
+              if (updated) renderInlineRelations(updated);
+              this.renderWordEnrichmentSection(enrichBox, word, { data: updated || undefined, isLoadingOnline: false, hideRelations: true });
             })
             .catch(() => {
-              this.renderWordEnrichmentSection(enrichBox, word, { isLoadingOnline: false });
+              this.renderWordEnrichmentSection(enrichBox, word, { isLoadingOnline: false, hideRelations: true });
             });
         }
       });
@@ -1941,7 +2036,6 @@ class AppController {
         e.stopPropagation();
         isBookmarked = Storage.toggleWordBookmark(word.id);
         applyBookmarkStyle();
-        detailLabel.textContent = isBookmarked ? 'Đã đánh dấu học lại lần sau' : 'Chi tiết từ vựng';
         if (this.listFilter === 'noted' && !isBookmarked && !noteTextarea.value.trim()) {
           this.renderTopicWordsList();
         }
@@ -1954,7 +2048,6 @@ class AppController {
       noteSection.appendChild(noteFooter);
       drawer.appendChild(noteSection);
 
-      item.appendChild(mainRow);
       item.appendChild(drawer);
       container.appendChild(item);
     });
@@ -3382,7 +3475,7 @@ class AppController {
     });
   }
 
-  renderWordEnrichmentSection(container, wordObj, { data = null, onChipClick = null, isLoadingOnline = false } = {}) {
+  renderWordEnrichmentSection(container, wordObj, { data = null, onChipClick = null, isLoadingOnline = false, hideRelations = false } = {}) {
     if (!container || !wordObj) return;
     if (String(wordObj.topic_id || '').startsWith('grammar')) {
       container.innerHTML = '';
@@ -3592,13 +3685,15 @@ class AppController {
       return row;
     };
 
-    const synRow = buildRelationRow('Đồng nghĩa (Synonyms)', synonyms, 'chip-syn');
-    const antRow = buildRelationRow('Trái nghĩa (Antonyms)', antonyms, 'chip-ant');
-    const famRow = buildRelationRow('Họ từ (Word Family)', family, 'chip-fam');
+    if (!hideRelations) {
+      const synRow = buildRelationRow('Đồng nghĩa (Synonyms)', synonyms, 'chip-syn');
+      const antRow = buildRelationRow('Trái nghĩa (Antonyms)', antonyms, 'chip-ant');
+      const famRow = buildRelationRow('Họ từ (Word Family)', family, 'chip-fam');
 
-    if (synRow) container.appendChild(synRow);
-    if (antRow) container.appendChild(antRow);
-    if (famRow) container.appendChild(famRow);
+      if (synRow) container.appendChild(synRow);
+      if (antRow) container.appendChild(antRow);
+      if (famRow) container.appendChild(famRow);
+    }
 
     if (isLoadingOnline && typeof navigator !== 'undefined' && navigator.onLine !== false) {
       const loadingHint = document.createElement('p');
