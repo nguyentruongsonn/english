@@ -1251,13 +1251,13 @@ export const WordEnrichment = {
       });
     }
 
-    // 4. Merge cached online detailed senses
-    const cachedSenses = TTLCache.get(`senses:${selfLower}`, { allowStale: true });
+    // 4. Merge cached online detailed senses (v2: only senses with real examples)
+    const cachedSenses = TTLCache.get(`senses_v2:${selfLower}`, { allowStale: true });
     if (cachedSenses && Array.isArray(cachedSenses.data)) {
       cachedSenses.data.forEach(pushSense);
     }
 
-    return { summary: '', senses: senses.slice(0, 5) };
+    return { summary: '', senses: senses.slice(0, 4) };
   },
 
   getMemoryTip(wordObj, family = [], synonyms = [], antonyms = []) {
@@ -1318,7 +1318,7 @@ export const WordEnrichment = {
 
     const hasCuratedCases = Boolean(CURATED_USAGE_CASES[cleanWord]);
     const relCacheKey = `rel:${cleanWord}`;
-    const sensesCacheKey = `senses:${cleanWord}`;
+    const sensesCacheKey = `senses_v2:${cleanWord}`;
     const cachedRel = TTLCache.get(relCacheKey);
     const cachedSenses = TTLCache.get(sensesCacheKey);
 
@@ -1377,8 +1377,17 @@ export const WordEnrichment = {
           }
         }
 
-        rawCases.sort((a, b) => (b.example_en ? 1 : 0) - (a.example_en ? 1 : 0));
-        pickedCases = rawCases.slice(0, 3);
+        // Only keep online senses that have REAL example sentences (never show bare example-less definitions)
+        // Prefer natural concise examples (<= 160 chars) over overly long academic quotes
+        const withExamples = rawCases
+          .filter(c => c.example_en && c.example_en.length >= 10)
+          .sort((a, b) => {
+            const aGood = a.example_en.length <= 160 ? 1 : 0;
+            const bGood = b.example_en.length <= 160 ? 1 : 0;
+            if (bGood !== aGood) return bGood - aGood;
+            return a.example_en.length - b.example_en.length;
+          });
+        pickedCases = withExamples.slice(0, 3);
       }
 
       // Save POS-tagged synonyms/antonyms immediately
@@ -1420,6 +1429,8 @@ export const WordEnrichment = {
           examples: c.example_en ? [{ en: c.example_en, vi: '' }] : []
         }));
         TTLCache.set(sensesCacheKey, rawSenses, ttlMs, { type: 'senses', word: cleanWord });
+      } else if (!cachedSenses?.fresh && !hasCuratedCases) {
+        TTLCache.set(sensesCacheKey, [], ttlMs, { type: 'senses', word: cleanWord });
       }
 
       // Notify UI immediately after Phase 1 (~300ms) so user doesn't wait for translation!
