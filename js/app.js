@@ -131,8 +131,8 @@ class AppController {
   }
 
   registerServiceWorker() {
-    const CACHE_VER = 'english-pwa-cache-v42';
-    const BUILD_TAG = 'v42';
+    const CACHE_VER = 'english-pwa-cache-v43';
+    const BUILD_TAG = 'v43';
 
     if (typeof window !== 'undefined' && 'caches' in window) {
       caches.keys().then(keys => {
@@ -1711,48 +1711,46 @@ class AppController {
       }
 
       const item = document.createElement('div');
-      item.className = 'surface-card rounded-2xl p-4 space-y-2.5';
+      item.className = 'surface-card rounded-2xl p-4 space-y-2';
 
-      // 1. Header Row (TOEIC Exam Store layout):
-      //    Left: Plain number stacked above Headword (pos) and /IPA/ on its own line
-      //    Right: Ghost Bookmark + Circular Outlined Speaker + Mastered Check
+      // 1. Header Row: Inline #num pill + Headword (pos) + /IPA/ on left | Speaker, Bookmark, Mastered on right
       const mainRow = document.createElement('div');
       mainRow.className = 'flex items-start justify-between gap-2.5';
 
       const infoCol = document.createElement('div');
       infoCol.className = 'min-w-0 flex-1 space-y-1';
 
-      const numLine = document.createElement('p');
-      numLine.className = 'text-[11px] font-medium text-slate-500 leading-none';
-      numLine.textContent = String(wordNumber);
-
       const wordLine = document.createElement('div');
-      wordLine.className = 'flex items-baseline flex-wrap gap-x-2 gap-y-0.5';
+      wordLine.className = 'flex items-center flex-wrap gap-x-2 gap-y-0.5';
+
+      const numBadge = document.createElement('span');
+      numBadge.className = 'word-num-pill';
+      numBadge.textContent = String(wordNumber);
 
       const wordHeading = document.createElement('h4');
       wordHeading.className = 'text-lg font-extrabold text-slate-900 leading-snug';
       wordHeading.textContent = word.word;
 
       const posBadge = document.createElement('span');
-      posBadge.className = 'text-xs font-normal text-slate-500';
+      posBadge.className = 'text-xs font-medium text-slate-500';
       posBadge.textContent = `(${word.part_of_speech || 'word'})`;
 
+      wordLine.appendChild(numBadge);
       wordLine.appendChild(wordHeading);
       wordLine.appendChild(posBadge);
 
-      infoCol.appendChild(numLine);
       infoCol.appendChild(wordLine);
 
       if (word.ipa) {
         const ipaLine = document.createElement('p');
-        ipaLine.className = 'text-xs text-slate-500 leading-none';
+        ipaLine.className = 'text-xs text-slate-500 leading-none pl-0.5';
         ipaLine.textContent = word.ipa;
         infoCol.appendChild(ipaLine);
       }
 
-      // 2. Meaning & Short Explanation (always visible right on the card)
+      // 2. Core Meaning & Short Explanation (always visible right on the card)
       const meaningDiv = document.createElement('p');
-      meaningDiv.className = 'text-sm font-semibold text-slate-900 leading-snug pt-1.5';
+      meaningDiv.className = 'text-sm font-semibold text-slate-900 leading-snug pt-1';
       meaningDiv.textContent = word.meaning_vi;
       infoCol.appendChild(meaningDiv);
 
@@ -1763,9 +1761,9 @@ class AppController {
         infoCol.appendChild(expP);
       }
 
-      // Right Action Buttons: Bookmark + Outlined Speaker + Mastered
+      // Right Action Buttons: Outlined Speaker + Ghost Bookmark + Mastered
       const actionsCol = document.createElement('div');
-      actionsCol.className = 'flex items-center gap-1.5 shrink-0 pt-1';
+      actionsCol.className = 'flex items-center gap-1 shrink-0';
 
       const noteToggleBtn = document.createElement('button');
       noteToggleBtn.type = 'button';
@@ -1775,7 +1773,7 @@ class AppController {
           : 'Đánh dấu học lại lần sau';
         noteToggleBtn.setAttribute('aria-label', `Đánh dấu học lại ${word.word}`);
         noteToggleBtn.setAttribute('aria-pressed', isBookmarked ? 'true' : 'false');
-        noteToggleBtn.className = `w-9 h-9 rounded-full flex items-center justify-center transition active:scale-90 ${
+        noteToggleBtn.className = `w-8 h-8 rounded-full flex items-center justify-center transition active:scale-90 ${
           isBookmarked ? 'icon-btn-ghost-active' : 'icon-btn-ghost'
         }`;
         noteToggleBtn.innerHTML = `<svg class="w-4 h-4" fill="${isBookmarked ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" /></svg>`;
@@ -1784,7 +1782,7 @@ class AppController {
 
       const speakBtn = document.createElement('button');
       speakBtn.type = 'button';
-      speakBtn.className = 'w-9 h-9 rounded-full icon-btn-outline flex items-center justify-center transition active:scale-90';
+      speakBtn.className = 'w-8 h-8 rounded-full icon-btn-outline flex items-center justify-center transition active:scale-90';
       speakBtn.title = 'Nghe phát âm';
       speakBtn.setAttribute('aria-label', `Phát âm ${word.word}`);
       speakBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" /></svg>`;
@@ -1810,19 +1808,19 @@ class AppController {
         markLearnedBtn.title = 'Đã thuộc';
       });
 
-      actionsCol.appendChild(noteToggleBtn);
       actionsCol.appendChild(speakBtn);
+      actionsCol.appendChild(noteToggleBtn);
       actionsCol.appendChild(markLearnedBtn);
 
       mainRow.appendChild(infoCol);
       mainRow.appendChild(actionsCol);
       item.appendChild(mainRow);
 
-      // 3. Examples directly on the card (TOEIC Exam Store style — up to 2 examples)
-      const cardExamples = Array.isArray(word.examples) ? word.examples.filter(e => e && e.en).slice(0, 2) : [];
+      // 3. Single concise preview example on the collapsed card (keeps list clean & scannable)
+      const cardExamples = Array.isArray(word.examples) ? word.examples.filter(e => e && e.en).slice(0, 1) : [];
       if (cardExamples.length > 0) {
         const exList = document.createElement('div');
-        exList.className = 'space-y-1.5';
+        exList.className = 'space-y-1';
         cardExamples.forEach(exItem => {
           const quote = document.createElement('div');
           quote.className = 'example-quote space-y-0.5';
@@ -1864,81 +1862,45 @@ class AppController {
         item.appendChild(exList);
       }
 
-      // 4. Inline Synonyms, Antonyms & Word Family right on the card (0ms offline!)
-      const syncEnrich = WordEnrichment.getEnrichmentSync(word);
-      const inlineRelWrap = document.createElement('div');
-      const renderInlineRelations = (relData) => {
-        const syns = relData?.synonyms || [];
-        const ants = relData?.antonyms || [];
-        const fams = relData?.family || [];
-        if (syns.length === 0 && ants.length === 0 && fams.length === 0) {
-          inlineRelWrap.className = 'hidden';
-          return;
-        }
-        inlineRelWrap.className = 'space-y-1.5 pt-1';
-        inlineRelWrap.innerHTML = '';
+      // 4. Clean Footer Bar: Left = Detail Accordion Toggle | Right = Quick Note Button
+      const footerBar = document.createElement('div');
+      footerBar.className = 'card-footer-bar';
 
-        const addInlineGroup = (label, list, cls) => {
-          if (!list || list.length === 0) return;
-          const row = document.createElement('div');
-          row.className = 'flex items-start gap-1.5 flex-wrap';
-
-          const lbl = document.createElement('span');
-          lbl.className = 'text-[10px] font-bold text-slate-400 shrink-0 pt-0.5';
-          lbl.textContent = `${label}:`;
-          row.appendChild(lbl);
-
-          list.slice(0, 5).forEach(rel => {
-            const wText = typeof rel === 'string' ? rel : rel.word;
-            const posText = (typeof rel === 'object' && rel.pos) ? rel.pos : '';
-            const meaningText = (typeof rel === 'object' && rel.meaning_vi) ? rel.meaning_vi : '';
-            const shortVi = meaningText ? meaningText.split(/[;()]/)[0].trim().slice(0, 24) : '';
-
-            const chip = document.createElement('button');
-            chip.type = 'button';
-            chip.className = `${cls} px-1.5 py-0.5 rounded-md text-[10px] leading-tight inline-flex items-center gap-1 active:scale-95 transition`;
-            chip.innerHTML = `<strong class="font-bold">${wText}</strong>${posText ? `<span class="pos-mini-badge">${posText}</span>` : ''}${shortVi ? `<span class="rel-meaning-text">· ${shortVi}</span>` : ''}`;
-            chip.title = `${wText}${posText ? ` (${posText})` : ''}${meaningText ? `: ${meaningText}` : ''}`;
-            chip.addEventListener('click', (e) => {
-              e.stopPropagation();
-              AudioPlayer.speak(wText, 'en-US', getSpeechRate());
-            });
-            row.appendChild(chip);
-          });
-
-          inlineRelWrap.appendChild(row);
-        };
-
-        addInlineGroup('Đồng nghĩa', syns, 'chip-syn');
-        addInlineGroup('Trái nghĩa', ants, 'chip-ant');
-        addInlineGroup('Họ từ', fams, 'chip-fam');
-      };
-      renderInlineRelations(syncEnrich);
-      item.appendChild(inlineRelWrap);
-
-      // 5. Minimal Mint Text Toggle Button (exact TOEIC Exam Store style: "⌄ Nghĩa chi tiết & ví dụ" / "⌃ Thu gọn")
       const expandBtn = document.createElement('button');
       expandBtn.type = 'button';
       expandBtn.className = 'detail-toggle-link';
       expandBtn.setAttribute('aria-expanded', 'false');
       const setExpandBtnLabel = (isOpen) => {
         expandBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        const noteTag = existingNote ? ' · 📝' : '';
         expandBtn.innerHTML = `
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7" /></svg>
-          <span>${isOpen ? 'Thu gọn' : `Nghĩa chi tiết & ví dụ${noteTag}`}</span>
+          <span>${isOpen ? 'Thu gọn' : 'Nghĩa chi tiết, cấu trúc & từ liên quan'}</span>
         `;
       };
       setExpandBtnLabel(false);
-      item.appendChild(expandBtn);
 
-      // 6. Expandable Detail Drawer (TOEIC Exam Store .word-detail inline accordion)
+      const quickNoteBtn = document.createElement('button');
+      quickNoteBtn.type = 'button';
+      quickNoteBtn.className = `inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold transition active:scale-95 ${
+        existingNote ? 'bg-brand-50 text-brand-700' : 'icon-btn-ghost'
+      }`;
+      quickNoteBtn.innerHTML = `<span>📝</span><span>${existingNote ? 'Ghi chú' : 'Ghi chú'}</span>`;
+      quickNoteBtn.title = existingNote ? 'Xem / sửa ghi chú cá nhân' : 'Thêm ghi chú cá nhân';
+      quickNoteBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.openNoteZoomModal(word);
+      });
+
+      footerBar.appendChild(expandBtn);
+      footerBar.appendChild(quickNoteBtn);
+      item.appendChild(footerBar);
+
+      // 5. Expandable Detail Drawer (Senses + Structures + Examples + Synonyms/Antonyms/Family + Tips + Note)
       const drawer = document.createElement('div');
       drawer.className = 'hidden detail-divider pt-3 mt-1 space-y-3';
 
-      // Oxford / TOEIC Exam Store Detailed Senses & Practical Usage Tip
       const enrichBox = document.createElement('div');
-      this.renderWordEnrichmentSection(enrichBox, word, { hideRelations: true });
+      this.renderWordEnrichmentSection(enrichBox, word, { hideRelations: false });
       drawer.appendChild(enrichBox);
 
       const noteSection = document.createElement('div');
@@ -2020,20 +1982,18 @@ class AppController {
         setExpandBtnLabel(willOpen);
         if (willOpen && !onlineEnrichLoaded) {
           onlineEnrichLoaded = true;
-          this.renderWordEnrichmentSection(enrichBox, word, { isLoadingOnline: true, hideRelations: true });
+          this.renderWordEnrichmentSection(enrichBox, word, { isLoadingOnline: true, hideRelations: false });
           WordEnrichment.fetchOnlineRelations(word, {
             ttlMs: this.getCacheTtlMs(),
             onProgress: (partial) => {
-              renderInlineRelations(partial);
-              this.renderWordEnrichmentSection(enrichBox, word, { data: partial, isLoadingOnline: true, hideRelations: true });
+              this.renderWordEnrichmentSection(enrichBox, word, { data: partial, isLoadingOnline: true, hideRelations: false });
             }
           })
             .then((updated) => {
-              if (updated) renderInlineRelations(updated);
-              this.renderWordEnrichmentSection(enrichBox, word, { data: updated || undefined, isLoadingOnline: false, hideRelations: true });
+              this.renderWordEnrichmentSection(enrichBox, word, { data: updated || undefined, isLoadingOnline: false, hideRelations: false });
             })
             .catch(() => {
-              this.renderWordEnrichmentSection(enrichBox, word, { isLoadingOnline: false, hideRelations: true });
+              this.renderWordEnrichmentSection(enrichBox, word, { isLoadingOnline: false, hideRelations: false });
             });
         }
       });
@@ -3781,10 +3741,10 @@ class AppController {
         block.appendChild(defRow);
 
         if (sense.structure) {
-          const structRow = document.createElement('p');
-          structRow.className = 'text-[11px] text-slate-600 leading-snug';
+          const structRow = document.createElement('div');
+          structRow.className = 'structure-pill';
           const structLabel = (sense.pos === 'n' || sense.pos === 'adj') ? 'MẪU CÂU:' : 'CẤU TRÚC:';
-          structRow.innerHTML = `<span class="sense-meta-label mr-1">${structLabel}</span> `;
+          structRow.innerHTML = `<span class="sense-meta-label">${structLabel}</span>`;
           const structVal = document.createElement('span');
           structVal.className = 'font-semibold text-mint';
           structVal.textContent = sense.structure;
@@ -3910,9 +3870,14 @@ class AppController {
       const antRow = buildRelationRow('Trái nghĩa (Antonyms)', antonyms, 'chip-ant');
       const famRow = buildRelationRow('Họ từ (Word Family)', family, 'chip-fam');
 
-      if (synRow) container.appendChild(synRow);
-      if (antRow) container.appendChild(antRow);
-      if (famRow) container.appendChild(famRow);
+      if (synRow || antRow || famRow) {
+        const relPanel = document.createElement('div');
+        relPanel.className = 'relations-panel space-y-2.5';
+        if (synRow) relPanel.appendChild(synRow);
+        if (antRow) relPanel.appendChild(antRow);
+        if (famRow) relPanel.appendChild(famRow);
+        container.appendChild(relPanel);
+      }
     }
 
     if (isLoadingOnline && typeof navigator !== 'undefined' && navigator.onLine !== false) {
