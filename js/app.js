@@ -131,8 +131,8 @@ class AppController {
   }
 
   registerServiceWorker() {
-    const CACHE_VER = 'english-pwa-cache-v44';
-    const BUILD_TAG = 'v44';
+    const CACHE_VER = 'english-pwa-cache-v45';
+    const BUILD_TAG = 'v45';
 
     if (typeof window !== 'undefined' && 'caches' in window) {
       caches.keys().then(keys => {
@@ -2024,6 +2024,8 @@ class AppController {
       const goToPage = (targetPage) => {
         this.currentPage = targetPage;
         this.renderTopicWordsList();
+        const mainEl = document.getElementById('app-main');
+        if (mainEl) mainEl.scrollTop = 0;
         const scrollEl = document.getElementById('study-list-mode');
         if (scrollEl) scrollEl.scrollTop = 0;
       };
